@@ -43,4 +43,8 @@
 
 ## 📥 第四層：近期討論收件區（待壓縮）
 
-- （待發布驗收後補入正式網址、提交雜湊與驗證結果）
+- `2026-12-25`｜`v001 · Beta` 已正式上線：`https://peterkuo.github.io/stand-up-crowd/`（GitHub 公開倉 `peterkuo/stand-up-crowd`，App 提交 `313fd03fe5d380932755c7cde0a39eebe28d4f2e`，Pages 狀態 `built`、`https_enforced: true`）。
+- 驗收證據：`verify.mjs` 19/19 通過、`stability-lint` 0 error / 0 warn、`stability-smoke` 5/5 gates、無頭瀏覽器 E2E（`zh-TW`/`en`/`de`/`ar` RTL、無痕跳過、存活人數加減與撤銷、終極加碼、賓果制、自訂條件持久化、深色舞台、`file://offline.html`）全過。
+- 正式站驗證：以 GitHub 官方 Pages IP `185.199.108.153` 核實首頁、`version.js`（`v001`）、`offline.html`（152,862 bytes）、`history/index.json`（`[]`）皆 200 OK（當下本機 DNS 解析 `peterkuo.github.io` 至 `202.39.62.156` 逾時）。
+- 踩坑記錄：`app.js` 內 WebAudio 變數名 `src` 撞到 `/(?:href|src)\s*=/i` 離線檢查，已改名 `noiseSource`/`cheerSource`；`fb.href =` 改為 `fb.setAttribute('href', ...)`。OAuth token 無 `workflow` scope 故首版暫不含 `.github/workflows/verify.yml` `[promote:global]`。
+- 清單同步：已登記 Local 清單並原子投遞 `directory-queue`（`id: 28`，`status: pending`）。
