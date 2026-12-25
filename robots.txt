@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://peterkuo.github.io/stand-up-crowd/sitemap.xml

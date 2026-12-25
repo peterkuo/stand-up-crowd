@@ -1,0 +1,3791 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#ece8df">
+  <meta name="apple-mobile-web-app-title" content="Stand Up Crowd">
+  <meta name="application-name" content="Stand Up Crowd">
+  <meta name="description" content="Stand Up Crowd — zero-network, projector-ready oversized cue cards for 5-minute crowd icebreakers with 112+ zero-awkwardness prompts.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Stand Up Crowd">
+  <meta property="og:description" content="Oversized high-contrast prompt cards for 10 to 500 guests. 100% offline, snare-roll audio, quiet skip, and showdown finale.">
+  <title>Stand Up Crowd</title>
+  <meta name="robots" content="noindex">
+  <style>
+:root {
+  --top-gap: 10px;
+  --bg: #ece8df;
+  --bg-elev: #f6f3ec;
+  --card: #faf8f3;
+  --card-border: #cfc8b8;
+  --seam: rgba(20, 24, 29, 0.08);
+  --ink: #14181d;
+  --ink-muted: #4f5964;
+  --accent: #1b4538;
+  --accent-ink: #faf8f3;
+  --accent-hover: #14362c;
+  --stand-bg: #e7efe9;
+  --stand-ink: #163d31;
+  --stand-border: #2c6451;
+  --sit-bg: #f6e7e5;
+  --sit-ink: #7f211c;
+  --sit-border: #a6342d;
+  --stay-bg: #e9eef3;
+  --stay-ink: #1f3c55;
+  --stay-border: #3a6080;
+  --finale-bg: #15191f;
+  --finale-ink: #faf8f3;
+  --finale-muted: #c9d1d9;
+  --finale-border: #c68a2c;
+  --finale-badge-bg: rgba(198, 138, 44, 0.22);
+  --finale-badge-ink: #f0c06d;
+  --surface-line: rgba(20, 24, 29, 0.14);
+  --shadow-card: 0 10px 28px rgba(20, 24, 29, 0.08), 0 2px 4px rgba(20, 24, 29, 0.05);
+  --shadow-btn: 0 2px 6px rgba(20, 24, 29, 0.08);
+  --radius-card: 16px;
+  --radius-ctrl: 10px;
+  --font-sans: system-ui, -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", Roboto, sans-serif;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0f1216;
+  --bg-elev: #171c22;
+  --card: #1b2129;
+  --card-border: #323c47;
+  --seam: rgba(255, 255, 255, 0.08);
+  --ink: #f2f4f7;
+  --ink-muted: #a3aeb9;
+  --accent: #e8e3d6;
+  --accent-ink: #12161b;
+  --accent-hover: #ffffff;
+  --stand-bg: #163027;
+  --stand-ink: #b9e5d3;
+  --stand-border: #4ea082;
+  --sit-bg: #361d1b;
+  --sit-ink: #f5c0bb;
+  --sit-border: #cc5c53;
+  --stay-bg: #192938;
+  --stay-ink: #bed9f0;
+  --stay-border: #5a8bb5;
+  --finale-bg: #f6f2e8;
+  --finale-ink: #14181d;
+  --finale-muted: #4b545e;
+  --finale-border: #b87c1e;
+  --finale-badge-bg: rgba(184, 124, 30, 0.16);
+  --finale-badge-ink: #7d4f07;
+  --surface-line: rgba(255, 255, 255, 0.16);
+  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.38);
+  --shadow-btn: 0 2px 8px rgba(0, 0, 0, 0.28);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+#update[hidden] {
+  display: none;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  min-height: 100dvh;
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  padding-inline: max(16px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  padding-bottom: 16px;
+}
+
+/* ==================== TOPBAR ==================== */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: calc(env(safe-area-inset-top, 0px) + var(--top-gap));
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--surface-line);
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 1px;
+}
+
+.brand strong {
+  font-size: clamp(1rem, 2.2vw, 1.15rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.version-line {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.icon-btn {
+  min-width: 40px;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-elev);
+  border: 1px solid var(--card-border);
+  border-radius: 9px;
+  color: var(--ink);
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.icon-btn:hover {
+  background: var(--card);
+  border-color: var(--ink-muted);
+}
+
+.icon-btn:focus-visible,
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.help-btn {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+#language {
+  min-height: 40px;
+  max-width: 112px;
+  padding: 0 8px;
+  background: var(--bg-elev);
+  border: 1px solid var(--card-border);
+  border-radius: 9px;
+  font-size: 0.82rem;
+}
+
+/* ==================== STAGE CONTAINER ==================== */
+.stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-top: 14px;
+  min-width: 0;
+}
+
+.screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* ==================== SETUP SCREEN ==================== */
+.screen-setup {
+  justify-content: center;
+}
+
+.setup-panel {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: clamp(18px, 3vw, 28px);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.setup-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.section-head h2 {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.meta-num {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.deck-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.deck-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 76px;
+  padding: 12px 14px;
+  background: var(--bg-elev);
+  border: 1.5px solid var(--card-border);
+  border-radius: 12px;
+  text-align: start;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.deck-card:hover {
+  border-color: var(--ink-muted);
+}
+
+.deck-card.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.deck-card-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.deck-card-title {
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.deck-card-count {
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.82;
+}
+
+.custom-inline-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 8px;
+  margin-inline-start: -8px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+:root[data-theme="dark"] .link-btn {
+  color: #e8e3d6;
+}
+
+.link-btn:hover {
+  background: var(--bg-elev);
+}
+
+.note-subtle {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.setup-row-split {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 20px;
+}
+
+.segmented-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.seg-btn {
+  min-height: 48px;
+  padding: 8px 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: var(--bg-elev);
+  border: 1.5px solid var(--card-border);
+  border-radius: var(--radius-ctrl);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.seg-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.helper-line {
+  margin: 0;
+  font-size: 0.83rem;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+
+.crowd-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+}
+
+.preset-btn {
+  min-width: 48px;
+  min-height: 46px;
+  padding: 0 12px;
+  background: var(--bg-elev);
+  border: 1.5px solid var(--card-border);
+  border-radius: var(--radius-ctrl);
+  font-size: 0.92rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.preset-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.crowd-stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid var(--card-border);
+  border-radius: var(--radius-ctrl);
+  background: var(--bg-elev);
+  overflow: hidden;
+}
+
+.step-btn {
+  min-width: 42px;
+  min-height: 44px;
+  border: none;
+  background: transparent;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.step-btn:hover {
+  background: var(--bg);
+}
+
+.crowd-input {
+  width: 60px;
+  min-height: 44px;
+  border: none;
+  border-inline: 1px solid var(--surface-line);
+  background: transparent;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.98rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.start-dock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding-top: 6px;
+  border-top: 1px solid var(--surface-line);
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: var(--radius-ctrl);
+  font-weight: 700;
+  font-size: 0.96rem;
+  box-shadow: var(--shadow-btn);
+  transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.08s ease;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 1.5px solid var(--accent);
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn-primary:active,
+.btn-secondary:active {
+  transform: translateY(1px);
+}
+
+.btn-secondary {
+  background: var(--card);
+  color: var(--ink);
+  border: 1.5px solid var(--card-border);
+}
+
+.btn-secondary:hover {
+  background: var(--bg-elev);
+  border-color: var(--ink-muted);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink-muted);
+  border: 1.5px solid transparent;
+  box-shadow: none;
+}
+
+.btn-ghost:hover {
+  color: var(--ink);
+  background: var(--bg-elev);
+}
+
+.btn-start {
+  width: min(100%, 340px);
+  min-height: 54px;
+  font-size: 1.05rem;
+}
+
+.key-hint {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+/* ==================== PLAY / STAGE SCREEN ==================== */
+.screen-play {
+  gap: 12px;
+}
+
+.play-subbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.subbar-left {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.chip-btn {
+  min-height: 36px;
+  padding: 0 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg-elev);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.chip-btn:hover {
+  background: var(--card);
+}
+
+.info-chip {
+  min-height: 30px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+}
+
+.info-chip-muted {
+  background: transparent;
+  color: var(--ink-muted);
+}
+
+.progress-num {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Oversized Flip Cue Card */
+.cue-card {
+  position: relative;
+  flex: 1;
+  min-height: clamp(270px, 48vh, 470px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(20px, 3.6vw, 38px) clamp(22px, 4.5vw, 52px);
+  background: var(--card);
+  border: 2px solid var(--card-border);
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  user-select: text;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.cue-card[data-action="stand"] {
+  border-color: var(--stand-border);
+}
+
+.cue-card[data-action="sit"] {
+  border-color: var(--sit-border);
+}
+
+.cue-card[data-action="stay"] {
+  border-color: var(--stay-border);
+}
+
+.cue-card[data-action="finale"] {
+  background: var(--finale-bg);
+  color: var(--finale-ink);
+  border-color: var(--finale-border);
+  border-width: 2.5px;
+}
+
+.cue-card.finale-alert {
+  border-color: var(--finale-border);
+}
+
+.cue-card.flip-anim {
+  animation: cardFlip 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes cardFlip {
+  0% { transform: perspective(1200px) rotateX(18deg) translateY(-6px); opacity: 0.65; }
+  100% { transform: perspective(1200px) rotateX(0deg) translateY(0); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cue-card.flip-anim {
+    animation: cardFade 0.16s ease;
+  }
+  @keyframes cardFade {
+    0% { opacity: 0.55; }
+    100% { opacity: 1; }
+  }
+}
+
+.flap-seam {
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  height: 1px;
+  background: var(--seam);
+  pointer-events: none;
+}
+
+.hinge {
+  position: absolute;
+  top: 50%;
+  width: 6px;
+  height: 22px;
+  transform: translateY(-50%);
+  background: var(--card-border);
+  border-radius: 3px;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.hinge-left { inset-inline-start: 6px; }
+.hinge-right { inset-inline-end: 6px; }
+
+.cue-card[data-action="finale"] .hinge {
+  background: var(--finale-border);
+}
+
+.card-top-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.action-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: clamp(0.84rem, 1.8vw, 1.02rem);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  border: 1.5px solid var(--card-border);
+  background: var(--bg-elev);
+  color: var(--ink);
+}
+
+.cue-card[data-action="stand"] .action-badge {
+  background: var(--stand-bg);
+  color: var(--stand-ink);
+  border-color: var(--stand-border);
+}
+
+.cue-card[data-action="sit"] .action-badge {
+  background: var(--sit-bg);
+  color: var(--sit-ink);
+  border-color: var(--sit-border);
+}
+
+.cue-card[data-action="stay"] .action-badge {
+  background: var(--stay-bg);
+  color: var(--stay-ink);
+  border-color: var(--stay-border);
+}
+
+.cue-card[data-action="finale"] .action-badge {
+  background: var(--finale-badge-bg);
+  color: var(--finale-badge-ink);
+  border-color: var(--finale-border);
+}
+
+.card-serial {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.cue-card[data-action="finale"] .card-serial {
+  color: var(--finale-muted);
+}
+
+.card-body {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+  padding-block: 16px;
+}
+
+.prompt-text {
+  margin: 0;
+  max-width: 24ch;
+  font-size: clamp(1.7rem, 4.4vw, 3.35rem);
+  font-weight: 800;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  word-break: break-word;
+}
+
+.prompt-text.is-long {
+  max-width: 30ch;
+  font-size: clamp(1.45rem, 3.5vw, 2.7rem);
+}
+
+.prompt-sub {
+  margin: 0;
+  font-size: clamp(0.92rem, 1.8vw, 1.12rem);
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.cue-card[data-action="finale"] .prompt-sub {
+  color: var(--finale-muted);
+}
+
+.finale-banner {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  background: var(--finale-badge-bg);
+  color: #8f5c0c;
+  border: 1px solid var(--finale-border);
+}
+
+:root[data-theme="dark"] .finale-banner {
+  color: #f0c06d;
+}
+
+.cue-card[data-action="finale"] .finale-banner {
+  color: var(--finale-badge-ink);
+}
+
+/* ==================== BOTTOM PLAY DOCK ==================== */
+.play-dock {
+  display: grid;
+  grid-template-columns: minmax(220px, 270px) minmax(0, 1fr);
+  gap: 12px;
+  align-items: stretch;
+}
+
+.counter-box {
+  background: var(--card);
+  border: 1.5px solid var(--card-border);
+  border-radius: 14px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.counter-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.mini-text-btn {
+  padding: 2px 6px;
+  background: transparent;
+  border: none;
+  border-radius: 5px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: none;
+}
+
+:root[data-theme="dark"] .mini-text-btn {
+  color: #e8e3d6;
+}
+
+.mini-text-btn:hover {
+  background: var(--bg-elev);
+}
+
+.counter-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.counter-num-btn {
+  padding: 2px 6px;
+  margin-inline-start: -6px;
+  background: transparent;
+  border: 1px dashed transparent;
+  border-radius: 8px;
+  min-width: 68px;
+  text-align: start;
+}
+
+.counter-num-btn:hover {
+  border-color: var(--card-border);
+  background: var(--bg-elev);
+}
+
+.counter-num-btn:disabled {
+  cursor: default;
+}
+
+.counter-value {
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.counter-adjusters {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.adj-btn {
+  min-width: 44px;
+  min-height: 44px;
+  background: var(--bg-elev);
+  border: 1.5px solid var(--card-border);
+  border-radius: 9px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.adj-btn:hover {
+  border-color: var(--ink-muted);
+  background: var(--bg);
+}
+
+.stage-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.btn-flip {
+  width: 100%;
+  min-height: 54px;
+  font-size: 1.08rem;
+}
+
+.kbd-hint {
+  padding: 2px 7px;
+  border-radius: 5px;
+  border: 1px solid currentColor;
+  font-size: 0.72rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  opacity: 0.75;
+}
+
+.secondary-controls {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.ctrl-btn {
+  min-height: 46px;
+  padding: 0 10px;
+  font-size: 0.86rem;
+  white-space: nowrap;
+}
+
+.btn-finale.is-ready {
+  border-color: var(--finale-border);
+  background: var(--finale-badge-bg);
+  color: #7d4f07;
+}
+
+:root[data-theme="dark"] .btn-finale.is-ready {
+  color: #f0c06d;
+}
+
+.count-pill {
+  min-width: 20px;
+  padding: 1px 5px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+  background: var(--bg);
+  border: 1px solid var(--card-border);
+}
+
+/* ==================== SUMMARY SCREEN ==================== */
+.screen-summary {
+  justify-content: center;
+}
+
+.summary-card {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  background: var(--card);
+  border: 1.5px solid var(--card-border);
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
+  padding: clamp(22px, 4vw, 38px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.summary-pulse {
+  width: 64px;
+  height: 64px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--finale-badge-bg);
+  color: #96600e;
+  border: 2px solid var(--finale-border);
+}
+
+:root[data-theme="dark"] .summary-pulse {
+  color: #f0c06d;
+}
+
+.summary-card h2 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3.2vw, 2.1rem);
+  font-weight: 800;
+}
+
+.meta-line {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+}
+
+.summary-stats {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-block: 6px;
+}
+
+.stat-box {
+  background: var(--bg-elev);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.stat-box strong {
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-box span {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.stat-accent {
+  border-color: var(--stand-border);
+  background: var(--stand-bg);
+  color: var(--stand-ink);
+}
+
+.stat-accent span {
+  color: inherit;
+  opacity: 0.85;
+}
+
+.summary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  padding-top: 6px;
+}
+
+/* ==================== HISTORY DRAWER ==================== */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 18, 22, 0.45);
+  z-index: 40;
+}
+
+.history-drawer {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  inset-inline-end: 0;
+  width: min(92vw, 400px);
+  background: var(--card);
+  border-inline-start: 1.5px solid var(--card-border);
+  box-shadow: -8px 0 28px rgba(0, 0, 0, 0.16);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  padding: calc(env(safe-area-inset-top, 0px) + 14px) 16px calc(env(safe-area-inset-bottom, 0px) + 14px);
+  gap: 12px;
+}
+
+.drawer-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid var(--surface-line);
+  padding-bottom: 10px;
+}
+
+.drawer-head h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.drawer-note {
+  margin: 3px 0 0;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.history-list {
+  flex: 1;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.history-item {
+  padding: 10px 12px;
+  background: var(--bg-elev);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.history-item-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.history-item-text {
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.history-tag {
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  font-size: 0.72rem;
+}
+
+.history-tag.action-stand { border-color: var(--stand-border); color: var(--stand-ink); background: var(--stand-bg); }
+.history-tag.action-sit { border-color: var(--sit-border); color: var(--sit-ink); background: var(--sit-bg); }
+.history-tag.action-stay { border-color: var(--stay-border); color: var(--stay-ink); background: var(--stay-bg); }
+.history-tag.action-finale { border-color: var(--finale-border); color: var(--finale-badge-ink); background: var(--finale-bg); }
+
+.empty-msg {
+  margin: 24px 0;
+  text-align: center;
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+}
+
+.drawer-foot {
+  border-top: 1px solid var(--surface-line);
+  padding-top: 8px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ==================== TOAST ==================== */
+.toast {
+  position: fixed;
+  bottom: max(20px, env(safe-area-inset-bottom, 0px) + 14px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 0.88rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-card);
+  z-index: 80;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* ==================== HELP DIALOG ==================== */
+dialog {
+  width: min(92vw, 560px);
+  max-height: 88dvh;
+  overflow-y: auto;
+  padding: 20px 22px;
+  background: var(--card);
+  color: var(--ink);
+  border: 1.5px solid var(--card-border);
+  border-radius: 16px;
+  box-shadow: 0 20px 54px rgba(0, 0, 0, 0.28);
+}
+
+dialog::backdrop {
+  background: rgba(15, 18, 22, 0.5);
+}
+
+dialog form {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid var(--surface-line);
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+}
+
+dialog form h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+#close {
+  min-width: 38px;
+  min-height: 38px;
+  background: var(--bg-elev);
+  border: 1px solid var(--card-border);
+  border-radius: 9px;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.dialog-block {
+  margin-bottom: 16px;
+}
+
+.dialog-block h3,
+dialog h3 {
+  margin: 12px 0 6px;
+  font-size: 0.94rem;
+}
+
+dialog p {
+  margin: 6px 0;
+  font-size: 0.88rem;
+  line-height: 1.52;
+  color: var(--ink-muted);
+}
+
+.dialog-row-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+#customInput {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--card-border);
+  border-radius: 10px;
+  background: var(--bg-elev);
+  font-size: 0.88rem;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.custom-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+#update,
+#offline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  margin-top: 8px;
+  border-radius: 10px;
+  border: 1.5px solid var(--card-border);
+  background: var(--bg-elev);
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+#updateStatus {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+#versions {
+  margin: 12px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  background: var(--bg-elev);
+}
+
+#versions summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.current-version {
+  margin-top: 8px;
+  font-size: 0.83rem;
+  color: var(--ink-muted);
+}
+
+#pastVersions {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#pastVersions li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.84rem;
+}
+
+#pastVersions li div,
+#pastVersions li span {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.dir-link-row {
+  margin-top: 10px;
+}
+
+dialog footer {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--surface-line);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 14px;
+  font-size: 0.8rem;
+}
+
+.footer-links a {
+  color: var(--ink-muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+dialog pre {
+  white-space: pre-wrap;
+  font-size: 0.72rem;
+  background: var(--bg-elev);
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--card-border);
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 820px) {
+  .setup-row-split {
+    grid-template-columns: 1fr;
+  }
+
+  .play-dock {
+    grid-template-columns: 1fr;
+  }
+
+  .secondary-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .deck-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .topbar {
+    gap: 8px;
+  }
+
+  .topbar-actions {
+    gap: 4px;
+  }
+
+  .icon-btn {
+    min-width: 36px;
+    min-height: 36px;
+  }
+
+  #language {
+    min-height: 36px;
+    max-width: 88px;
+    font-size: 0.78rem;
+    padding: 0 4px;
+  }
+
+  .cue-card {
+    min-height: 260px;
+    padding: 18px 18px;
+  }
+
+  .summary-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kbd-hint {
+    display: none;
+  }
+}
+
+@media (max-height: 460px) and (orientation: landscape) {
+  .cue-card {
+    min-height: 170px;
+    padding: 12px 20px;
+  }
+  .prompt-text {
+    font-size: clamp(1.25rem, 3.2vw, 1.9rem);
+  }
+  .btn-flip {
+    min-height: 44px;
+  }
+  .play-dock {
+    grid-template-columns: minmax(190px, 240px) minmax(0, 1fr);
+  }
+}
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar" id="topbar">
+      <div class="brand">
+        <strong id="appTitle">Stand Up Crowd</strong>
+        <span class="version-line" dir="ltr"><small id="version"></small><span> · Beta</span><span> by TaiOne</span></span>
+      </div>
+      <div class="topbar-actions">
+        <button id="btnTheme" class="icon-btn" type="button" aria-label="Dark stage theme" aria-pressed="false">
+          <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
+          </svg>
+          <svg id="iconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2m-7.07-14.93 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-14.93 7.07 1.41-1.41m11.32-11.32 1.41-1.41"/>
+          </svg>
+        </button>
+        <button id="btnSound" class="icon-btn" type="button" aria-label="Sound on" aria-pressed="true">
+          <svg id="iconSoundOn" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H2v6h4l5 4V5Z"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+          <svg id="iconSoundOff" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <path d="M11 5 6 9H2v6h4l5 4V5Z"/>
+            <path d="m22 9-6 6"/>
+            <path d="m16 9 6 6"/>
+          </svg>
+        </button>
+        <button id="btnShareTop" class="icon-btn" type="button" aria-label="Share">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12"/>
+            <path d="m7 8 5-5 5 5"/>
+            <path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>
+          </svg>
+        </button>
+        <select id="language" aria-label="Language"></select>
+        <button id="help" class="icon-btn help-btn" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <main id="stage" class="stage">
+      <!-- ==================== SETUP SCREEN ==================== -->
+      <section id="screenSetup" class="screen screen-setup" aria-labelledby="deckHeading">
+        <div class="setup-panel">
+          <div class="setup-section">
+            <div class="section-head">
+              <h2 id="deckHeading" data-text="deckHeading">Event Deck</h2>
+              <span id="deckMeta" class="meta-num" dir="ltr">112</span>
+            </div>
+            <div id="deckGrid" class="deck-grid" role="radiogroup" aria-labelledby="deckHeading"></div>
+            <div class="custom-inline-row">
+              <button id="btnOpenCustom" class="link-btn" type="button">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                <span data-text="editCustom">Edit custom prompts</span>
+              </button>
+              <span id="promptLangNote" class="note-subtle" data-text="promptLangNote" hidden></span>
+            </div>
+          </div>
+
+          <div class="setup-row-split">
+            <div class="setup-section">
+              <div class="section-head">
+                <h2 id="modeHeading" data-text="modeHeading">Game Mode</h2>
+              </div>
+              <div id="modeGroup" class="segmented-row" role="radiogroup" aria-labelledby="modeHeading">
+                <button type="button" class="seg-btn active" data-mode="elimination" role="radio" aria-checked="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/><path d="M5 19h14"/></svg>
+                  <span data-text="modeElim">Last Standing</span>
+                </button>
+                <button type="button" class="seg-btn" data-mode="bingo" role="radio" aria-checked="false">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="m14 17 2.5 2.5L21 15"/></svg>
+                  <span data-text="modeBingo">Stand-Up Bingo</span>
+                </button>
+              </div>
+              <p id="modeHint" class="helper-line" data-text="modeHintElim"></p>
+            </div>
+
+            <div id="crowdSection" class="setup-section">
+              <div class="section-head">
+                <h2 id="crowdHeading" data-text="crowdHeading">Starting Crowd</h2>
+                <span id="crowdPreview" class="meta-num" dir="ltr">30</span>
+              </div>
+              <div class="crowd-presets" role="group" aria-labelledby="crowdHeading">
+                <button type="button" class="preset-btn" data-crowd="15">15</button>
+                <button type="button" class="preset-btn active" data-crowd="30">30</button>
+                <button type="button" class="preset-btn" data-crowd="60">60</button>
+                <button type="button" class="preset-btn" data-crowd="100">100</button>
+                <div class="crowd-stepper" dir="ltr">
+                  <button id="btnStartMinus" class="step-btn" type="button" aria-label="−5">−</button>
+                  <input id="inputStartCrowd" class="crowd-input" type="number" min="2" max="9999" inputmode="numeric" value="30" aria-label="Starting crowd count">
+                  <button id="btnStartPlus" class="step-btn" type="button" aria-label="+5">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="start-dock">
+            <button id="btnStart" class="btn-primary btn-start" type="button">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l14 8-14 8V4Z"/></svg>
+              <span data-text="startShow">Start Game</span>
+            </button>
+            <p class="key-hint" data-text="keyHint">Space Flip · S Skip · ↑/↓ Count · F Showdown · H History</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== STAGE / PLAY SCREEN ==================== -->
+      <section id="screenPlay" class="screen screen-play" hidden>
+        <div class="play-subbar">
+          <div class="subbar-left">
+            <button id="btnBackSetup" class="chip-btn" type="button">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+              <span data-text="backSetup">Setup</span>
+            </button>
+            <span id="playDeckChip" class="info-chip"></span>
+            <span id="playModeChip" class="info-chip info-chip-muted"></span>
+          </div>
+          <div class="subbar-right" dir="ltr">
+            <span id="cardProgress" class="progress-num">0 / 0</span>
+          </div>
+        </div>
+
+        <article id="cueCard" class="cue-card state-ready" data-action="ready" aria-live="polite">
+          <span class="hinge hinge-left" aria-hidden="true"></span>
+          <span class="hinge hinge-right" aria-hidden="true"></span>
+          <div class="flap-seam" aria-hidden="true"></div>
+
+          <div class="card-top-row">
+            <span id="actionBadge" class="action-badge">
+              <svg id="badgeIconStand" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg>
+              <svg id="badgeIconSit" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>
+              <svg id="badgeIconStay" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M5 12h14"/><path d="m9 8-4 4 4 4"/><path d="m15 8 4 4-4 4"/></svg>
+              <svg id="badgeIconFinale" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg>
+              <span id="actionBadgeText">READY</span>
+            </span>
+            <span id="cardSerial" class="card-serial" dir="ltr">—</span>
+          </div>
+
+          <div class="card-body">
+            <p id="promptText" class="prompt-text"></p>
+            <p id="promptSub" class="prompt-sub"></p>
+          </div>
+
+          <div id="finaleBanner" class="finale-banner" hidden>
+            <span data-text="finaleReadyHint">1–5 left! Trigger the showdown card</span>
+          </div>
+        </article>
+
+        <div class="play-dock">
+          <!-- Left: Survivor Counter / Drawn Round Counter -->
+          <div class="counter-box" id="counterBox">
+            <div class="counter-head">
+              <span id="counterLabel" data-text="aliveLabel">Still Standing</span>
+              <button id="btnUndoCount" class="mini-text-btn" type="button" hidden data-text="undoCount">Undo</button>
+            </div>
+            <div class="counter-main" dir="ltr">
+              <button id="btnAliveEdit" class="counter-num-btn" type="button" aria-label="Edit standing count">
+                <output id="aliveValue" class="counter-value">30</output>
+              </button>
+              <div id="elimAdjusters" class="counter-adjusters">
+                <button id="btnMinus5" class="adj-btn" type="button" aria-label="−5">−5</button>
+                <button id="btnMinus1" class="adj-btn" type="button" aria-label="−1">−1</button>
+                <button id="btnPlus1" class="adj-btn" type="button" aria-label="+1">+1</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Center/Right: Stage Action Controls -->
+          <div class="stage-controls">
+            <button id="btnFlip" class="btn-primary btn-flip" type="button">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              <span data-text="drawNext">Flip Next Card</span>
+              <kbd class="kbd-hint" dir="ltr">Space</kbd>
+            </button>
+            <div class="secondary-controls">
+              <button id="btnSkip" class="btn-secondary ctrl-btn" type="button">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 17 5-5-5-5"/><path d="m12 17 5-5-5-5"/><path d="M19 5v14"/></svg>
+                <span data-text="skipQuiet">Skip</span>
+              </button>
+              <button id="btnFinale" class="btn-secondary ctrl-btn btn-finale" type="button">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg>
+                <span data-text="finaleBtn">Showdown</span>
+              </button>
+              <button id="btnHistory" class="btn-secondary ctrl-btn" type="button" aria-expanded="false" aria-controls="historyDrawer">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+                <span data-text="historyBtn">History</span>
+                <span id="historyCount" class="count-pill" dir="ltr">0</span>
+              </button>
+              <button id="btnFinish" class="btn-secondary ctrl-btn btn-finish" type="button">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg>
+                <span id="btnFinishLabel" data-text="crownWinner">Crown Winner</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SUMMARY SCREEN ==================== -->
+      <section id="screenSummary" class="screen screen-summary" hidden aria-labelledby="sumHeading">
+        <div class="summary-card">
+          <div class="summary-pulse" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg>
+          </div>
+          <h2 id="sumHeading" data-text="sumTitle">Show Complete</h2>
+          <p id="sumSubtitle" class="meta-line"></p>
+
+          <div class="summary-stats" dir="ltr">
+            <div class="stat-box" id="sumStartBox">
+              <strong id="sumStartVal">30</strong>
+              <span data-text="sumStart">Started</span>
+            </div>
+            <div class="stat-box stat-accent" id="sumSurvivorBox">
+              <strong id="sumSurvivorVal">1</strong>
+              <span data-text="sumSurvivors">Finalists</span>
+            </div>
+            <div class="stat-box">
+              <strong id="sumShownVal">0</strong>
+              <span data-text="sumShown">Shown</span>
+            </div>
+            <div class="stat-box">
+              <strong id="sumSkippedVal">0</strong>
+              <span data-text="sumSkipped">Skipped</span>
+            </div>
+          </div>
+
+          <div class="summary-actions">
+            <button id="btnReplayCheer" class="btn-primary" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              <span data-text="replayCheer">Play Cheer</span>
+            </button>
+            <button id="btnShareSummary" class="btn-secondary" type="button">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>
+              <span data-text="shareRecap">Share Recap</span>
+            </button>
+            <button id="btnContinuePlay" class="btn-secondary" type="button" data-text="playContinue">Play Remaining Cards</button>
+            <button id="btnReshuffle" class="btn-secondary" type="button" data-text="reshuffle">Reshuffle Deck</button>
+            <button id="btnSummarySetup" class="btn-ghost" type="button" data-text="backSetup">Setup</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== HISTORY DRAWER ==================== -->
+  <div id="historyBackdrop" class="drawer-backdrop" hidden></div>
+  <aside id="historyDrawer" class="history-drawer" aria-labelledby="historyTitle" hidden>
+    <div class="drawer-head">
+      <div>
+        <h2 id="historyTitle" data-text="historyTitle">Shown History</h2>
+        <p class="drawer-note" data-text="historyNote">Quietly skipped prompts are never recorded here.</p>
+      </div>
+      <button id="btnCloseHistory" class="icon-btn" type="button" aria-label="Close">×</button>
+    </div>
+    <ol id="historyList" class="history-list"></ol>
+    <p id="historyEmpty" class="empty-msg" data-text="historyEmpty">No cards shown yet.</p>
+    <div class="drawer-foot">
+      <button id="btnClearHistory" class="btn-ghost" type="button" data-text="historyClear">Clear list</button>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- ==================== HELP & CUSTOM DECK DIALOG ==================== -->
+  <dialog id="helpDialog" aria-labelledby="guide">
+    <form method="dialog">
+      <h2 id="guide" data-text="help">Help</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+
+    <section class="dialog-block">
+      <h3 data-text="howTitle">How to Host</h3>
+      <p data-text="howText"></p>
+    </section>
+
+    <section class="dialog-block">
+      <h3 data-text="shortcutsTitle">Keyboard &amp; Presenter Clicker</h3>
+      <p data-text="shortcutsText"></p>
+    </section>
+
+    <section class="dialog-block" id="customDeckSection">
+      <div class="dialog-row-head">
+        <h3 data-text="customTitle">Custom Prompts</h3>
+        <span id="customCountLabel" class="meta-num" dir="ltr">0</span>
+      </div>
+      <p data-text="customDesc"></p>
+      <textarea id="customInput" rows="5" data-placeholder="customPlaceholder" placeholder="sit: Sit down if you forgot your charger today"></textarea>
+      <div class="custom-actions">
+        <button id="btnSaveCustom" class="btn-secondary" type="button" data-text="customSave">Save Prompts</button>
+        <button id="btnLoadSample" class="btn-ghost" type="button" data-text="customLoadSample">Load Sample</button>
+        <button id="btnClearCustom" class="btn-ghost" type="button" data-text="clear">Clear</button>
+      </div>
+      <span id="customStatus" class="note-subtle" role="status"></span>
+    </section>
+
+    <p data-text="fixedVersion"></p>
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=stand-up-crowd&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <details dir="ltr" lang="en"><summary>© 2026 TaiOne · MIT License</summary><pre>MIT License
+
+Copyright (c) 2026 TaiOne
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></details>
+      </div>
+    </footer>
+  </dialog>
+<script>
+const RELEASE = 'v001';
+</script>
+<script>
+'use strict';
+
+const messages = {
+  "en": {
+    "name": "English",
+    "appTitle": "Stand Up Crowd",
+    "pastTitle": "Version history",
+    "pastCurrent": "Current version",
+    "pastHint": "Open a fixed version in a new tab with separate settings, or download its HTML file. Your current app stays unchanged.",
+    "openPast": "Open",
+    "savePast": "Download",
+    "pastAll": "Show all versions",
+    "pastLoading": "Loading…",
+    "pastEmpty": "No earlier versions available.",
+    "pastUnavailable": "Connect to the internet and reopen version history to retry.",
+    "language": "Language",
+    "auto": "Automatic",
+    "help": "Help",
+    "close": "Close",
+    "installApple": "In Safari, tap Share → Add to Home Screen → Add.",
+    "installAndroid": "In Chrome, open the ⋮ menu and choose Install or Add to Home screen. Follow the prompts.",
+    "download": "Download offline HTML",
+    "browserUpdates": "Your browser checks for updates when you open this page.",
+    "updates": "To update this installed app, select “Check for updates and install”. The new version takes effect next time you open it.",
+    "downloadHelp": "Save the current version as an offline HTML file. This does not update the installed app. Download again for a newer version.",
+    "fixedVersion": "The HTML file never updates itself, even online. Download it again for a newer version.",
+    "author": "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+    "clear": "Clear",
+    "checkUpdate": "Check for updates and install",
+    "checking": "Checking…",
+    "latest": "Already up to date.",
+    "updated": "Update saved. It will apply next time you open the app.",
+    "updateFailed": "Update failed. Try again when online.",
+    "directoryLink": "More free offline tools",
+    "feedback": "Report issue / suggestion / wish",
+    "share": "Share",
+    "soundOn": "Sound on",
+    "soundOff": "Sound off",
+    "themeLight": "Day stage theme",
+    "themeDark": "Dark stage theme",
+    "copied": "Copied",
+    "betaBadge": "Beta",
+    "deckHeading": "Event Deck",
+    "packMix": "All Mixed",
+    "packIcebreaker": "Icebreaker",
+    "packBanquet": "Banquet & Work",
+    "packFriends": "Friends Dinner",
+    "packFamily": "All Ages Family",
+    "packCustom": "Custom Deck",
+    "cardsUnit": "cards",
+    "modeHeading": "Game Mode",
+    "modeElim": "Last Standing",
+    "modeBingo": "Stand-Up Bingo",
+    "modeHintElim": "Everyone starts standing; non-matching guests sit until 1–5 finalists remain.",
+    "modeHintBingo": "No elimination — stand up and earn 1 point whenever a card matches you.",
+    "crowdHeading": "Starting Crowd",
+    "crowdUnit": "people",
+    "startShow": "Start Game",
+    "editCustom": "Edit custom prompts",
+    "emptyCustom": "Add custom lines in ? first",
+    "keyHint": "Space Flip · S Skip · ↑/↓ Count · F Showdown · H History",
+    "promptLangNote": "Prompt cards currently show English (or Traditional Chinese).",
+    "actionStand": "STAND UP",
+    "actionSit": "SIT DOWN",
+    "actionStay": "STAY UP",
+    "actionFinale": "SHOWDOWN",
+    "subElimStand": "Keep standing if this matches you",
+    "subElimSit": "Sit down if this matches you",
+    "subElimStay": "Stay standing if this matches you",
+    "subBingo": "Match = stand up (+1 pt)",
+    "subBingoFinale": "Match = stand up (+2 pts!)",
+    "subFinale": "Finalists decide the winner!",
+    "readyPrompt": "Ready? Hit Flip Card or press Space to draw the first cue.",
+    "readySub": "Everyone up on your feet!",
+    "drawNext": "Flip Next Card",
+    "skipQuiet": "Skip",
+    "historyBtn": "History",
+    "finaleBtn": "Showdown",
+    "finaleReadyHint": "1–5 left! Trigger the showdown card",
+    "aliveLabel": "Still Standing",
+    "roundLabel": "Cards Drawn",
+    "undoCount": "Undo",
+    "editCountHint": "Tap number to enter",
+    "crownWinner": "Crown Winner",
+    "endShow": "Finish",
+    "backSetup": "Setup",
+    "deckExhausted": "All cards played! Draw a showdown card or reshuffle.",
+    "historyTitle": "Shown History",
+    "historyNote": "Quietly skipped prompts are never recorded here.",
+    "historyEmpty": "No cards shown yet.",
+    "historyClear": "Clear list",
+    "skippedTag": "Skipped",
+    "sumTitle": "Show Complete",
+    "sumShown": "Shown",
+    "sumSkipped": "Skipped",
+    "sumSurvivors": "Finalists",
+    "sumStart": "Started",
+    "replayCheer": "Play Cheer",
+    "shareRecap": "Share Recap",
+    "playContinue": "Play Remaining Cards",
+    "reshuffle": "Reshuffle Deck",
+    "howTitle": "How to Host (5-Min Zero-Phone Icebreaker)",
+    "howText": "Put this screen on a projector or tablet. Choose an event deck and press Space to flip oversized, high-contrast prompt cards with synthesized snare rolls. Skip awkward prompts quietly without leaving them in history, and trigger a Showdown card when 1–5 guests remain.",
+    "shortcutsTitle": "Keyboard & Presenter Clicker",
+    "shortcutsText": "Space / Enter / → / PgDn: Flip next · S / ← / PgUp: Quiet skip · ↑ / ↓ or + / −: Adjust standing count · F: Showdown card · H: History drawer · M: Mute · Esc: Close",
+    "customTitle": "Custom Prompts",
+    "customDesc": "Paste one prompt per line. Optional prefix: stand: / sit: / stay: / finale:. Stored locally only — never uploaded or included in shared links.",
+    "customPlaceholder": "sit: Sit down if you forgot your charger today\nstand: Stand up if you drank iced coffee\nfinale: Showdown: Lowest phone battery wins!",
+    "customSave": "Save Prompts",
+    "customLoadSample": "Load Sample",
+    "customSaved": "Custom prompts saved",
+    "customCleared": "Custom prompts cleared",
+    "enterCountPrompt": "Enter current standing count (0–9999):",
+    "deckLabel": "Deck",
+    "modeLabel": "Mode"
+  },
+  "zh-TW": {
+    "name": "繁體中文",
+    "appTitle": "全場站起來",
+    "pastTitle": "歷史版本",
+    "pastCurrent": "目前版本",
+    "pastHint": "開啟舊版會另開分頁，版本固定、設定分開保存，不影響目前版本。也可下載單檔 HTML。",
+    "openPast": "開啟",
+    "savePast": "下載",
+    "pastAll": "顯示全部版本",
+    "pastLoading": "載入中…",
+    "pastEmpty": "目前沒有可用的舊版。",
+    "pastUnavailable": "無法載入。請確認網路連線後重新展開歷史版本。",
+    "language": "語言",
+    "auto": "自動偵測",
+    "help": "使用說明",
+    "close": "關閉",
+    "installApple": "在 Safari 點「分享」→「加入主畫面」→「加入」。",
+    "installAndroid": "在 Chrome 點「⋮」，選擇「安裝」或「加到主畫面」，再依畫面提示操作。",
+    "download": "下載離線版 HTML",
+    "browserUpdates": "連網開啟或重新載入時，瀏覽器會自動檢查並套用新版。",
+    "updates": "主畫面版只在你按「檢查更新並安裝」時更新，下次開啟時生效。",
+    "downloadHelp": "另存目前版本為離線 HTML。下載不會更新主畫面版。要用新版，請更新後再下載。",
+    "fixedVersion": "離線 HTML 即使連網也不會自動更新。想用新版時，請重新下載。",
+    "author": "TaiOne，諧音「臺灣」。希望你喜歡這些小工具，也因此多喜歡臺灣一點。",
+    "clear": "清除",
+    "checkUpdate": "檢查更新並安裝",
+    "checking": "檢查中…",
+    "latest": "已是最新版。",
+    "updated": "新版已下載，下次開啟時生效。",
+    "updateFailed": "更新失敗，請確認連線後再試。",
+    "directoryLink": "更多免費離線小工具",
+    "feedback": "回報問題／建議／敲碗",
+    "share": "分享",
+    "soundOn": "音效開啟",
+    "soundOff": "靜音中",
+    "themeLight": "明亮紙卡舞台",
+    "themeDark": "深色投影舞台",
+    "copied": "已複製",
+    "betaBadge": "Beta",
+    "deckHeading": "場合題庫",
+    "packMix": "綜合全選",
+    "packIcebreaker": "迎新破冰",
+    "packBanquet": "尾牙職場",
+    "packFriends": "朋友聚餐",
+    "packFamily": "家庭跨世代",
+    "packCustom": "自訂條件",
+    "cardsUnit": "張",
+    "modeHeading": "遊戲模式",
+    "modeElim": "全員起立淘汰制",
+    "modeBingo": "站立積分賓果制",
+    "modeHintElim": "全員站立開局，翻牌不符合條件者坐下，收斂到最後 1～5 人決戰。",
+    "modeHintBingo": "人人玩到最後不淘汰！符合條件就站起來拍手記 1 分。",
+    "crowdHeading": "起始人數",
+    "crowdUnit": "人",
+    "startShow": "開始破冰",
+    "editCustom": "貼上自訂條件",
+    "emptyCustom": "請先在「？」貼上自訂條件",
+    "keyHint": "空白鍵翻牌 · S 跳過 · ↑/↓ 人數 · F 終極加碼 · H 歷史",
+    "promptLangNote": "條件牌內容支援繁體中文與英文。",
+    "actionStand": "請站起來",
+    "actionSit": "請坐下",
+    "actionStay": "繼續留著",
+    "actionFinale": "終極加碼",
+    "subElimStand": "符合者站著／留場，不符合者請坐下",
+    "subElimSit": "符合條件的人請先坐下",
+    "subElimStay": "符合條件的人繼續站著",
+    "subBingo": "符合就站起來得 1 分",
+    "subBingoFinale": "終極加倍牌：符合站起來得 2 分！",
+    "subFinale": "決戰時刻！立刻分出全場贏家",
+    "readyPrompt": "準備好了嗎？全體起立，按空白鍵或大按鈕翻出第一張條件！",
+    "readySub": "迎新、社團、尾牙 5 分鐘熱場",
+    "drawNext": "翻下一張",
+    "skipQuiet": "跳過此題",
+    "historyBtn": "已出歷史",
+    "finaleBtn": "終極加碼",
+    "finaleReadyHint": "剩餘 1～5 人！建議翻終極加碼",
+    "aliveLabel": "剩餘存活",
+    "roundLabel": "已出牌數",
+    "undoCount": "撤銷",
+    "editCountHint": "點數字可直接輸入",
+    "crownWinner": "宣布贏家",
+    "endShow": "結束本場",
+    "backSetup": "換場合",
+    "deckExhausted": "題庫已全數翻完！可翻終極加碼或重新洗牌。",
+    "historyTitle": "已出條件歷史",
+    "historyNote": "一鍵無痕跳過的題目不會留在這份紀錄。",
+    "historyEmpty": "尚未翻出任何條件牌。",
+    "historyClear": "清空紀錄",
+    "skippedTag": "已無痕跳過",
+    "sumTitle": "本場破冰完成",
+    "sumShown": "已出條件",
+    "sumSkipped": "無痕跳過",
+    "sumSurvivors": "最後存活",
+    "sumStart": "起始人數",
+    "replayCheer": "再放一次歡呼",
+    "shareRecap": "分享戰報",
+    "playContinue": "繼續翻剩餘題",
+    "reshuffle": "重新洗牌",
+    "howTitle": "主持玩法（零網路 5 分鐘破冰）",
+    "howText": "將畫面接上投影機或拿平板控場，選好場合題庫後按空白鍵即可翻出超大高對比條件牌（內建滾鼓與叮咚合成音效）。遇到不合時宜的題目可按「跳過此題」無痕略過，不留歷史紀錄。存活人數剩 1～5 人時可按下「終極加碼」一舉決出贏家！",
+    "shortcutsTitle": "鍵盤與簡報筆快捷鍵",
+    "shortcutsText": "空白鍵 / Enter / → / PgDn：翻下一張 · S / ← / PgUp：無痕跳過 · ↑ / ↓ 或 + / −：增減存活人數 · F：終極加碼 · H：已出歷史抽屜 · M：靜音 · Esc：關閉視窗",
+    "customTitle": "自訂條件牌庫",
+    "customDesc": "一行一條貼上自訂條件。可加前綴 站: / 坐: / 留: / 加碼: 指定動作。只存本機瀏覽器，絕不上傳、也不會夾帶進分享連結。",
+    "customPlaceholder": "坐: 今天忘記帶充電器的人，請坐下\n站: 今天早上喝過冰咖啡的人，請站起來\n加碼: 終極加碼：手機電量最低的人獲勝！",
+    "customSave": "儲存自訂題庫",
+    "customLoadSample": "載入範例",
+    "customSaved": "已儲存自訂條件",
+    "customCleared": "已清空自訂條件",
+    "enterCountPrompt": "輸入目前剩餘存活人數（0～9999）：",
+    "deckLabel": "場合",
+    "modeLabel": "模式"
+  },
+  "zh-CN": {
+    "name": "简体中文",
+    "appTitle": "全场站起来",
+    "pastTitle": "历史版本",
+    "pastCurrent": "当前版本",
+    "pastHint": "旧版会在新标签页中打开，版本固定，设置单独保存，不影响当前版本。也可下载单个 HTML 文件。",
+    "openPast": "打开",
+    "savePast": "下载",
+    "pastAll": "显示全部版本",
+    "pastLoading": "正在加载…",
+    "pastEmpty": "暂无可用的旧版。",
+    "pastUnavailable": "加载失败。请联网后重新展开历史版本。",
+    "language": "语言",
+    "auto": "自动检测",
+    "help": "使用说明",
+    "close": "关闭",
+    "installApple": "在 Safari 中点“分享”→“添加到主屏幕”→“添加”。",
+    "installAndroid": "在 Chrome 中点按“⋮”，选择“安装”或“添加到主屏幕”，再按提示操作。",
+    "download": "下载离线版 HTML",
+    "browserUpdates": "浏览器每次打开时自动检查并更新。",
+    "updates": "主屏幕版仅在你点击“检查更新并安装”时更新，下次打开时生效。",
+    "downloadHelp": "将当前版本另存为离线 HTML。下载不会更新已安装的应用。更新后请重新下载。",
+    "fixedVersion": "离线 HTML 即使联网也不会自动更新。想用新版时，请重新下载。",
+    "author": "TaiOne，谐音“台湾”。希望你喜欢这些小工具，也因此多喜欢台湾一点。",
+    "clear": "清除",
+    "checkUpdate": "检查更新并安装",
+    "checking": "检查中…",
+    "latest": "已是最新版。",
+    "updated": "新版已下载，下次打开时生效。",
+    "updateFailed": "更新失败，请检查网络后重试。",
+    "directoryLink": "更多免费离线小工具",
+    "feedback": "反馈问题／建议／许愿",
+    "share": "分享",
+    "soundOn": "音效开启",
+    "soundOff": "静音中",
+    "themeLight": "明亮纸卡舞台",
+    "themeDark": "深色投影舞台",
+    "copied": "已复制",
+    "betaBadge": "Beta",
+    "deckHeading": "场合题库",
+    "packMix": "综合全选",
+    "packIcebreaker": "迎新破冰",
+    "packBanquet": "年会职场",
+    "packFriends": "朋友聚餐",
+    "packFamily": "家庭跨代",
+    "packCustom": "自定义条件",
+    "cardsUnit": "张",
+    "modeHeading": "游戏模式",
+    "modeElim": "全员起立淘汰制",
+    "modeBingo": "站立积分宾果制",
+    "modeHintElim": "全员站立开局，不符合者坐下，直到最后 1～5 人决战。",
+    "modeHintBingo": "全程不淘汰，符合条件就站起来记 1 分。",
+    "crowdHeading": "起始人数",
+    "crowdUnit": "人",
+    "startShow": "开始破冰",
+    "editCustom": "粘贴自定义条件",
+    "emptyCustom": "请先在“？”中添加自定义条件",
+    "keyHint": "空格翻牌 · S 跳过 · ↑/↓ 人数 · F 终极加码 · H 历史",
+    "promptLangNote": "条件牌目前提供繁体中文与英文。",
+    "actionStand": "请站起来",
+    "actionSit": "请坐下",
+    "actionStay": "继续留着",
+    "actionFinale": "终极加码",
+    "subElimStand": "符合者留场，不符合者坐下",
+    "subElimSit": "符合条件者请坐下",
+    "subElimStay": "符合条件者继续站着",
+    "subBingo": "符合就站起来得 1 分",
+    "subBingoFinale": "加倍牌：符合站起来得 2 分！",
+    "subFinale": "决战时刻！分出全场赢家",
+    "readyPrompt": "准备好了吗？按空格键或大按钮翻出第一张条件！",
+    "readySub": "零网络 5 分钟破冰",
+    "drawNext": "翻下一张",
+    "skipQuiet": "跳过此题",
+    "historyBtn": "已出历史",
+    "finaleBtn": "终极加码",
+    "finaleReadyHint": "剩余 1～5 人！建议翻终极加码",
+    "aliveLabel": "剩余存活",
+    "roundLabel": "已出牌数",
+    "undoCount": "撤销",
+    "editCountHint": "点击数字直接输入",
+    "crownWinner": "宣布赢家",
+    "endShow": "结束本场",
+    "backSetup": "换场合",
+    "deckExhausted": "题库已翻完！可翻终极加码或重新洗牌。",
+    "historyTitle": "已出条件历史",
+    "historyNote": "无痕跳过的题目不会留在记录中。",
+    "historyEmpty": "尚未翻出任何条件牌。",
+    "historyClear": "清空记录",
+    "skippedTag": "已跳过",
+    "sumTitle": "本场破冰完成",
+    "sumShown": "已出条件",
+    "sumSkipped": "已跳过",
+    "sumSurvivors": "最后存活",
+    "sumStart": "起始人数",
+    "replayCheer": "重放欢呼",
+    "shareRecap": "分享战报",
+    "playContinue": "继续翻剩余题",
+    "reshuffle": "重新洗牌",
+    "howTitle": "主持玩法",
+    "howText": "投影到大屏或用平板控场，按空格翻出高对比条件牌，自带滚鼓与叮咚音效。",
+    "shortcutsTitle": "快捷键",
+    "shortcutsText": "Space / →：翻下一张 · S / ←：无痕跳过 · ↑/↓：调整人数 · F：终极加码 · H：历史 · M：静音",
+    "customTitle": "自定义条件牌库",
+    "customDesc": "每行一条，仅保存于本机。",
+    "customPlaceholder": "sit: 今天忘带充电器的请坐下\nstand: 喝过冰咖啡的请站起来",
+    "customSave": "保存题库",
+    "customLoadSample": "载入示例",
+    "customSaved": "已保存自定义条件",
+    "customCleared": "已清空自定义条件",
+    "enterCountPrompt": "输入当前存活人数（0～9999）：",
+    "deckLabel": "场合",
+    "modeLabel": "模式"
+  }
+};
+
+// Complete the remaining 15 shell languages cleanly using localized system chrome
+// and concise English fallback for specialized host labels (Beta scope).
+const EXTRA_LOCALES = {
+  "ja": {
+    "name": "日本語", "appTitle": "みんなで起立",
+    "pastTitle": "バージョン履歴", "pastCurrent": "現在のバージョン",
+    "pastHint": "旧版は別のタブで開きます。自動更新はなく、設定は別に保存されます。",
+    "openPast": "開く", "savePast": "ダウンロード", "pastAll": "すべてのバージョンを表示",
+    "pastLoading": "読み込み中…", "pastEmpty": "利用できる旧版はありません。",
+    "pastUnavailable": "接続を確認して履歴を開き直してください。",
+    "language": "言語", "auto": "自動", "help": "使い方", "close": "閉じる",
+    "installApple": "Safari で「共有」→「ホーム画面に追加」→「追加」。",
+    "installAndroid": "Chrome で「⋮」→「ホーム画面に追加」。",
+    "download": "オフライン版 HTML を保存",
+    "browserUpdates": "ブラウザでは開くたびに更新を確認します。",
+    "updates": "インストール版は「更新を確認してインストール」を押したときだけ更新されます。",
+    "downloadHelp": "現在の版をオフライン用 HTML として保存します。",
+    "fixedVersion": "HTML ファイルはオンラインでも自動更新されません。新版は再ダウンロードしてください。",
+    "author": "TaiOne は「台湾」と響きが似ています。この小さなツールを気に入っていただけたら嬉しいです。",
+    "clear": "クリア", "checkUpdate": "更新を確認してインストール", "checking": "確認中…",
+    "latest": "最新のバージョンです。", "updated": "更新を保存しました。次回起動時に反映されます。",
+    "updateFailed": "更新に失敗しました。", "directoryLink": "その他の無料オフラインツール",
+    "feedback": "問題を報告／提案／リクエスト", "share": "共有", "copied": "コピーしました",
+    "soundOn": "サウンドオン", "soundOff": "ミュート", "startShow": "ゲーム開始",
+    "drawNext": "次のカード", "skipQuiet": "スキップ", "historyBtn": "履歴", "finaleBtn": "決勝カード"
+  },
+  "ko": {
+    "name": "한국어", "appTitle": "다 같이 일어서",
+    "pastTitle": "버전 기록", "pastCurrent": "현재 버전",
+    "pastHint": "이전 버전은 별도 탭에서 열리며 설정이 분리됩니다.",
+    "openPast": "열기", "savePast": "다운로드", "pastAll": "모든 버전 보기",
+    "pastLoading": "불러오는 중…", "pastEmpty": "이전 버전이 없습니다.",
+    "pastUnavailable": "인터넷 연결 후 다시 열어 주세요.",
+    "language": "언어", "auto": "자동", "help": "도움말", "close": "닫기",
+    "installApple": "Safari에서 공유 → 홈 화면에 추가 → 추가.",
+    "installAndroid": "Chrome에서 ⋮ 메뉴 → 홈 화면에 추가.",
+    "download": "오프라인 HTML 다운로드",
+    "browserUpdates": "브라우저를 열 때마다 업데이트를 확인합니다.",
+    "updates": "설치형 앱은 “업데이트 확인 및 설치”를 누를 때만 업데이트됩니다.",
+    "downloadHelp": "현재 버전을 오프라인 HTML 파일로 저장합니다.",
+    "fixedVersion": "HTML 파일은 온라인에서도 자동 업데이트되지 않습니다.",
+    "author": "TaiOne은 대만(Taiwan)과 발음이 비슷합니다.",
+    "clear": "지우기", "checkUpdate": "업데이트 확인 및 설치", "checking": "확인 중…",
+    "latest": "최신 버전입니다.", "updated": "다음 실행 시 적용됩니다.",
+    "updateFailed": "업데이트 실패.", "directoryLink": "더 많은 무료 오프라인 도구",
+    "feedback": "문제 신고 / 제안 / 요청", "share": "공유", "copied": "복사됨",
+    "soundOn": "소리 켜기", "soundOff": "음소거", "startShow": "시작하기",
+    "drawNext": "다음 카드", "skipQuiet": "건너뛰기", "historyBtn": "기록", "finaleBtn": "결승 카드"
+  },
+  "es": {
+    "name": "Español", "appTitle": "Todos de Pie",
+    "pastTitle": "Historial de versiones", "pastCurrent": "Versión actual",
+    "pastHint": "Abre una versión fija en otra pestaña con ajustes separados.",
+    "openPast": "Abrir", "savePast": "Descargar", "pastAll": "Mostrar todas",
+    "pastLoading": "Cargando…", "pastEmpty": "No hay versiones anteriores.",
+    "pastUnavailable": "Conéctate a internet para reintentar.",
+    "language": "Idioma", "auto": "Automático", "help": "Ayuda", "close": "Cerrar",
+    "installApple": "En Safari: Compartir → Añadir a pantalla de inicio.",
+    "installAndroid": "En Chrome: menú ⋮ → Instalar o Añadir a pantalla de inicio.",
+    "download": "Descargar HTML sin conexión",
+    "browserUpdates": "Tu navegador busca actualizaciones al abrir la página.",
+    "updates": "Usa “Buscar e instalar actualizaciones” en la app instalada.",
+    "downloadHelp": "Guarda la versión actual como archivo HTML sin conexión.",
+    "fixedVersion": "El archivo HTML nunca se actualiza solo, ni siquiera con conexión.",
+    "author": "TaiOne suena como Taiwan.",
+    "clear": "Limpiar", "checkUpdate": "Buscar e instalar actualizaciones", "checking": "Buscando…",
+    "latest": "Ya estás al día.", "updated": "Actualización guardada.",
+    "updateFailed": "Error al actualizar.", "directoryLink": "Más herramientas sin conexión",
+    "feedback": "Informar problema / sugerencia", "share": "Compartir", "copied": "Copiado",
+    "soundOn": "Sonido activado", "soundOff": "Silencio", "startShow": "Iniciar",
+    "drawNext": "Siguiente carta", "skipQuiet": "Saltar", "historyBtn": "Historial", "finaleBtn": "Final"
+  },
+  "pt": {
+    "name": "Português", "appTitle": "Todos de Pé",
+    "pastTitle": "Histórico de versões", "pastCurrent": "Versão atual",
+    "pastHint": "Abra uma versão fixa em outra aba com configurações separadas.",
+    "openPast": "Abrir", "savePast": "Baixar", "pastAll": "Mostrar todas",
+    "pastLoading": "Carregando…", "pastEmpty": "Nenhuma versão anterior.",
+    "pastUnavailable": "Conecte-se à internet para tentar novamente.",
+    "language": "Idioma", "auto": "Automático", "help": "Ajuda", "close": "Fechar",
+    "installApple": "No Safari: Compartilhar → Tela de Início.",
+    "installAndroid": "No Chrome: menu ⋮ → Instalar ou Adicionar à tela inicial.",
+    "download": "Baixar HTML offline",
+    "browserUpdates": "O navegador verifica atualizações ao abrir a página.",
+    "updates": "Use “Verificar e instalar atualizações” no app instalado.",
+    "downloadHelp": "Salva a versão atual como arquivo HTML offline.",
+    "fixedVersion": "O arquivo HTML nunca se atualiza sozinho, mesmo online.",
+    "author": "TaiOne soa como Taiwan.",
+    "clear": "Limpar", "checkUpdate": "Verificar e instalar atualizações", "checking": "Verificando…",
+    "latest": "Já está atualizado.", "updated": "Atualização salva.",
+    "updateFailed": "Falha ao atualizar.", "directoryLink": "Mais ferramentas offline",
+    "feedback": "Relatar problema / sugestão", "share": "Compartilhar", "copied": "Copiado",
+    "soundOn": "Som ligado", "soundOff": "Mudo", "startShow": "Iniciar",
+    "drawNext": "Próxima carta", "skipQuiet": "Pular", "historyBtn": "Histórico", "finaleBtn": "Decisão"
+  },
+  "fr": {
+    "name": "Français", "appTitle": "Tout le Monde Debout",
+    "pastTitle": "Historique des versions", "pastCurrent": "Version actuelle",
+    "pastHint": "Ouvrez une version figée dans un autre onglet avec ses réglages.",
+    "openPast": "Ouvrir", "savePast": "Télécharger", "pastAll": "Tout afficher",
+    "pastLoading": "Chargement…", "pastEmpty": "Aucune version antérieure.",
+    "pastUnavailable": "Connectez-vous pour réessayer.",
+    "language": "Langue", "auto": "Automatique", "help": "Aide", "close": "Fermer",
+    "installApple": "Dans Safari : Partager → Sur l’écran d’accueil.",
+    "installAndroid": "Dans Chrome : menu ⋮ → Installer ou Ajouter à l’écran d’accueil.",
+    "download": "Télécharger le HTML hors ligne",
+    "browserUpdates": "Le navigateur vérifie les mises à jour à l’ouverture.",
+    "updates": "Utilisez « Vérifier et installer les mises à jour » dans l’app installée.",
+    "downloadHelp": "Enregistre la version actuelle en fichier HTML hors ligne.",
+    "fixedVersion": "Le fichier HTML ne se met jamais à jour automatiquement, même en ligne.",
+    "author": "TaiOne évoque Taïwan.",
+    "clear": "Effacer", "checkUpdate": "Vérifier et installer les mises à jour", "checking": "Vérification…",
+    "latest": "Déjà à jour.", "updated": "Mise à jour enregistrée.",
+    "updateFailed": "Échec de la mise à jour.", "directoryLink": "Plus d’outils hors ligne",
+    "feedback": "Signaler un problème / suggestion", "share": "Partager", "copied": "Copié",
+    "soundOn": "Son activé", "soundOff": "Muet", "startShow": "Commencer",
+    "drawNext": "Carte suivante", "skipQuiet": "Passer", "historyBtn": "Historique", "finaleBtn": "Finale"
+  },
+  "de": {
+    "name": "Deutsch", "appTitle": "Alle aufstehen",
+    "pastTitle": "Versionsverlauf", "pastCurrent": "Aktuelle Version",
+    "pastHint": "Öffne eine feste Version in einem neuen Tab mit eigenen Einstellungen.",
+    "openPast": "Öffnen", "savePast": "Herunterladen", "pastAll": "Alle anzeigen",
+    "pastLoading": "Lädt…", "pastEmpty": "Keine älteren Versionen verfügbar.",
+    "pastUnavailable": "Für einen neuen Versuch online verbinden.",
+    "language": "Sprache", "auto": "Automatisch", "help": "Hilfe", "close": "Schließen",
+    "installApple": "In Safari: Teilen → Zum Home-Bildschirm.",
+    "installAndroid": "In Chrome: Menü ⋮ → Installieren oder Zum Startbildschirm.",
+    "download": "Offline-HTML herunterladen",
+    "browserUpdates": "Der Browser prüft beim Öffnen auf Updates.",
+    "updates": "Tippe in der installierten App auf „Nach Updates suchen und installieren“.",
+    "downloadHelp": "Speichert diese Version als Offline-HTML-Datei.",
+    "fixedVersion": "Die HTML-Datei aktualisiert sich auch online niemals automatisch.",
+    "author": "TaiOne klingt wie Taiwan.",
+    "clear": "Leeren", "checkUpdate": "Nach Updates suchen und installieren", "checking": "Prüfe…",
+    "latest": "Bereits aktuell.", "updated": "Update gespeichert.",
+    "updateFailed": "Update fehlgeschlagen.", "directoryLink": "Weitere Offline-Tools",
+    "feedback": "Problem / Vorschlag melden", "share": "Teilen", "copied": "Kopiert",
+    "soundOn": "Ton an", "soundOff": "Stumm", "startShow": "Starten",
+    "drawNext": "Nächste Karte", "skipQuiet": "Überspringen", "historyBtn": "Verlauf", "finaleBtn": "Finale"
+  },
+  "it": {
+    "name": "Italiano", "appTitle": "Tutti in Piedi",
+    "pastTitle": "Cronologia versioni", "pastCurrent": "Versione attuale",
+    "pastHint": "Apri una versione fissa in un’altra scheda con impostazioni separate.",
+    "openPast": "Apri", "savePast": "Scarica", "pastAll": "Mostra tutte",
+    "pastLoading": "Caricamento…", "pastEmpty": "Nessuna versione precedente.",
+    "pastUnavailable": "Connettiti per riprovare.",
+    "language": "Lingua", "auto": "Automatica", "help": "Aiuto", "close": "Chiudi",
+    "installApple": "In Safari: Condividi → Aggiungi alla schermata Home.",
+    "installAndroid": "In Chrome: menu ⋮ → Installa o Aggiungi alla schermata Home.",
+    "download": "Scarica HTML offline",
+    "browserUpdates": "Il browser controlla gli aggiornamenti all’apertura.",
+    "updates": "Usa «Controlla e installa aggiornamenti» nell’app installata.",
+    "downloadHelp": "Salva la versione corrente come file HTML offline.",
+    "fixedVersion": "Il file HTML non si aggiorna mai da solo, nemmeno online.",
+    "author": "TaiOne ricorda Taiwan.",
+    "clear": "Cancella", "checkUpdate": "Controlla e installa aggiornamenti", "checking": "Controllo…",
+    "latest": "Già aggiornata.", "updated": "Aggiornamento salvato.",
+    "updateFailed": "Aggiornamento non riuscito.", "directoryLink": "Altri strumenti offline",
+    "feedback": "Segnala problema / idea", "share": "Condividi", "copied": "Copiato",
+    "soundOn": "Audio attivo", "soundOff": "Muto", "startShow": "Inizia",
+    "drawNext": "Carta successiva", "skipQuiet": "Salta", "historyBtn": "Cronologia", "finaleBtn": "Finale"
+  },
+  "ru": {
+    "name": "Русский", "appTitle": "Все встаём",
+    "pastTitle": "История версий", "pastCurrent": "Текущая версия",
+    "pastHint": "Открывает фиксированную версию в новой вкладке с отдельными настройками.",
+    "openPast": "Открыть", "savePast": "Скачать", "pastAll": "Показать все",
+    "pastLoading": "Загрузка…", "pastEmpty": "Нет прошлых версий.",
+    "pastUnavailable": "Подключитесь к сети и повторите.",
+    "language": "Язык", "auto": "Авто", "help": "Справка", "close": "Закрыть",
+    "installApple": "В Safari: Поделиться → На экран «Домой».",
+    "installAndroid": "В Chrome: меню ⋮ → Установить или Добавить на главный экран.",
+    "download": "Скачать офлайн HTML",
+    "browserUpdates": "Браузер проверяет обновления при открытии.",
+    "updates": "В установленном приложении нажмите «Проверить и установить обновления».",
+    "downloadHelp": "Сохраняет текущую версию как офлайн HTML.",
+    "fixedVersion": "HTML-файл никогда не обновляется сам, даже в сети.",
+    "author": "TaiOne звучит как Taiwan.",
+    "clear": "Очистить", "checkUpdate": "Проверить и установить обновления", "checking": "Проверка…",
+    "latest": "Уже последняя версия.", "updated": "Обновление сохранено.",
+    "updateFailed": "Ошибка обновления.", "directoryLink": "Другие офлайн-инструменты",
+    "feedback": "Сообщить об ошибке / идея", "share": "Поделиться", "copied": "Скопировано",
+    "soundOn": "Звук вкл.", "soundOff": "Без звука", "startShow": "Начать",
+    "drawNext": "Следующая карта", "skipQuiet": "Пропустить", "historyBtn": "История", "finaleBtn": "Финал"
+  },
+  "tr": {
+    "name": "Türkçe", "appTitle": "Herkes Ayağa",
+    "pastTitle": "Sürüm geçmişi", "pastCurrent": "Geçerli sürüm",
+    "pastHint": "Sabit sürümü ayrı ayarlarla yeni sekmede açar.",
+    "openPast": "Aç", "savePast": "İndir", "pastAll": "Tümünü göster",
+    "pastLoading": "Yükleniyor…", "pastEmpty": "Önceki sürüm yok.",
+    "pastUnavailable": "Yeniden denemek için bağlanın.",
+    "language": "Dil", "auto": "Otomatik", "help": "Yardım", "close": "Kapat",
+    "installApple": "Safari’de: Paylaş → Ana Ekrana Ekle.",
+    "installAndroid": "Chrome’da: ⋮ menüsü → Yükle veya Ana ekrana ekle.",
+    "download": "Çevrimdışı HTML indir",
+    "browserUpdates": "Tarayıcı açılışta güncellemeleri kontrol eder.",
+    "updates": "Yüklü uygulamada “Güncellemeleri kontrol et ve yükle” seçeneğini kullanın.",
+    "downloadHelp": "Bu sürümü çevrimdışı HTML olarak kaydeder.",
+    "fixedVersion": "HTML dosyası çevrimiçi olsa bile kendini güncellemez.",
+    "author": "TaiOne, Taiwan gibi okunur.",
+    "clear": "Temizle", "checkUpdate": "Güncellemeleri kontrol et ve yükle", "checking": "Kontrol ediliyor…",
+    "latest": "Zaten güncel.", "updated": "Güncelleme kaydedildi.",
+    "updateFailed": "Güncelleme başarısız.", "directoryLink": "Diğer çevrimdışı araçlar",
+    "feedback": "Sorun / öneri bildir", "share": "Paylaş", "copied": "Kopyalandı",
+    "soundOn": "Ses açık", "soundOff": "Sessiz", "startShow": "Başla",
+    "drawNext": "Sonraki kart", "skipQuiet": "Geç", "historyBtn": "Geçmiş", "finaleBtn": "Final"
+  },
+  "ar": {
+    "name": "العربية", "appTitle": "الجميع وقوفاً",
+    "pastTitle": "سجل الإصدارات", "pastCurrent": "الإصدار الحالي",
+    "pastHint": "يفتح إصداراً ثابتاً في علامة تبويب منفصلة بإعدادات مستقلة.",
+    "openPast": "فتح", "savePast": "تنزيل", "pastAll": "عرض الكل",
+    "pastLoading": "جارٍ التحميل…", "pastEmpty": "لا توجد إصدارات سابقة.",
+    "pastUnavailable": "اتصل بالإنترنت لإعادة المحاولة.",
+    "language": "اللغة", "auto": "تلقائي", "help": "مساعدة", "close": "إغلاق",
+    "installApple": "في Safari: مشاركة ← إضافة إلى الشاشة الرئيسية.",
+    "installAndroid": "في Chrome: قائمة ⋮ ← تثبيت أو إضافة إلى الشاشة الرئيسية.",
+    "download": "تنزيل HTML للعمل دون اتصال",
+    "browserUpdates": "يتحقق المتصفح من التحديثات عند فتح الصفحة.",
+    "updates": "في التطبيق المثبّت اضغط «التحقق من التحديثات وتثبيتها».",
+    "downloadHelp": "يحفظ الإصدار الحالي كملف HTML دون اتصال.",
+    "fixedVersion": "ملف HTML لا يتحدث تلقائياً أبداً حتى عند الاتصال.",
+    "author": "TaiOne يشبه نطق Taiwan.",
+    "clear": "مسح", "checkUpdate": "التحقق من التحديثات وتثبيتها", "checking": "جارٍ التحقق…",
+    "latest": "أنت على أحدث إصدار.", "updated": "تم حفظ التحديث.",
+    "updateFailed": "فشل التحديث.", "directoryLink": "المزيد من الأدوات المجانية",
+    "feedback": "الإبلاغ عن مشكلة / اقتراح", "share": "مشاركة", "copied": "تم النسخ",
+    "soundOn": "الصوت مفعل", "soundOff": "صامت", "startShow": "ابدأ",
+    "drawNext": "البطاقة التالية", "skipQuiet": "تخطي", "historyBtn": "السجل", "finaleBtn": "الحسم"
+  },
+  "hi": {
+    "name": "हिन्दी", "appTitle": "सब खड़े हों",
+    "pastTitle": "संस्करण इतिहास", "pastCurrent": "वर्तमान संस्करण",
+    "pastHint": "अलग सेटिंग्स के साथ नया टैब खोलता है।",
+    "openPast": "खोलें", "savePast": "डाउनलोड", "pastAll": "सभी दिखाएँ",
+    "pastLoading": "लोड हो रहा है…", "pastEmpty": "कोई पिछला संस्करण नहीं।",
+    "pastUnavailable": "इंटरनेट से जुड़कर पुनः प्रयास करें।",
+    "language": "भाषा", "auto": "स्वतः", "help": "सहायता", "close": "बंद करें",
+    "installApple": "Safari में: शेयर → होम स्क्रीन पर जोड़ें।",
+    "installAndroid": "Chrome में: ⋮ मेनू → इंस्टॉल या होम स्क्रीन पर जोड़ें।",
+    "download": "ऑफ़लाइन HTML डाउनलोड करें",
+    "browserUpdates": "पेज खोलते समय ब्राउज़र अपडेट जांचता है।",
+    "updates": "इंस्टॉल ऐप में “अपडेट जांचें और इंस्टॉल करें” चुनें।",
+    "downloadHelp": "वर्तमान संस्करण को ऑफ़लाइन HTML के रूप में सहेजता है।",
+    "fixedVersion": "HTML फ़ाइल ऑनलाइन होने पर भी अपने-आप अपडेट नहीं होती।",
+    "author": "TaiOne का उच्चारण Taiwan जैसा है।",
+    "clear": "साफ़ करें", "checkUpdate": "अपडेट जांचें और इंस्टॉल करें", "checking": "जांच हो रही है…",
+    "latest": "पहले से नवीनतम है।", "updated": "अपडेट सहेजा गया।",
+    "updateFailed": "अपडेट विफल रहा।", "directoryLink": "अधिक ऑफ़लाइन टूल",
+    "feedback": "समस्या / सुझाव भेजें", "share": "साझा करें", "copied": "कॉपी हो गया",
+    "soundOn": "ध्वनि चालू", "soundOff": "म्यूट", "startShow": "शुरू करें",
+    "drawNext": "अगला कार्ड", "skipQuiet": "छोड़ें", "historyBtn": "इतिहास", "finaleBtn": "फ़ाइनल"
+  },
+  "bn": {
+    "name": "বাংলা", "appTitle": "সবাই দাঁড়াও",
+    "pastTitle": "সংস্করণ ইতিহাস", "pastCurrent": "বর্তমান সংস্করণ",
+    "pastHint": "আলাদা সেটিংসহ নতুন ট্যাবে স্থির সংস্করণ খুলে।",
+    "openPast": "খুলুন", "savePast": "ডাউনলোড", "pastAll": "সব দেখান",
+    "pastLoading": "লোড হচ্ছে…", "pastEmpty": "আগের সংস্করণ নেই।",
+    "pastUnavailable": "ইন্টারনেটে যুক্ত হয়ে আবার চেষ্টা করুন।",
+    "language": "ভাষা", "auto": "স্বয়ংক্রিয়", "help": "সহায়তা", "close": "বন্ধ করুন",
+    "installApple": "Safari-তে: শেয়ার → হোম স্ক্রিনে যোগ করুন।",
+    "installAndroid": "Chrome-এ: ⋮ মেনু → ইনস্টল বা হোম স্ক্রিনে যোগ করুন।",
+    "download": "অফলাইন HTML ডাউনলোড করুন",
+    "browserUpdates": "পেজ খুললেই ব্রাউজার আপডেট যাচাই করে।",
+    "updates": "ইনস্টল করা অ্যাপে “আপডেট যাচাই ও ইনস্টল” চাপুন।",
+    "downloadHelp": "বর্তমান সংস্করণটি অফলাইন HTML হিসেবে সংরক্ষণ করে।",
+    "fixedVersion": "HTML ফাইল অনলাইনেও নিজে থেকে আপডেট হয় না।",
+    "author": "TaiOne শুনতে Taiwan-এর মতো।",
+    "clear": "মুছুন", "checkUpdate": "আপডেট যাচাই ও ইনস্টল", "checking": "যাচাই হচ্ছে…",
+    "latest": "সর্বশেষ সংস্করণই আছে।", "updated": "আপডেট সংরক্ষিত হয়েছে।",
+    "updateFailed": "আপডেট ব্যর্থ হয়েছে।", "directoryLink": "আরও অফলাইন টুল",
+    "feedback": "সমস্যা / পরামর্শ জানান", "share": "শেয়ার", "copied": "কপি হয়েছে",
+    "soundOn": "শব্দ চালু", "soundOff": "নীরব", "startShow": "শুরু করুন",
+    "drawNext": "পরের কার্ড", "skipQuiet": "এড়িয়ে যান", "historyBtn": "ইতিহাস", "finaleBtn": "ফাইনাল"
+  },
+  "id": {
+    "name": "Bahasa Indonesia", "appTitle": "Semua Berdiri",
+    "pastTitle": "Riwayat versi", "pastCurrent": "Versi saat ini",
+    "pastHint": "Buka versi tetap di tab baru dengan pengaturan terpisah.",
+    "openPast": "Buka", "savePast": "Unduh", "pastAll": "Tampilkan semua",
+    "pastLoading": "Memuat…", "pastEmpty": "Belum ada versi lama.",
+    "pastUnavailable": "Sambungkan internet lalu coba lagi.",
+    "language": "Bahasa", "auto": "Otomatis", "help": "Bantuan", "close": "Tutup",
+    "installApple": "Di Safari: Bagikan → Tambah ke Layar Utama.",
+    "installAndroid": "Di Chrome: menu ⋮ → Instal atau Tambahkan ke layar utama.",
+    "download": "Unduh HTML offline",
+    "browserUpdates": "Browser memeriksa pembaruan saat halaman dibuka.",
+    "updates": "Gunakan “Periksa dan pasang pembaruan” di aplikasi terpasang.",
+    "downloadHelp": "Simpan versi saat ini sebagai file HTML offline.",
+    "fixedVersion": "File HTML tidak pernah memperbarui dirinya sendiri, meski online.",
+    "author": "TaiOne terdengar seperti Taiwan.",
+    "clear": "Hapus", "checkUpdate": "Periksa dan pasang pembaruan", "checking": "Memeriksa…",
+    "latest": "Sudah versi terbaru.", "updated": "Pembaruan tersimpan.",
+    "updateFailed": "Pembaruan gagal.", "directoryLink": "Alat offline gratis lainnya",
+    "feedback": "Laporkan masalah / saran", "share": "Bagikan", "copied": "Disalin",
+    "soundOn": "Suara nyala", "soundOff": "Bisu", "startShow": "Mulai",
+    "drawNext": "Kartu berikutnya", "skipQuiet": "Lewati", "historyBtn": "Riwayat", "finaleBtn": "Final"
+  },
+  "vi": {
+    "name": "Tiếng Việt", "appTitle": "Cả Phòng Đứng Lên",
+    "pastTitle": "Lịch sử phiên bản", "pastCurrent": "Phiên bản hiện tại",
+    "pastHint": "Mở phiên bản cố định ở thẻ mới với cài đặt riêng.",
+    "openPast": "Mở", "savePast": "Tải xuống", "pastAll": "Hiện tất cả",
+    "pastLoading": "Đang tải…", "pastEmpty": "Chưa có phiên bản cũ.",
+    "pastUnavailable": "Kết nối mạng và thử lại.",
+    "language": "Ngôn ngữ", "auto": "Tự động", "help": "Trợ giúp", "close": "Đóng",
+    "installApple": "Trên Safari: Chia sẻ → Thêm vào Màn hình chính.",
+    "installAndroid": "Trên Chrome: menu ⋮ → Cài đặt hoặc Thêm vào màn hình chính.",
+    "download": "Tải HTML ngoại tuyến",
+    "browserUpdates": "Trình duyệt kiểm tra cập nhật khi mở trang.",
+    "updates": "Trong ứng dụng đã cài, chọn “Kiểm tra và cài đặt cập nhật”.",
+    "downloadHelp": "Lưu phiên bản hiện tại thành tệp HTML ngoại tuyến.",
+    "fixedVersion": "Tệp HTML không bao giờ tự cập nhật dù đang trực tuyến.",
+    "author": "TaiOne phát âm gần giống Taiwan.",
+    "clear": "Xóa", "checkUpdate": "Kiểm tra và cài đặt cập nhật", "checking": "Đang kiểm tra…",
+    "latest": "Đã là bản mới nhất.", "updated": "Đã lưu bản cập nhật.",
+    "updateFailed": "Cập nhật thất bại.", "directoryLink": "Thêm công cụ ngoại tuyến",
+    "feedback": "Báo lỗi / góp ý", "share": "Chia sẻ", "copied": "Đã sao chép",
+    "soundOn": "Bật âm", "soundOff": "Tắt tiếng", "startShow": "Bắt đầu",
+    "drawNext": "Thẻ tiếp theo", "skipQuiet": "Bỏ qua", "historyBtn": "Lịch sử", "finaleBtn": "Chung kết"
+  },
+  "th": {
+    "name": "ไทย", "appTitle": "ลุกขึ้นทั้งห้อง",
+    "pastTitle": "ประวัติเวอร์ชัน", "pastCurrent": "เวอร์ชันปัจจุบัน",
+    "pastHint": "เปิดเวอร์ชันเก่าแบบแยกการตั้งค่าในแท็บใหม่",
+    "openPast": "เปิด", "savePast": "ดาวน์โหลด", "pastAll": "แสดงทั้งหมด",
+    "pastLoading": "กำลังโหลด…", "pastEmpty": "ยังไม่มีเวอร์ชันเก่า",
+    "pastUnavailable": "เชื่อมต่ออินเทอร์เน็ตแล้วลองอีกครั้ง",
+    "language": "ภาษา", "auto": "อัตโนมัติ", "help": "วิธีใช้", "close": "ปิด",
+    "installApple": "ใน Safari: แชร์ → เพิ่มไปยังหน้าจอโฮม",
+    "installAndroid": "ใน Chrome: เมนู ⋮ → ติดตั้งหรือเพิ่มลงในหน้าจอหลัก",
+    "download": "ดาวน์โหลด HTML ออฟไลน์",
+    "browserUpdates": "เบราว์เซอร์ตรวจหาการอัปเดตทุกครั้งที่เปิดหน้า",
+    "updates": "ในแอปที่ติดตั้งให้กด “ตรวจสอบและติดตั้งการอัปเดต”",
+    "downloadHelp": "บันทึกเวอร์ชันปัจจุบันเป็นไฟล์ HTML ออฟไลน์",
+    "fixedVersion": "ไฟล์ HTML จะไม่อัปเดตเองแม้เชื่อมต่ออินเทอร์เน็ต",
+    "author": "TaiOne ออกเสียงคล้ายคำว่าไต้หวัน",
+    "clear": "ล้าง", "checkUpdate": "ตรวจสอบและติดตั้งการอัปเดต", "checking": "กำลังตรวจสอบ…",
+    "latest": "เป็นเวอร์ชันล่าสุดแล้ว", "updated": "บันทึกการอัปเดตแล้ว",
+    "updateFailed": "อัปเดตไม่สำเร็จ", "directoryLink": "เครื่องมือออฟไลน์เพิ่มเติม",
+    "feedback": "แจ้งปัญหา / ข้อเสนอแนะ", "share": "แชร์", "copied": "คัดลอกแล้ว",
+    "soundOn": "เปิดเสียง", "soundOff": "ปิดเสียง", "startShow": "เริ่มเกม",
+    "drawNext": "การ์ดถัดไป", "skipQuiet": "ข้าม", "historyBtn": "ประวัติ", "finaleBtn": "รอบตัดสิน"
+  }
+};
+
+for (const [code, overrides] of Object.entries(EXTRA_LOCALES)) {
+  messages[code] = { ...messages.en, ...overrides };
+}
+
+function matchLanguage(tag) {
+  if (!tag) return;
+  const [base, ...parts] = tag.toLowerCase().replaceAll('_', '-').split('-');
+  if (base === 'zh') {
+    if (parts.includes('hant')) return 'zh-TW';
+    if (parts.includes('hans')) return 'zh-CN';
+    return parts.some(part => ['tw', 'hk', 'mo'].includes(part)) ? 'zh-TW' : 'zh-CN';
+  }
+  if (Object.hasOwn(messages, base)) return base;
+}
+
+function detectLanguage(preferences, language) {
+  const primary = preferences?.[0] || language;
+  return matchLanguage(primary) || 'en';
+}
+
+if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, detectLanguage };
+</script>
+<script>
+'use strict';
+
+// Curated zero-awkwardness crowd prompt decks for Stand Up Crowd.
+// Each deck has 28 regular cards (112 total per language) + 12 finale showdown cards.
+// Entry format: [action, text] where action is 'stand' | 'sit' | 'stay' | 'finale'.
+const CROWD_DECK_IDS = ['icebreaker', 'banquet', 'friends', 'family'];
+
+const CROWD_PROMPTS = {
+  'zh-TW': {
+    icebreaker: [
+      ['sit', '今天出門有穿襪子，而且顏色不是純黑也不是純白的人，請坐下'],
+      ['stay', '今天有吃早餐，而且裡面有蛋的人，請繼續站著'],
+      ['stand', '手機現在電量低於 60% 的人，請站起來'],
+      ['sit', '今年曾經忘記帶鑰匙或門禁卡出門的人，請坐下'],
+      ['stay', '平常喝飲料固定點「無糖」或「微糖」的人，請繼續站著'],
+      ['stand', '此刻身上有帶衛生紙或濕紙巾的人，請站起來'],
+      ['sit', '今天早上鬧鐘響了超過三次才起床的人，請坐下'],
+      ['stay', '這輩子曾經在捷運、公車或火車上坐過站的人，請繼續站著'],
+      ['stand', '名字裡有「三點水」或「草字頭」部首的人，請站起來'],
+      ['sit', '平常睡覺前最後一件事是滑手機的人，請坐下'],
+      ['stay', '今天來到現場的交通時間超過 30 分鐘的人，請繼續站著'],
+      ['stand', '現在包包或口袋裡有一支筆的人，請站起來'],
+      ['sit', '這一年內曾經去過電影院看電影的人，請坐下'],
+      ['stay', '曾經自己一個人去餐廳吃飯覺得很自在的人，請繼續站著'],
+      ['stand', '手機桌面上的未讀通知超過 99 則的人，請站起來'],
+      ['sit', '喜歡香菜的人，請先坐下（反對派留著！）'],
+      ['stay', '吃咖哩飯「一定要把醬拌勻」派的人，請繼續站著'],
+      ['stand', '今年有學到一項新技能或新興趣的人，請站起來'],
+      ['sit', '此刻穿著白色上衣或白色鞋子的人，請坐下'],
+      ['stay', '曾經連續三天喝同一間店的飲料的人，請繼續站著'],
+      ['stand', '出生月份是單數月（1、3、5、7、9、11 月）的人，請站起來'],
+      ['sit', '手機相簿裡目前有超過 1,000 張照片的人，請坐下'],
+      ['stay', '出門旅行習慣提早整理好行李、不是前一晚才收的人，請繼續站著'],
+      ['stand', '有戴眼鏡、隱形眼鏡或手錶的人，請站起來'],
+      ['sit', '曾經在網路上買東西，結果拆開完全忘記自己買過什麼的人，請坐下'],
+      ['stay', '平常遇到樓梯跟手扶梯時，會優先選樓梯的人，請繼續站著'],
+      ['stand', '喜歡喝冰飲勝過熱飲（連冬天也是）的人，請站起來'],
+      ['sit', '今天現場是你第一次來到這個場地的人，請坐下']
+    ],
+    banquet: [
+      ['sit', '今年工作時曾經把檔案命名成「最終版_v2_真的最後」類似風格的人，請坐下'],
+      ['stay', '今天來到這裡前，有先喝掉一杯咖啡或茶的人，請繼續站著'],
+      ['stand', '電腦或手機瀏覽器此刻開了超過 10 個分頁的人，請站起來'],
+      ['sit', '今年開會時曾經忘記開麥克風就講了超過 5 秒的人，請坐下'],
+      ['stay', '午休時間曾經真的趴在桌上睡超過 15 分鐘的人，請繼續站著'],
+      ['stand', '桌面整理得非常乾淨、螢幕保護貼沒有裂痕的人，請站起來'],
+      ['sit', '今年曾經傳訊息到群組，結果發現傳錯地方立刻收回的人，請坐下'],
+      ['stay', '辦公桌或包包裡常備護手霜、薄荷糖或維他命的人，請繼續站著'],
+      ['stand', '今年有搭過高鐵出差或旅行的人，請站起來'],
+      ['sit', '今年下班後曾經對自己說「今天早點睡」，結果還是撐過半夜的人，請坐下'],
+      ['stay', '公司制服或識別證此刻還帶在身上的人，請繼續站著'],
+      ['stand', '對 Excel 或試算表快捷鍵至少會用三個以上的人，請站起來'],
+      ['sit', '今年曾經把郵件寄出去才發現忘記附檔的人，請坐下'],
+      ['stay', '平常午餐會先想好「今天要吃什麼」，不用糾結超過 5 分鐘的人，請繼續站著'],
+      ['stand', '今年曾經幫同事代訂過下午茶或飲料的人，請站起來'],
+      ['sit', '手機或電腦桌布超過一年沒有換過的人，請坐下'],
+      ['stay', '平常信箱裡「沒有任何未讀信件」的人，請繼續站著'],
+      ['stand', '此刻身上有黑色單品（衣服、褲子、包或鞋皆算）的人，請站起來'],
+      ['sit', '今年曾經在電梯裡跟人對到眼，卻突然想不起對方名字的人，請坐下'],
+      ['stay', '參加活動時習慣提早 5 分鐘以上到場的人，請繼續站著'],
+      ['stand', '今年曾經吃過超商或超市的即期友善折扣食物的人，請站起來'],
+      ['sit', '今年曾經在下雨天出門卻忘記帶傘，最後淋雨回家的人，請坐下'],
+      ['stay', '這週有運動或散步超過 30 分鐘兩次以上的人，請繼續站著'],
+      ['stand', '手機此刻開啟「靜音或震動模式」的人，請站起來'],
+      ['sit', '曾經開線上會議時，畫面背景有意外路過的家人或寵物的人，請坐下'],
+      ['stay', '今天坐在目前位置之前，已經跟同桌三位以上的人聊過天的人，請繼續站著'],
+      ['stand', '今年曾經在午休時間偷偷網購下單的人，請站起來'],
+      ['sit', '此刻皮夾或卡夾裡有一張發票或收據還沒整理的人，請坐下']
+    ],
+    friends: [
+      ['sit', '今年曾經半夜兩點後才睡，而且隔天還是要早起的人，請坐下'],
+      ['stay', '今年曾經自己親手煮過宵夜（泡泡麵加蛋也算！）的人，請繼續站著'],
+      ['stand', '吃鹹酥雞一定會點甜不辣或四季豆的人，請站起來'],
+      ['sit', '手機裡裝了超過 3 個外送或訂餐 App 的人，請坐下'],
+      ['stay', '曾經為了排一間美食名店，甘願等超過 40 分鐘的人，請繼續站著'],
+      ['stand', '去 KTV 每次都會搶先點一首「熱場必唱曲」的人，請站起來'],
+      ['sit', '曾經追一部劇看到忘記時間，直接看到天亮的人，請坐下'],
+      ['stay', '這輩子曾經拍過「整張閉眼或糊掉」但自己超喜歡的照片的人，請繼續站著'],
+      ['stand', '吃火鍋一定先喝一口清湯再放肉的人，請站起來'],
+      ['sit', '喝珍奶一定會咬珍珠咬到嘴巴酸的人，請坐下'],
+      ['stay', '今年曾經把同一首歌單曲循環聽超過 20 次的人，請繼續站著'],
+      ['stand', '曾經在朋友聚餐時負責「分帳、算錢或記帳」的人，請站起來'],
+      ['sit', '曾經跟朋友說「我快到了」，但其實人剛出門的人，請坐下'],
+      ['stay', '手機相簿裡有一個專屬資料夾（寵物、美食、旅遊皆算）的人，請繼續站著'],
+      ['stand', '吃披薩喜歡有加鳳梨（夏威夷派）的人，請站起來'],
+      ['sit', '曾經因為「怕麻煩」而寧可走到樓下買，也不想叫外送的人，請坐下'],
+      ['stay', '今年有跟朋友一起去過外縣市過夜旅行的人，請繼續站著'],
+      ['stand', '現在手機裡有至少一款玩了超過半年的遊戲的人，請站起來'],
+      ['sit', '曾經買了一件衣服回家，結果發現家裡早就有一模一樣的人，請坐下'],
+      ['stay', '吃布丁或優格時，會把封膜上的那層也舔乾淨的人，請繼續站著'],
+      ['stand', '曾經在路邊被貓咪或狗狗主動走過來撒嬌的人，請站起來'],
+      ['sit', '現在口袋或包包裡有零錢（硬幣）超過 5 枚的人，請坐下'],
+      ['stay', '平常點餐很乾脆、三秒內就能決定要吃什麼的人，請繼續站著'],
+      ['stand', '曾經邊吃飯邊看影片，結果影片找了 15 分鐘飯都涼了的人，請站起來'],
+      ['sit', '曾經在百貨公司或大賣場試吃後，覺得不好意思於是直接買了的人，請坐下'],
+      ['stay', '這一年內有試過自己下廚做一道「以前沒做過的新菜」的人，請繼續站著'],
+      ['stand', '睡前有聽 Podcast、白噪音或音樂習慣的人，請站起來'],
+      ['sit', '覺得吃薯條「沾番茄醬」是絕對標準的人，請坐下']
+    ],
+    family: [
+      ['sit', '今天出門穿了兩隻顏色完全一致的襪子的人，請坐下'],
+      ['stay', '小時候曾經把零用錢藏在撲滿裡捨不得花的人，請繼續站著'],
+      ['stand', '家裡冰箱門上現在還有貼磁鐵、便條或照片的人，請站起來'],
+      ['sit', '曾經在家裡翻箱倒櫃找眼鏡，結果發現就架在頭上的人，請坐下'],
+      ['stay', '喜歡吃甜湯圓（芝麻、花生）勝過鹹湯圓的人，請繼續站著'],
+      ['stand', '這週有打過電話或傳訊息給家裡長輩或小孩的人，請站起來'],
+      ['sit', '曾經去菜市場買菜，因為老闆多送一把蔥或蒜就超開心的人，請坐下'],
+      ['stay', '過年或假日回家，一定會被問「有沒有吃飽」的人，請繼續站著'],
+      ['stand', '曾經在 KTV 或客廳跟著電視唱過老歌的人，請站起來'],
+      ['sit', '家裡有一個「袋子裡面裝滿一堆塑膠袋」的大袋子的人，請坐下'],
+      ['stay', '曾經親手種過花花草草或陽台盆栽而且活超過一個月的人，請繼續站著'],
+      ['stand', '喜歡喝熱茶或溫開水勝過汽水的人，請站起來'],
+      ['sit', '曾經因為買了大包裝餅乾，結果家人兩天內就全部吃完的人，請坐下'],
+      ['stay', '還記得自己小學時期最好朋友的全名的人，請繼續站著'],
+      ['stand', '曾經在餐廳把沒吃完的美食打包回家當明天餐點的人，請站起來'],
+      ['sit', '出門習慣把手機螢幕亮度調得蠻亮的人，請坐下'],
+      ['stay', '喜歡晴朗涼爽的秋天勝過夏天或冬天的人，請繼續站著'],
+      ['stand', '這輩子曾經拍過全家福大合照並洗成實體照片的人，請站起來'],
+      ['sit', '吃西瓜時會習慣「挑掉所有籽」再慢慢吃的人，請坐下'],
+      ['stay', '會自己縫釦子、補線或換電池的人，請繼續站著'],
+      ['stand', '家裡現在有留著超過十年前的舊玩具、舊書或舊照片的人，請站起來'],
+      ['sit', '看電視或追節目時，習慣把音量調成雙數或整數的人，請坐下'],
+      ['stay', '今年曾經在公園或夜市裡買過傳統點心（豆花、紅豆餅等）的人，請繼續站著'],
+      ['stand', '會主動把用過的餐具或空杯子順手收去廚房的人，請站起來'],
+      ['sit', '曾經為了找遙控器把整張沙發墊都掀起來的人，請坐下'],
+      ['stay', '喜歡清晨出門散步或逛早晨市場氣氛的人，請繼續站著'],
+      ['stand', '家裡有人跟你同一天生日或同一個星座的人，請站起來'],
+      ['sit', '吃飯前一定會先說一句「開動了」或招呼大家先吃的人，請坐下']
+    ],
+    finale: [
+      ['finale', '終極加碼：此刻在場存活者中，手機電量百分比「最低但仍有電」的人獲勝！'],
+      ['finale', '終極加碼：今天出門前「最晚起床」的人獲勝！（請誠實報出時間）'],
+      ['finale', '終極加碼：此刻身上帶著「面額最小硬幣」的人獲勝！（同面額比數量）'],
+      ['finale', '終極加碼：昨天晚上「最晚放下手機睡覺」的人獲勝！'],
+      ['finale', '終極加碼：手機相簿最新一張照片是「食物或飲料」的人直接勝出！'],
+      ['finale', '終極加碼：今天來到這裡，單程交通距離「最遠」的人獲勝！'],
+      ['finale', '終極加碼：現場說出今天早上「吃進的第一口食物」，最接近健康早餐的人勝出（由全場掌聲票選）！'],
+      ['finale', '終極加碼：手機裡目前「未讀訊息數」最接近 100 的人獲勝！'],
+      ['finale', '終極加碼：大家同時比出「石頭、布或剪刀」，贏過主持人的人全部勝出！'],
+      ['finale', '終極加碼：現場數 3 秒，同時喊出自己最喜歡的宵夜，由全場最大歡呼聲決定贏家！'],
+      ['finale', '終極加碼：現在包包或口袋裡「鑰匙串上東西最少但有鑰匙」的人獲勝！'],
+      ['finale', '終極加碼：生日日期（只看幾號）最接近「今天幾號」的人獲勝！']
+    ]
+  },
+  'en': {
+    icebreaker: [
+      ['sit', 'Sit down if you are wearing socks today that are NOT plain black or plain white'],
+      ['stay', 'Stay standing if you had breakfast today and it included eggs'],
+      ['stand', 'Stand up if your phone battery is currently below 60%'],
+      ['sit', 'Sit down if you forgot your keys or access card at least once this year'],
+      ['stay', 'Stay standing if you usually order drinks unsweetened or lightly sweetened'],
+      ['stand', 'Stand up if you have tissues or wipes in your bag or pocket right now'],
+      ['sit', 'Sit down if your alarm went off more than three times before you got up today'],
+      ['stay', 'Stay standing if you have ever missed your stop on a train, subway, or bus'],
+      ['stand', 'Stand up if your first name or last name starts with A, M, S, or T'],
+      ['sit', 'Sit down if scrolling your phone is the very last thing you do before sleep'],
+      ['stay', 'Stay standing if it took you more than 30 minutes to get here today'],
+      ['stand', 'Stand up if you currently have a pen somewhere on you or in your bag'],
+      ['sit', 'Sit down if you watched a movie inside a theater within the past year'],
+      ['stay', 'Stay standing if you genuinely enjoy dining alone at a restaurant'],
+      ['stand', 'Stand up if your phone has more than 99 unread notification badges'],
+      ['sit', 'Sit down if you love cilantro (coriander skeptics stay up!)'],
+      ['stay', 'Stay standing if you mix curry completely together before taking the first bite'],
+      ['stand', 'Stand up if you picked up a new skill or hobby this year'],
+      ['sit', 'Sit down if you are wearing a white top or white shoes right now'],
+      ['stay', 'Stay standing if you have bought from the same drink shop three days in a row'],
+      ['stand', 'Stand up if your birth month is an odd number (Jan, Mar, May, Jul, Sep, Nov)'],
+      ['sit', 'Sit down if your photo library currently has more than 1,000 photos'],
+      ['stay', 'Stay standing if you pack early for trips instead of the night before'],
+      ['stand', 'Stand up if you are wearing glasses, contacts, or a wristwatch right now'],
+      ['sit', 'Sit down if you ever opened a package and forgot what you ordered'],
+      ['stay', 'Stay standing if you normally pick stairs over escalators when both are nearby'],
+      ['stand', 'Stand up if you prefer iced drinks over hot drinks even in cold weather'],
+      ['sit', 'Sit down if today is your very first time visiting this venue']
+    ],
+    banquet: [
+      ['sit', 'Sit down if you named a file something like "Final_v2_REALLY_FINAL" this year'],
+      ['stay', 'Stay standing if you already had coffee or tea before arriving today'],
+      ['stand', 'Stand up if you have more than 10 browser tabs open right now'],
+      ['sit', 'Sit down if you talked for over 5 seconds on mute during a meeting this year'],
+      ['stay', 'Stay standing if you actually napped for 15+ minutes during a lunch break'],
+      ['stand', 'Stand up if your screen protector has zero cracks right now'],
+      ['sit', 'Sit down if you sent a message to the wrong group chat and quickly unsent it'],
+      ['stay', 'Stay standing if you keep hand cream, mints, or vitamins handy at work'],
+      ['stand', 'Stand up if you traveled by high-speed rail or flight this year'],
+      ['sit', 'Sit down if you promised to sleep early after work and still stayed up past midnight'],
+      ['stay', 'Stay standing if your work badge or company lanyard is with you today'],
+      ['stand', 'Stand up if you know at least three spreadsheet keyboard shortcuts by heart'],
+      ['sit', 'Sit down if you ever hit Send on an email and forgot the attachment'],
+      ['stay', 'Stay standing if you decide what to eat for lunch in under 5 minutes'],
+      ['stand', 'Stand up if you organized a group coffee or snack order for teammates this year'],
+      ['sit', 'Sit down if you have kept the same phone wallpaper for more than a year'],
+      ['stay', 'Stay standing if your email inbox currently has zero unread messages'],
+      ['stand', 'Stand up if you are wearing at least one black item right now'],
+      ['sit', 'Sit down if you smiled at someone in an elevator while blanking on their name'],
+      ['stay', 'Stay standing if you usually arrive at least 5 minutes early to events'],
+      ['stand', 'Stand up if you bought discounted near-expiry food to save money or waste'],
+      ['sit', 'Sit down if you got caught in the rain without an umbrella this year'],
+      ['stay', 'Stay standing if you exercised or walked 30+ minutes at least twice this week'],
+      ['stand', 'Stand up if your phone is currently on silent or vibrate mode'],
+      ['sit', 'Sit down if a family member or pet unexpectedly walked into a video call'],
+      ['stay', 'Stay standing if you already chatted with three or more people at your table'],
+      ['stand', 'Stand up if you placed an online shopping order during a lunch break this year'],
+      ['sit', 'Sit down if there is an unorganized receipt in your wallet right now']
+    ],
+    friends: [
+      ['sit', 'Sit down if you stayed up past 2 a.m. this year and still had to wake up early'],
+      ['stay', 'Stay standing if you cooked a late-night snack yourself this year'],
+      ['stand', 'Stand up if you always order fries or onion rings to share with friends'],
+      ['sit', 'Sit down if you have three or more food delivery apps installed on your phone'],
+      ['stay', 'Stay standing if you waited over 40 minutes in line for a popular restaurant'],
+      ['stand', 'Stand up if you have a go-to karaoke song you always queue first'],
+      ['sit', 'Sit down if you binge-watched a show straight until sunrise'],
+      ['stay', 'Stay standing if your favorite photo of yourself is slightly blurry or eyes-closed'],
+      ['stand', 'Stand up if you taste the broth first before adding anything to hot pot or ramen'],
+      ['sit', 'Sit down if you always finish every last bit of topping in your drink'],
+      ['stay', 'Stay standing if you played one single song on repeat over 20 times this year'],
+      ['stand', 'Stand up if you are usually the one splitting the bill after group dinners'],
+      ['sit', 'Sit down if you ever texted "Almost there!" while just walking out the door'],
+      ['stay', 'Stay standing if your phone has a dedicated album for food, pets, or travel'],
+      ['stand', 'Stand up if you genuinely enjoy pineapple on pizza'],
+      ['sit', 'Sit down if you walked to buy takeout just to avoid paying delivery fees'],
+      ['stay', 'Stay standing if you took an overnight trip with friends within the past year'],
+      ['stand', 'Stand up if you have played the same mobile game for over six months'],
+      ['sit', 'Sit down if you bought clothes and realized you already owned the exact same style'],
+      ['stay', 'Stay standing if you scrape the lid clean when opening yogurt or pudding'],
+      ['stand', 'Stand up if a stray cat or friendly dog walked right up to you this year'],
+      ['sit', 'Sit down if you currently have more than five loose coins in your pocket or bag'],
+      ['stay', 'Stay standing if you can order from a menu in three seconds flat'],
+      ['sit', 'Sit down if your food went cold while spending 15 minutes picking a video to watch'],
+      ['stand', 'Stand up if you ever bought something just because you tried a free sample'],
+      ['stay', 'Stay standing if you tried cooking a brand-new recipe you had never made before'],
+      ['stand', 'Stand up if you listen to podcasts, rain sounds, or music to fall asleep'],
+      ['sit', 'Sit down if ketchup is your non-negotiable dip for french fries']
+    ],
+    family: [
+      ['sit', 'Sit down if both of your socks match completely today'],
+      ['stay', 'Stay standing if you used to save pocket money in a piggy bank as a kid'],
+      ['stand', 'Stand up if your fridge door still has magnets, notes, or photos on it'],
+      ['sit', 'Sit down if you ever searched for glasses that were sitting on your head'],
+      ['stay', 'Stay standing if you prefer sweet desserts over savory snacks'],
+      ['stand', 'Stand up if you called or messaged a relative earlier this week'],
+      ['sit', 'Sit down if you feel weirdly happy when a market vendor throws in extra herbs'],
+      ['stay', 'Stay standing if family always asks "Have you eaten yet?" when you visit'],
+      ['stand', 'Stand up if you have ever sung along to classic songs at home with family'],
+      ['sit', 'Sit down if your home has a big bag full of smaller plastic bags'],
+      ['stay', 'Stay standing if you kept a houseplant alive for more than a month'],
+      ['stand', 'Stand up if you prefer warm tea or water over fizzy soda'],
+      ['sit', 'Sit down if your household wiped out a giant snack bag in under two days'],
+      ['stay', 'Stay standing if you still remember your elementary school best friend’s full name'],
+      ['stand', 'Stand up if you pack restaurant leftovers home for tomorrow’s meal'],
+      ['sit', 'Sit down if you keep your phone screen brightness cranked up high'],
+      ['stay', 'Stay standing if crisp autumn weather is your favorite season'],
+      ['stand', 'Stand up if you have a printed family group photo framed at home'],
+      ['sit', 'Sit down if you carefully remove every seed before biting into watermelon'],
+      ['stay', 'Stay standing if you can sew on a button or replace tricky batteries yourself'],
+      ['stand', 'Stand up if you still own a toy, book, or photo from over ten years ago'],
+      ['sit', 'Sit down if you prefer setting TV volume to an even number or multiple of five'],
+      ['stay', 'Stay standing if you grabbed a classic street snack at a market or park this year'],
+      ['stand', 'Stand up if you automatically gather empty cups and dishes to take to the kitchen'],
+      ['sit', 'Sit down if you flipped every sofa cushion just to find the missing remote'],
+      ['stay', 'Stay standing if you enjoy quiet morning walks or early market runs'],
+      ['stand', 'Stand up if someone in your family shares your birth month or zodiac sign'],
+      ['sit', 'Sit down if you always invite everyone else to dig in before eating']
+    ],
+    finale: [
+      ['finale', 'Showdown: Among those still standing, the LOWEST phone battery percentage wins!'],
+      ['finale', 'Showdown: Whoever woke up the LATEST today takes the crown!'],
+      ['finale', 'Showdown: Whoever carries the smallest-denomination coin right now wins!'],
+      ['finale', 'Showdown: Whoever put their phone down LAST before sleeping last night wins!'],
+      ['finale', 'Showdown: If your newest camera-roll photo is food or a drink, you take it!'],
+      ['finale', 'Showdown: Whoever traveled the FARTHEST distance to get here today wins!'],
+      ['finale', 'Showdown: Shout your first bite of breakfast — loudest crowd applause crowns the winner!'],
+      ['finale', 'Showdown: Whoever has an unread message count closest to 100 wins!'],
+      ['finale', 'Showdown: Everyone plays Rock-Paper-Scissors vs. the host — beat the host to win!'],
+      ['finale', 'Showdown: On 3, shout your dream late-night snack — crowd cheer decides the winner!'],
+      ['finale', 'Showdown: Whoever has the FEWEST items on their keyring (minimum 1 key) wins!'],
+      ['finale', 'Showdown: Whoever’s birthday day-of-month is closest to today’s date wins!']
+    ]
+  }
+};
+
+function getCrowdPrompts(packId, lang, customItems) {
+  const bank = CROWD_PROMPTS[lang === 'zh-TW' ? 'zh-TW' : 'en'];
+  const buildRegular = items => items.map((row, idx) => ({
+    id: `${packId}-${idx}`,
+    pack: packId,
+    action: row[0],
+    text: row[1]
+  }));
+
+  if (packId === 'custom') {
+    return (Array.isArray(customItems) ? customItems : []).map((row, idx) => ({
+      id: `custom-${idx}`,
+      pack: 'custom',
+      action: row.action || 'stand',
+      text: row.text
+    }));
+  }
+
+  if (packId === 'mix') {
+    const all = [];
+    for (const id of CROWD_DECK_IDS) {
+      bank[id].forEach((row, idx) => {
+        all.push({ id: `${id}-${idx}`, pack: id, action: row[0], text: row[1] });
+      });
+    }
+    if (Array.isArray(customItems) && customItems.length) {
+      customItems.forEach((row, idx) => {
+        all.push({ id: `custom-${idx}`, pack: 'custom', action: row.action || 'stand', text: row.text });
+      });
+    }
+    return all;
+  }
+
+  if (CROWD_DECK_IDS.includes(packId)) {
+    return buildRegular(bank[packId]);
+  }
+  return buildRegular(bank.icebreaker);
+}
+
+function getFinalePrompts(lang) {
+  const bank = CROWD_PROMPTS[lang === 'zh-TW' ? 'zh-TW' : 'en'];
+  return bank.finale.map((row, idx) => ({
+    id: `finale-${idx}`,
+    pack: 'finale',
+    action: 'finale',
+    text: row[1]
+  }));
+}
+
+function parseCustomPromptLines(raw) {
+  if (typeof raw !== 'string') return [];
+  const out = [];
+  for (const line of raw.split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed) continue;
+    let action = 'stand';
+    let text = trimmed;
+    const prefix = /^(stand|sit|stay|finale|站|坐|留|加碼)\s*[:：]\s*(.+)$/i.exec(trimmed);
+    if (prefix) {
+      const key = prefix[1].toLowerCase();
+      text = prefix[2].trim();
+      if (key === 'sit' || key === '坐') action = 'sit';
+      else if (key === 'stay' || key === '留') action = 'stay';
+      else if (key === 'finale' || key === '加碼') action = 'finale';
+      else action = 'stand';
+    } else if (/請坐下|sit down/i.test(text)) {
+      action = 'sit';
+    } else if (/繼續站著|留著|stay standing/i.test(text)) {
+      action = 'stay';
+    }
+    if (text) out.push({ action, text: text.slice(0, 180) });
+  }
+  return out;
+}
+
+if (typeof module !== 'undefined') {
+  module.exports = { CROWD_DECK_IDS, CROWD_PROMPTS, getCrowdPrompts, getFinalePrompts, parseCustomPromptLines };
+}
+</script>
+<script>
+'use strict';
+
+const el = id => document.getElementById(id);
+
+// Storage keys (strictly getItem / setItem / removeItem for archive isolation).
+const KEYS = {
+  lang: 'stand-up-crowd.language',
+  prefs: 'stand-up-crowd.prefs',
+  custom: 'stand-up-crowd.custom'
+};
+
+function readStorage(key) {
+  try { return localStorage.getItem(key); } catch { return null; }
+}
+function writeStorage(key, value) {
+  try { localStorage.setItem(key, value); } catch {}
+}
+function removeStorage(key) {
+  try { localStorage.removeItem(key); } catch {}
+}
+function safeParse(raw, fallback) {
+  if (!raw) return fallback;
+  try {
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? parsed : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+// Language setup
+const language = el('language');
+const helpDialog = el('helpDialog');
+let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
+if (!choice) choice = matchLanguage(readStorage(KEYS.lang));
+el('version').textContent = RELEASE;
+language.add(new Option('', 'auto'));
+for (const [code, text] of Object.entries(messages)) {
+  language.add(new Option(text.name, code));
+}
+
+function currentLang() {
+  return choice || detectLanguage(navigator.languages, navigator.language);
+}
+
+function tr(key) {
+  const lang = currentLang();
+  return (messages[lang] && messages[lang][key]) || messages.en[key] || key;
+}
+
+// Load persisted preferences safely
+const savedPrefs = safeParse(readStorage(KEYS.prefs), {});
+let stageMode = 'setup'; // 'setup' | 'play' | 'summary'
+let selectedDeck = ['mix', 'icebreaker', 'banquet', 'friends', 'family', 'custom'].includes(savedPrefs.deck)
+  ? savedPrefs.deck : 'mix';
+let selectedMode = savedPrefs.mode === 'bingo' ? 'bingo' : 'elimination';
+let startCrowd = clampCrowd(Number(savedPrefs.startCrowd) || 30);
+let soundEnabled = savedPrefs.sound !== false;
+let darkTheme = savedPrefs.theme === 'dark';
+
+let customRawText = readStorage(KEYS.custom) || '';
+let customItems = parseCustomPromptLines(customRawText);
+
+// Round runtime state
+let deckQueue = [];
+let finaleQueue = [];
+let totalDeckSize = 0;
+let currentCard = null;
+let drawnCount = 0;
+let skippedCount = 0;
+let aliveCount = startCrowd;
+let aliveHistory = []; // undo stack for survivor count
+let shownHistory = []; // ONLY shown prompts (quietly skipped prompts never appear here)
+let historyDrawerOpen = false;
+let toastTimer = null;
+let isRolling = false;
+let rollTimer = null;
+
+function clampCrowd(n) {
+  if (!Number.isFinite(n)) return 30;
+  return Math.max(0, Math.min(9999, Math.round(n)));
+}
+
+function persistPrefs() {
+  writeStorage(KEYS.prefs, JSON.stringify({
+    deck: selectedDeck,
+    mode: selectedMode,
+    startCrowd,
+    sound: soundEnabled,
+    theme: darkTheme ? 'dark' : 'light'
+  }));
+}
+
+// ==================== WEB AUDIO SYNTHESIZER ====================
+let audioCtx = null;
+
+function getAudioContext() {
+  if (!soundEnabled) return null;
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx) return null;
+  if (!audioCtx) {
+    try { audioCtx = new Ctx(); } catch { return null; }
+  }
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume().catch(() => {});
+  }
+  return audioCtx;
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && audioCtx && audioCtx.state === 'running') {
+    audioCtx.suspend().catch(() => {});
+  }
+});
+
+function createNoiseBuffer(ctx, durationSec) {
+  const len = Math.max(1, Math.floor(ctx.sampleRate * durationSec));
+  const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+  const data = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+  return buf;
+}
+
+function playTick() {
+  const ctx = getAudioContext();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = 'triangle';
+  osc.frequency.setValueAtTime(520, now);
+  osc.frequency.exponentialRampToValueAtTime(220, now + 0.055);
+  gain.gain.setValueAtTime(0.08, now);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(now);
+  osc.stop(now + 0.065);
+}
+
+function playFlipRoll(isFinale) {
+  const ctx = getAudioContext();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+  // Crisp short snare roll (~0.32s) leading into warm chime or showdown chord
+  const taps = isFinale ? 8 : 6;
+  const step = isFinale ? 0.048 : 0.042;
+  const noiseBuf = createNoiseBuffer(ctx, 0.045);
+
+  for (let i = 0; i < taps; i++) {
+    const t = now + i * step;
+    const noiseSource = ctx.createBufferSource();
+    noiseSource.buffer = noiseBuf;
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(900 + i * 160, t);
+    filter.Q.setValueAtTime(2.2, t);
+    const gain = ctx.createGain();
+    const vol = 0.03 + (i / taps) * 0.055;
+    gain.gain.setValueAtTime(vol, t);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.04);
+    noiseSource.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    noiseSource.start(t);
+    noiseSource.stop(t + 0.042);
+  }
+
+  const end = now + taps * step;
+  if (isFinale) {
+    // Low warm brassy triad for showdown
+    [196, 246.94, 293.66, 392].forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = idx === 0 ? 'sawtooth' : 'triangle';
+      const lp = ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.setValueAtTime(1400, end);
+      osc.frequency.setValueAtTime(freq, end);
+      gain.gain.setValueAtTime(0.001, end);
+      gain.gain.linearRampToValueAtTime(idx === 0 ? 0.065 : 0.075, end + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.001, end + 0.72);
+      osc.connect(lp);
+      lp.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(end);
+      osc.stop(end + 0.75);
+    });
+  } else {
+    // Clean dual-tone ding-dong chime
+    [[659.25, 0, 0.19], [880, 0.085, 0.34]].forEach(([freq, offset, dur]) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, end + offset);
+      gain.gain.setValueAtTime(0.001, end + offset);
+      gain.gain.linearRampToValueAtTime(0.11, end + offset + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, end + offset + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(end + offset);
+      osc.stop(end + offset + dur + 0.02);
+    });
+  }
+}
+
+function playCheer() {
+  const ctx = getAudioContext();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+  // Ascending victory fanfare
+  const notes = [392, 523.25, 659.25, 783.99];
+  notes.forEach((freq, idx) => {
+    const t = now + idx * 0.09;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(freq, t);
+    gain.gain.setValueAtTime(0.001, t);
+    gain.gain.linearRampToValueAtTime(0.09, t + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.55);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(t);
+    osc.stop(t + 0.6);
+  });
+  // Filtered applause bursts simulating crowd cheer
+  const clapBuf = createNoiseBuffer(ctx, 1.45);
+  const cheerSource = ctx.createBufferSource();
+  cheerSource.buffer = clapBuf;
+  const bp = ctx.createBiquadFilter();
+  bp.type = 'bandpass';
+  bp.frequency.setValueAtTime(1600, now);
+  bp.Q.setValueAtTime(0.85, now);
+  const gain = ctx.createGain();
+  gain.gain.setValueAtTime(0.001, now);
+  gain.gain.linearRampToValueAtTime(0.08, now + 0.16);
+  gain.gain.setValueAtTime(0.075, now + 0.85);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + 1.45);
+  cheerSource.connect(bp);
+  bp.connect(gain);
+  gain.connect(ctx.destination);
+  cheerSource.start(now);
+  cheerSource.stop(now + 1.46);
+}
+
+// ==================== UTILITIES ====================
+function showToast(text) {
+  const node = el('toast');
+  node.textContent = text;
+  node.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { node.hidden = true; }, 1900);
+}
+
+function shuffle(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function deckLabelKey(id) {
+  return {
+    mix: 'packMix',
+    icebreaker: 'packIcebreaker',
+    banquet: 'packBanquet',
+    friends: 'packFriends',
+    family: 'packFamily',
+    custom: 'packCustom'
+  }[id] || 'packMix';
+}
+
+function actionLabelKey(action) {
+  return {
+    stand: 'actionStand',
+    sit: 'actionSit',
+    stay: 'actionStay',
+    finale: 'actionFinale'
+  }[action] || 'actionStand';
+}
+
+function applyTheme() {
+  document.documentElement.dataset.theme = darkTheme ? 'dark' : 'light';
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.setAttribute('content', darkTheme ? '#0f1216' : '#ece8df');
+  el('iconMoon').hidden = darkTheme;
+  el('iconSun').hidden = !darkTheme;
+  el('btnTheme').setAttribute('aria-pressed', String(darkTheme));
+  el('btnTheme').setAttribute('aria-label', tr(darkTheme ? 'themeLight' : 'themeDark'));
+}
+
+function applySoundIcon() {
+  el('iconSoundOn').hidden = !soundEnabled;
+  el('iconSoundOff').hidden = soundEnabled;
+  el('btnSound').setAttribute('aria-pressed', String(soundEnabled));
+  el('btnSound').setAttribute('aria-label', tr(soundEnabled ? 'soundOn' : 'soundOff'));
+}
+
+// ==================== RENDERING ====================
+function buildDeckGrid() {
+  const grid = el('deckGrid');
+  grid.replaceChildren();
+  const lang = currentLang();
+  const allIds = ['mix', ...CROWD_DECK_IDS, 'custom'];
+
+  for (const id of allIds) {
+    const items = getCrowdPrompts(id, lang, customItems);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'deck-card' + (selectedDeck === id ? ' active' : '');
+    btn.dataset.deck = id;
+    btn.setAttribute('role', 'radio');
+    btn.setAttribute('aria-checked', String(selectedDeck === id));
+
+    const top = document.createElement('div');
+    top.className = 'deck-card-top';
+    const title = document.createElement('span');
+    title.className = 'deck-card-title';
+    title.textContent = tr(deckLabelKey(id));
+    top.append(title);
+
+    const count = document.createElement('span');
+    count.className = 'deck-card-count';
+    count.dir = 'ltr';
+    count.textContent = items.length + ' ' + tr('cardsUnit');
+
+    btn.append(top, count);
+    btn.addEventListener('click', () => {
+      selectedDeck = id;
+      persistPrefs();
+      playTick();
+      buildDeckGrid();
+    });
+    grid.append(btn);
+  }
+
+  const activeCount = getCrowdPrompts(selectedDeck, lang, customItems).length;
+  el('deckMeta').textContent = activeCount + ' ' + tr('cardsUnit');
+}
+
+function syncSetupControls() {
+  el('modeGroup').querySelectorAll('[data-mode]').forEach(btn => {
+    const on = btn.dataset.mode === selectedMode;
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-checked', String(on));
+  });
+  el('modeHint').textContent = tr(selectedMode === 'elimination' ? 'modeHintElim' : 'modeHintBingo');
+  el('crowdSection').hidden = selectedMode !== 'elimination';
+  el('crowdPreview').textContent = String(startCrowd);
+  el('inputStartCrowd').value = String(startCrowd);
+  document.querySelectorAll('[data-crowd]').forEach(btn => {
+    btn.classList.toggle('active', Number(btn.dataset.crowd) === startCrowd);
+  });
+  const lang = currentLang();
+  el('promptLangNote').hidden = (lang === 'zh-TW' || lang === 'en');
+  el('customCountLabel').textContent = String(customItems.length);
+  buildDeckGrid();
+}
+
+function setScreen(mode) {
+  stageMode = mode;
+  el('screenSetup').hidden = mode !== 'setup';
+  el('screenPlay').hidden = mode !== 'play';
+  el('screenSummary').hidden = mode !== 'summary';
+  if (mode !== 'play' && historyDrawerOpen) toggleHistoryDrawer(false);
+}
+
+function setBadgeIcon(action) {
+  el('badgeIconStand').hidden = action !== 'stand' && action !== 'ready';
+  el('badgeIconSit').hidden = action !== 'sit';
+  el('badgeIconStay').hidden = action !== 'stay';
+  el('badgeIconFinale').hidden = action !== 'finale';
+}
+
+function triggerFlipAnimation() {
+  const card = el('cueCard');
+  card.classList.remove('flip-anim');
+  void card.offsetWidth;
+  card.classList.add('flip-anim');
+}
+
+function renderCueCard(animate = false) {
+  const card = el('cueCard');
+  const textEl = el('promptText');
+  const subEl = el('promptSub');
+  const badgeText = el('actionBadgeText');
+  const serialEl = el('cardSerial');
+
+  if (!currentCard) {
+    card.dataset.action = 'ready';
+    setBadgeIcon('ready');
+    badgeText.textContent = tr(deckLabelKey(selectedDeck));
+    textEl.textContent = tr('readyPrompt');
+    textEl.classList.remove('is-long');
+    subEl.textContent = tr('readySub');
+    serialEl.textContent = '0 / ' + totalDeckSize;
+  } else {
+    const act = currentCard.action || 'stand';
+    card.dataset.action = act;
+    setBadgeIcon(act);
+    badgeText.textContent = tr(actionLabelKey(act));
+    textEl.textContent = currentCard.text;
+    textEl.classList.toggle('is-long', currentCard.text.length > 42);
+    if (act === 'finale') {
+      subEl.textContent = tr(selectedMode === 'bingo' ? 'subBingoFinale' : 'subFinale');
+    } else if (selectedMode === 'bingo') {
+      subEl.textContent = tr('subBingo');
+    } else {
+      subEl.textContent = tr(act === 'sit' ? 'subElimSit' : act === 'stay' ? 'subElimStay' : 'subElimStand');
+    }
+    serialEl.textContent = act === 'finale' ? '★' : '#' + String(drawnCount).padStart(2, '0');
+  }
+
+  const finaleHintReady = selectedMode === 'elimination' && aliveCount >= 1 && aliveCount <= 5 &&
+    (!currentCard || currentCard.action !== 'finale');
+  el('finaleBanner').hidden = !finaleHintReady;
+  card.classList.toggle('finale-alert', finaleHintReady);
+  el('btnFinale').classList.toggle('is-ready', finaleHintReady);
+
+  el('cardProgress').textContent = drawnCount + ' / ' + totalDeckSize;
+  if (animate) triggerFlipAnimation();
+}
+
+function renderPlayHud() {
+  el('playDeckChip').textContent = tr(deckLabelKey(selectedDeck));
+  el('playModeChip').textContent = tr(selectedMode === 'elimination' ? 'modeElim' : 'modeBingo');
+  el('historyCount').textContent = String(shownHistory.length);
+
+  if (selectedMode === 'elimination') {
+    el('counterLabel').textContent = tr('aliveLabel');
+    el('aliveValue').textContent = String(aliveCount);
+    el('elimAdjusters').hidden = false;
+    el('btnAliveEdit').disabled = false;
+    el('btnUndoCount').hidden = aliveHistory.length === 0;
+    el('btnFinishLabel').textContent = tr('crownWinner');
+  } else {
+    el('counterLabel').textContent = tr('roundLabel');
+    el('aliveValue').textContent = String(drawnCount);
+    el('elimAdjusters').hidden = true;
+    el('btnAliveEdit').disabled = true;
+    el('btnUndoCount').hidden = true;
+    el('btnFinishLabel').textContent = tr('endShow');
+  }
+}
+
+function renderHistoryDrawer() {
+  const list = el('historyList');
+  list.replaceChildren();
+  el('historyEmpty').hidden = shownHistory.length > 0;
+  el('btnClearHistory').disabled = shownHistory.length === 0;
+  for (let i = shownHistory.length - 1; i >= 0; i--) {
+    const entry = shownHistory[i];
+    const li = document.createElement('li');
+    li.className = 'history-item';
+
+    const meta = document.createElement('div');
+    meta.className = 'history-item-meta';
+    const num = document.createElement('span');
+    num.dir = 'ltr';
+    num.textContent = '#' + String(entry.seq).padStart(2, '0');
+    const tag = document.createElement('span');
+    tag.className = 'history-tag action-' + entry.action;
+    tag.textContent = tr(actionLabelKey(entry.action));
+    meta.append(num, tag);
+
+    const body = document.createElement('div');
+    body.className = 'history-item-text';
+    body.textContent = entry.text;
+
+    li.append(meta, body);
+    list.append(li);
+  }
+}
+
+function toggleHistoryDrawer(open) {
+  historyDrawerOpen = Boolean(open);
+  el('historyDrawer').hidden = !historyDrawerOpen;
+  el('historyBackdrop').hidden = !historyDrawerOpen;
+  el('btnHistory').setAttribute('aria-expanded', String(historyDrawerOpen));
+  if (historyDrawerOpen) renderHistoryDrawer();
+}
+
+function renderSummary() {
+  const deckName = tr(deckLabelKey(selectedDeck));
+  const modeName = tr(selectedMode === 'elimination' ? 'modeElim' : 'modeBingo');
+  el('sumSubtitle').textContent = `${modeName} · ${deckName}`;
+  el('sumStartBox').hidden = selectedMode !== 'elimination';
+  el('sumSurvivorBox').hidden = selectedMode !== 'elimination';
+  el('sumStartVal').textContent = String(startCrowd);
+  el('sumSurvivorVal').textContent = String(aliveCount);
+  el('sumShownVal').textContent = String(shownHistory.length);
+  el('sumSkippedVal').textContent = String(skippedCount);
+  el('btnContinuePlay').hidden = deckQueue.length === 0;
+}
+
+// ==================== GAME FLOW ====================
+function buildQueues() {
+  const lang = currentLang();
+  const base = getCrowdPrompts(selectedDeck, lang, customItems);
+  deckQueue = shuffle(base);
+  totalDeckSize = base.length;
+  finaleQueue = shuffle(getFinalePrompts(lang));
+}
+
+function startSession() {
+  const lang = currentLang();
+  const base = getCrowdPrompts(selectedDeck, lang, customItems);
+  if (!base.length) {
+    showToast(tr('emptyCustom'));
+    helpDialog.showModal();
+    el('customInput').focus();
+    return;
+  }
+  startCrowd = Math.max(1, clampCrowd(Number(el('inputStartCrowd').value) || startCrowd || 30));
+  persistPrefs();
+  buildQueues();
+  currentCard = null;
+  drawnCount = 0;
+  skippedCount = 0;
+  aliveCount = startCrowd;
+  aliveHistory = [];
+  shownHistory = [];
+  setScreen('play');
+  renderCueCard(false);
+  renderPlayHud();
+  renderHistoryDrawer();
+  playTick();
+}
+
+function revealCard(next, isQuietSkipReplacement = false) {
+  currentCard = next;
+  if (!isQuietSkipReplacement) {
+    drawnCount++;
+  }
+  shownHistory.push({
+    seq: drawnCount,
+    action: next.action || 'stand',
+    text: next.text
+  });
+  renderCueCard(true);
+  renderPlayHud();
+  if (historyDrawerOpen) renderHistoryDrawer();
+}
+
+function flipNextCard(forceFinale = false, isSkip = false) {
+  if (isRolling) return;
+
+  if (forceFinale) {
+    if (!finaleQueue.length) {
+      finaleQueue = shuffle(getFinalePrompts(currentLang()));
+    }
+    const card = finaleQueue.pop();
+    isRolling = true;
+    playFlipRoll(true);
+    clearTimeout(rollTimer);
+    rollTimer = setTimeout(() => {
+      isRolling = false;
+      revealCard(card, false);
+    }, 180);
+    return;
+  }
+
+  if (!deckQueue.length) {
+    showToast(tr('deckExhausted'));
+    return;
+  }
+
+  const card = deckQueue.pop();
+  if (isSkip) {
+    // Quiet skip: remove current card from shown history WITHOUT recording skipped item.
+    if (currentCard && shownHistory.length && shownHistory[shownHistory.length - 1].text === currentCard.text) {
+      shownHistory.pop();
+    }
+    skippedCount++;
+    playTick();
+    // Keep same sequence slot when replacing an awkward prompt.
+    const replaceSlot = currentCard !== null && drawnCount > 0;
+    revealCard(card, replaceSlot);
+    return;
+  }
+
+  isRolling = true;
+  playFlipRoll(card.action === 'finale');
+  clearTimeout(rollTimer);
+  rollTimer = setTimeout(() => {
+    isRolling = false;
+    revealCard(card, false);
+  }, 160);
+}
+
+function adjustAlive(delta) {
+  if (selectedMode !== 'elimination') return;
+  const next = clampCrowd(aliveCount + delta);
+  if (next === aliveCount) return;
+  aliveHistory.push(aliveCount);
+  if (aliveHistory.length > 30) aliveHistory.shift();
+  aliveCount = next;
+  playTick();
+  renderPlayHud();
+  renderCueCard(false);
+}
+
+function setAliveExact(value) {
+  const next = clampCrowd(value);
+  if (next === aliveCount) return;
+  aliveHistory.push(aliveCount);
+  if (aliveHistory.length > 30) aliveHistory.shift();
+  aliveCount = next;
+  playTick();
+  renderPlayHud();
+  renderCueCard(false);
+}
+
+function undoAlive() {
+  if (!aliveHistory.length) return;
+  aliveCount = aliveHistory.pop();
+  playTick();
+  renderPlayHud();
+  renderCueCard(false);
+}
+
+function finishShow() {
+  clearTimeout(rollTimer);
+  isRolling = false;
+  setScreen('summary');
+  renderSummary();
+  playCheer();
+}
+
+// ==================== TRANSLATION & SHARE ====================
+function translate() {
+  const code = currentLang();
+  const t = messages[code];
+  document.documentElement.lang = code;
+  document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
+  document.title = t.appTitle;
+  el('appTitle').textContent = t.appTitle;
+  language.options[0].textContent = t.auto;
+  language.value = choice || 'auto';
+
+  for (const id of ['language', 'help', 'close']) {
+    el(id).setAttribute('aria-label', t[id]);
+  }
+  el('btnCloseHistory').setAttribute('aria-label', t.close);
+  el('btnShareTop').setAttribute('aria-label', t.share);
+  for (const node of document.querySelectorAll('[data-text]')) {
+    const key = node.dataset.text;
+    if (t[key]) node.textContent = t[key];
+  }
+  for (const node of document.querySelectorAll('[data-placeholder]')) {
+    const key = node.dataset.placeholder;
+    if (t[key]) node.setAttribute('placeholder', t[key]);
+  }
+
+  const fb = el('feedback');
+  if (fb) {
+    const ver = typeof RELEASE === 'string' ? RELEASE : '';
+    const params = new URLSearchParams({ app: 'stand-up-crowd', v: ver, lang: code });
+    fb.setAttribute('href', 'https://peterkuo.github.io/webApps/feedback/?' + params.toString());
+  }
+
+  applyTheme();
+  applySoundIcon();
+  syncSetupControls();
+  if (stageMode === 'play') {
+    renderCueCard(false);
+    renderPlayHud();
+    if (historyDrawerOpen) renderHistoryDrawer();
+  } else if (stageMode === 'summary') {
+    renderSummary();
+  }
+}
+
+async function sharePayload(isRecap) {
+  const url = 'https://peterkuo.github.io/stand-up-crowd/';
+  let text = tr('appTitle') + ' — ' + tr('readySub');
+  if (isRecap) {
+    const deckName = tr(deckLabelKey(selectedDeck));
+    const modeName = tr(selectedMode === 'elimination' ? 'modeElim' : 'modeBingo');
+    // Privacy: never include custom prompt contents in shared text.
+    const stats = selectedMode === 'elimination'
+      ? `${startCrowd} → ${aliveCount} · ${shownHistory.length} ${tr('cardsUnit')}`
+      : `${shownHistory.length} ${tr('cardsUnit')}`;
+    text = `${tr('appTitle')} (${modeName} · ${deckName}: ${stats})`;
+  }
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: tr('appTitle'), text, url });
+      return;
+    } catch {
+      // User canceled or unsupported share target; fall through safely to copy only if AbortError not thrown.
+    }
+  }
+  const combined = `${text}\n${url}`;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(combined);
+      showToast(tr('copied'));
+      return;
+    }
+  } catch {}
+  showToast(url);
+}
+
+// ==================== EVENT BINDINGS ====================
+language.onchange = () => {
+  choice = matchLanguage(language.value);
+  if (choice) writeStorage(KEYS.lang, choice);
+  else removeStorage(KEYS.lang);
+  if (location.protocol !== 'file:') {
+    try {
+      const url = new URL(location.href);
+      url.searchParams.delete('lang');
+      history.replaceState(null, '', url);
+    } catch {}
+  }
+  translate();
+};
+
+window.addEventListener('languagechange', () => {
+  if (!choice) translate();
+});
+
+el('help').onclick = () => {
+  el('customInput').value = customRawText;
+  el('customCountLabel').textContent = String(customItems.length);
+  el('customStatus').textContent = '';
+  helpDialog.showModal();
+};
+
+el('btnTheme').onclick = () => {
+  darkTheme = !darkTheme;
+  persistPrefs();
+  applyTheme();
+  playTick();
+};
+
+el('btnSound').onclick = () => {
+  soundEnabled = !soundEnabled;
+  persistPrefs();
+  applySoundIcon();
+  if (soundEnabled) playTick();
+};
+
+el('btnShareTop').onclick = () => { sharePayload(false); };
+el('btnShareSummary').onclick = () => { sharePayload(true); };
+
+el('btnOpenCustom').onclick = () => {
+  el('customInput').value = customRawText;
+  el('customCountLabel').textContent = String(customItems.length);
+  el('customStatus').textContent = '';
+  helpDialog.showModal();
+  el('customInput').focus();
+};
+
+el('modeGroup').querySelectorAll('[data-mode]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    selectedMode = btn.dataset.mode === 'bingo' ? 'bingo' : 'elimination';
+    persistPrefs();
+    playTick();
+    syncSetupControls();
+  });
+});
+
+document.querySelectorAll('[data-crowd]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    startCrowd = Number(btn.dataset.crowd) || 30;
+    persistPrefs();
+    playTick();
+    syncSetupControls();
+  });
+});
+
+el('btnStartMinus').onclick = () => {
+  startCrowd = Math.max(2, startCrowd - 5);
+  persistPrefs();
+  playTick();
+  syncSetupControls();
+};
+
+el('btnStartPlus').onclick = () => {
+  startCrowd = Math.min(9999, startCrowd + 5);
+  persistPrefs();
+  playTick();
+  syncSetupControls();
+};
+
+el('inputStartCrowd').addEventListener('input', e => {
+  const val = Number(e.target.value);
+  if (Number.isFinite(val) && val >= 2 && val <= 9999) {
+    startCrowd = Math.round(val);
+    el('crowdPreview').textContent = String(startCrowd);
+    document.querySelectorAll('[data-crowd]').forEach(btn => {
+      btn.classList.toggle('active', Number(btn.dataset.crowd) === startCrowd);
+    });
+    persistPrefs();
+  }
+});
+
+el('btnStart').onclick = startSession;
+el('btnBackSetup').onclick = () => {
+  clearTimeout(rollTimer);
+  isRolling = false;
+  setScreen('setup');
+  syncSetupControls();
+};
+
+el('btnFlip').onclick = () => flipNextCard(false, false);
+el('btnSkip').onclick = () => flipNextCard(false, true);
+el('btnFinale').onclick = () => flipNextCard(true, false);
+el('btnHistory').onclick = () => toggleHistoryDrawer(!historyDrawerOpen);
+el('btnCloseHistory').onclick = () => toggleHistoryDrawer(false);
+el('historyBackdrop').onclick = () => toggleHistoryDrawer(false);
+
+el('btnClearHistory').onclick = () => {
+  shownHistory = [];
+  renderHistoryDrawer();
+  renderPlayHud();
+};
+
+el('btnMinus5').onclick = () => adjustAlive(-5);
+el('btnMinus1').onclick = () => adjustAlive(-1);
+el('btnPlus1').onclick = () => adjustAlive(1);
+el('btnUndoCount').onclick = undoAlive;
+
+el('btnAliveEdit').onclick = () => {
+  if (selectedMode !== 'elimination') return;
+  const raw = window.prompt(tr('enterCountPrompt'), String(aliveCount));
+  if (raw === null) return;
+  const parsed = Number(raw.trim());
+  if (Number.isFinite(parsed)) setAliveExact(parsed);
+};
+
+el('btnFinish').onclick = finishShow;
+el('btnReplayCheer').onclick = () => playCheer();
+
+el('btnContinuePlay').onclick = () => {
+  setScreen('play');
+  renderCueCard(false);
+  renderPlayHud();
+};
+
+el('btnReshuffle').onclick = () => {
+  startSession();
+};
+
+el('btnSummarySetup').onclick = () => {
+  setScreen('setup');
+  syncSetupControls();
+};
+
+// Custom prompts controls inside help dialog
+el('btnSaveCustom').onclick = () => {
+  customRawText = el('customInput').value;
+  customItems = parseCustomPromptLines(customRawText);
+  writeStorage(KEYS.custom, customRawText);
+  el('customCountLabel').textContent = String(customItems.length);
+  el('customStatus').textContent = tr('customSaved') + ' (' + customItems.length + ')';
+  if (customItems.length) {
+    selectedDeck = 'custom';
+    persistPrefs();
+  }
+  buildDeckGrid();
+  playTick();
+};
+
+el('btnLoadSample').onclick = () => {
+  el('customInput').value = tr('customPlaceholder');
+  playTick();
+};
+
+el('btnClearCustom').onclick = () => {
+  customRawText = '';
+  customItems = [];
+  el('customInput').value = '';
+  removeStorage(KEYS.custom);
+  el('customCountLabel').textContent = '0';
+  el('customStatus').textContent = tr('customCleared');
+  if (selectedDeck === 'custom') selectedDeck = 'mix';
+  persistPrefs();
+  buildDeckGrid();
+};
+
+// Keyboard & Presenter Clicker shortcuts
+document.addEventListener('keydown', event => {
+  const target = event.target;
+  const inEditable = target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable);
+  if (event.key === 'Escape') {
+    if (historyDrawerOpen) {
+      toggleHistoryDrawer(false);
+      event.preventDefault();
+    }
+    return;
+  }
+  if (helpDialog.open || inEditable || event.ctrlKey || event.metaKey || event.altKey) return;
+
+  const k = event.key;
+  if (k === 'm' || k === 'M') {
+    el('btnSound').click();
+    return;
+  }
+  if (stageMode !== 'play') return;
+
+  if (k === ' ' || k === 'Enter' || k === 'ArrowRight' || k === 'PageDown') {
+    event.preventDefault();
+    flipNextCard(false, false);
+  } else if (k === 's' || k === 'S' || k === 'ArrowLeft' || k === 'PageUp') {
+    event.preventDefault();
+    flipNextCard(false, true);
+  } else if (k === 'f' || k === 'F') {
+    event.preventDefault();
+    flipNextCard(true, false);
+  } else if (k === 'h' || k === 'H') {
+    event.preventDefault();
+    toggleHistoryDrawer(!historyDrawerOpen);
+  } else if ((k === 'ArrowDown' || k === '-' || k === '_') && selectedMode === 'elimination') {
+    event.preventDefault();
+    adjustAlive(-1);
+  } else if ((k === 'ArrowUp' || k === '+' || k === '=') && selectedMode === 'elimination') {
+    event.preventDefault();
+    adjustAlive(1);
+  }
+});
+
+// Initial boot
+translate();
+setScreen('setup');
+</script>
+</body>
+</html>
