@@ -59,13 +59,6 @@
             <path d="m16 9 6 6"/>
           </svg>
         </button>
-        <button id="btnShareTop" class="icon-btn" type="button" aria-label="Share">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3v12"/>
-            <path d="m7 8 5-5 5 5"/>
-            <path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>
-          </svg>
-        </button>
         <select id="language" aria-label="Language"></select>
         <button id="help" class="icon-btn help-btn" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
       </div>
@@ -174,12 +167,12 @@
             <p id="promptSub" class="prompt-sub"></p>
           </div>
 
-          <div id="finaleBanner" class="finale-banner" hidden>
-            <span data-text="finaleReadyHint">1–5 left! Trigger the showdown card</span>
-          </div>
+          <button id="finaleBanner" type="button" class="finale-banner" hidden>
+            <span data-text="finaleReadyHint">1–5 left! Tap for a showdown card</span>
+          </button>
         </article>
 
-        <div class="play-dock">
+        <div id="playDock" class="play-dock">
           <!-- Left: Survivor Counter / Drawn Round Counter -->
           <div class="counter-box" id="counterBox">
             <div class="counter-head">
@@ -190,6 +183,7 @@
               <button id="btnAliveEdit" class="counter-num-btn" type="button" aria-label="Edit standing count">
                 <output id="aliveValue" class="counter-value">30</output>
               </button>
+              <input id="aliveInlineInput" class="counter-inline-input" type="number" min="0" max="9999" inputmode="numeric" hidden aria-label="Edit standing count">
               <div id="elimAdjusters" class="counter-adjusters">
                 <button id="btnMinus5" class="adj-btn" type="button" aria-label="−5">−5</button>
                 <button id="btnMinus1" class="adj-btn" type="button" aria-label="−1">−1</button>
@@ -250,20 +244,16 @@
               <strong id="sumShownVal">0</strong>
               <span data-text="sumShown">Shown</span>
             </div>
-            <div class="stat-box">
-              <strong id="sumSkippedVal">0</strong>
-              <span data-text="sumSkipped">Skipped</span>
-            </div>
           </div>
 
           <div class="summary-actions">
-            <button id="btnReplayCheer" class="btn-primary" type="button">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-              <span data-text="replayCheer">Play Cheer</span>
-            </button>
-            <button id="btnShareSummary" class="btn-secondary" type="button">
+            <button id="btnShareSummary" class="btn-primary" type="button">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>
               <span data-text="shareRecap">Share Recap</span>
+            </button>
+            <button id="btnReplayCheer" class="btn-secondary" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              <span data-text="replayCheer">Play Cheer</span>
             </button>
             <button id="btnContinuePlay" class="btn-secondary" type="button" data-text="playContinue">Play Remaining Cards</button>
             <button id="btnReshuffle" class="btn-secondary" type="button" data-text="reshuffle">Reshuffle Deck</button>
@@ -291,7 +281,7 @@
     </div>
   </aside>
 
-  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <div id="toast" class="toast" popover="manual" role="status" aria-live="polite" hidden></div>
 
   <!-- ==================== HELP & CUSTOM DECK DIALOG ==================== -->
   <dialog id="helpDialog" aria-labelledby="guide">
@@ -299,6 +289,17 @@
       <h2 id="guide" data-text="help">Help</h2>
       <button id="close" aria-label="Close">×</button>
     </form>
+
+    <div class="help-share-row">
+      <button id="btnShareHelp" class="btn-secondary help-share-btn" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v12"/>
+          <path d="m7 8 5-5 5 5"/>
+          <path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>
+        </svg>
+        <span data-text="shareTool">Share Stand Up Crowd</span>
+      </button>
+    </div>
 
     <section class="dialog-block">
       <h3 data-text="howTitle">How to Host</h3>

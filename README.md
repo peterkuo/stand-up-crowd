@@ -2,7 +2,7 @@
 
 [Open Stand Up Crowd](https://peterkuo.github.io/stand-up-crowd/) · [More free offline tools](https://peterkuo.github.io/webApps/)
 
-**Stand Up Crowd** (`v001 · Beta`) is a 100% offline, projector-ready oversized cue-card host tool for 5-minute crowd icebreakers — built for orientations, clubs, banquets, friend dinners, and multi-generational family gatherings. Zero accounts, zero guest phones, zero internet required.
+**Stand Up Crowd** (`v002 · Beta`) is a 100% offline, projector-ready oversized cue-card host tool for 5-minute crowd icebreakers — built for orientations, clubs, banquets, friend dinners, and multi-generational family gatherings. Zero accounts, zero guest phones, zero internet required.
 
 ## Key features
 
@@ -12,7 +12,7 @@
   - **Stand-Up Bingo:** Nobody gets eliminated — guests stand up for +1 point whenever a card matches them, with optional 2× Showdown cards.
 - **Projector-grade clarity:** High-contrast broadsheet card design with both **Day Stage** and **Dark Stage** themes, tabular non-jittering numbers, and automatic font scaling for large halls.
 - **Live host rhythm:** WebAudio-synthesized snare rolls, chimes, showdown chords, and victory applause (zero external audio files). Hit **Skip** to quietly replace an awkward prompt without recording it in the **History** drawer.
-- **Keyboard & presenter clicker shortcuts:** `Space / Enter / → / PgDn` flip next · `S / ← / PgUp` quiet skip · `↑ / ↓` or `+ / −` survivor count · `F` showdown card · `H` history drawer · `M` mute · `Esc` close.
+- **Keyboard & presenter clicker shortcuts:** `Space / Enter / → / PgDn` flip next (`Enter` starts on setup) · `← / PgUp` previous card · `S` quiet skip · `↑ / ↓` or `+ / −` survivor count · `F` showdown card · `H` history drawer · `M` mute · `Esc` close.
 
 ## Privacy & offline use
 

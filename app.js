@@ -71,10 +71,18 @@ let skippedCount = 0;
 let aliveCount = startCrowd;
 let aliveHistory = []; // undo stack for survivor count
 let shownHistory = []; // ONLY shown prompts (quietly skipped prompts never appear here)
+let cardTimeline = []; // ordered cards shown this session for safe Back/Prev navigation
+let timelineIndex = -1;
 let historyDrawerOpen = false;
 let toastTimer = null;
 let isRolling = false;
 let rollTimer = null;
+let finishConfirming = false;
+let finishConfirmTimer = null;
+let clearHistoryConfirming = false;
+let clearHistoryConfirmTimer = null;
+let clearCustomConfirming = false;
+let clearCustomConfirmTimer = null;
 
 function clampCrowd(n) {
   if (!Number.isFinite(n)) return 30;
@@ -249,8 +257,80 @@ function showToast(text) {
   const node = el('toast');
   node.textContent = text;
   node.hidden = false;
+  try {
+    if (typeof node.showPopover === 'function') {
+      if (node.matches(':popover-open')) node.hidePopover();
+      node.showPopover();
+    }
+  } catch {}
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { node.hidden = true; }, 1900);
+  toastTimer = setTimeout(() => {
+    try {
+      if (typeof node.hidePopover === 'function' && node.matches(':popover-open')) {
+        node.hidePopover();
+      }
+    } catch {}
+    node.hidden = true;
+  }, 1900);
+}
+
+function resetFinishConfirm() {
+  finishConfirming = false;
+  clearTimeout(finishConfirmTimer);
+  const btn = el('btnFinish');
+  if (btn) btn.classList.remove('btn-confirming');
+  const label = el('btnFinishLabel');
+  if (label) label.textContent = tr(selectedMode === 'elimination' ? 'crownWinner' : 'endShow');
+}
+
+function resetClearHistoryConfirm() {
+  clearHistoryConfirming = false;
+  clearTimeout(clearHistoryConfirmTimer);
+  const btn = el('btnClearHistory');
+  if (btn) {
+    btn.classList.remove('btn-confirming');
+    btn.textContent = tr('historyClear');
+  }
+}
+
+function resetClearCustomConfirm() {
+  clearCustomConfirming = false;
+  clearTimeout(clearCustomConfirmTimer);
+  const btn = el('btnClearCustom');
+  if (btn) {
+    btn.classList.remove('btn-confirming');
+    btn.textContent = tr('clear');
+  }
+}
+
+function resolveCardPresentation(card) {
+  const act = (card && card.action) || 'stand';
+  if (act === 'finale') {
+    return {
+      visualAction: 'finale',
+      badgeKey: 'actionFinale',
+      subKey: selectedMode === 'bingo' ? 'subBingoFinale' : 'subFinale'
+    };
+  }
+  if (selectedMode === 'bingo') {
+    return {
+      visualAction: 'stand',
+      badgeKey: 'actionBingo',
+      subKey: 'subBingo'
+    };
+  }
+  if (act === 'sit') {
+    return {
+      visualAction: 'sit',
+      badgeKey: 'actionElimSit',
+      subKey: 'subElimSit'
+    };
+  }
+  return {
+    visualAction: 'stay',
+    badgeKey: 'actionElimStay',
+    subKey: 'subElimStay'
+  };
 }
 
 function shuffle(arr) {
@@ -398,25 +478,23 @@ function renderCueCard(animate = false) {
     subEl.textContent = tr('readySub');
     serialEl.textContent = '0 / ' + totalDeckSize;
   } else {
-    const act = currentCard.action || 'stand';
-    card.dataset.action = act;
-    setBadgeIcon(act);
-    badgeText.textContent = tr(actionLabelKey(act));
+    const pres = resolveCardPresentation(currentCard);
+    const activeEntry = timelineIndex >= 0 ? cardTimeline[timelineIndex] : null;
+    const seqNum = activeEntry ? activeEntry.seq : drawnCount;
+    card.dataset.action = pres.visualAction;
+    setBadgeIcon(pres.visualAction);
+    badgeText.textContent = tr(pres.badgeKey);
     textEl.textContent = currentCard.text;
     textEl.classList.toggle('is-long', currentCard.text.length > 42);
-    if (act === 'finale') {
-      subEl.textContent = tr(selectedMode === 'bingo' ? 'subBingoFinale' : 'subFinale');
-    } else if (selectedMode === 'bingo') {
-      subEl.textContent = tr('subBingo');
-    } else {
-      subEl.textContent = tr(act === 'sit' ? 'subElimSit' : act === 'stay' ? 'subElimStay' : 'subElimStand');
-    }
-    serialEl.textContent = act === 'finale' ? '★' : '#' + String(drawnCount).padStart(2, '0');
+    subEl.textContent = tr(pres.subKey);
+    serialEl.textContent = pres.visualAction === 'finale' ? '★' : '#' + String(seqNum).padStart(2, '0');
   }
 
-  const finaleHintReady = selectedMode === 'elimination' && aliveCount >= 1 && aliveCount <= 5 &&
-    (!currentCard || currentCard.action !== 'finale');
-  el('finaleBanner').hidden = !finaleHintReady;
+  const deckDone = deckQueue.length === 0 && totalDeckSize > 0 && timelineIndex >= cardTimeline.length - 1;
+  const finaleHintReady = (selectedMode === 'elimination' && aliveCount >= 1 && aliveCount <= 5 &&
+    (!currentCard || currentCard.action !== 'finale')) || deckDone;
+  el('finaleBanner').hidden = !(selectedMode === 'elimination' && aliveCount >= 1 && aliveCount <= 5 &&
+    (!currentCard || currentCard.action !== 'finale'));
   card.classList.toggle('finale-alert', finaleHintReady);
   el('btnFinale').classList.toggle('is-ready', finaleHintReady);
 
@@ -428,21 +506,24 @@ function renderPlayHud() {
   el('playDeckChip').textContent = tr(deckLabelKey(selectedDeck));
   el('playModeChip').textContent = tr(selectedMode === 'elimination' ? 'modeElim' : 'modeBingo');
   el('historyCount').textContent = String(shownHistory.length);
+  el('btnSkip').disabled = !currentCard;
 
-  if (selectedMode === 'elimination') {
+  const isElim = selectedMode === 'elimination';
+  el('counterBox').hidden = !isElim;
+  el('playDock').classList.toggle('is-bingo', !isElim);
+
+  if (isElim) {
     el('counterLabel').textContent = tr('aliveLabel');
     el('aliveValue').textContent = String(aliveCount);
     el('elimAdjusters').hidden = false;
     el('btnAliveEdit').disabled = false;
     el('btnUndoCount').hidden = aliveHistory.length === 0;
-    el('btnFinishLabel').textContent = tr('crownWinner');
+    if (!finishConfirming) el('btnFinishLabel').textContent = tr('crownWinner');
   } else {
-    el('counterLabel').textContent = tr('roundLabel');
-    el('aliveValue').textContent = String(drawnCount);
     el('elimAdjusters').hidden = true;
     el('btnAliveEdit').disabled = true;
     el('btnUndoCount').hidden = true;
-    el('btnFinishLabel').textContent = tr('endShow');
+    if (!finishConfirming) el('btnFinishLabel').textContent = tr('endShow');
   }
 }
 
@@ -453,6 +534,7 @@ function renderHistoryDrawer() {
   el('btnClearHistory').disabled = shownHistory.length === 0;
   for (let i = shownHistory.length - 1; i >= 0; i--) {
     const entry = shownHistory[i];
+    const pres = resolveCardPresentation(entry);
     const li = document.createElement('li');
     li.className = 'history-item';
 
@@ -460,10 +542,10 @@ function renderHistoryDrawer() {
     meta.className = 'history-item-meta';
     const num = document.createElement('span');
     num.dir = 'ltr';
-    num.textContent = '#' + String(entry.seq).padStart(2, '0');
+    num.textContent = pres.visualAction === 'finale' ? '★' : '#' + String(entry.seq).padStart(2, '0');
     const tag = document.createElement('span');
-    tag.className = 'history-tag action-' + entry.action;
-    tag.textContent = tr(actionLabelKey(entry.action));
+    tag.className = 'history-tag action-' + pres.visualAction;
+    tag.textContent = tr(pres.badgeKey);
     meta.append(num, tag);
 
     const body = document.createElement('div');
@@ -480,6 +562,7 @@ function toggleHistoryDrawer(open) {
   el('historyDrawer').hidden = !historyDrawerOpen;
   el('historyBackdrop').hidden = !historyDrawerOpen;
   el('btnHistory').setAttribute('aria-expanded', String(historyDrawerOpen));
+  if (!historyDrawerOpen) resetClearHistoryConfirm();
   if (historyDrawerOpen) renderHistoryDrawer();
 }
 
@@ -491,8 +574,7 @@ function renderSummary() {
   el('sumSurvivorBox').hidden = selectedMode !== 'elimination';
   el('sumStartVal').textContent = String(startCrowd);
   el('sumSurvivorVal').textContent = String(aliveCount);
-  el('sumShownVal').textContent = String(shownHistory.length);
-  el('sumSkippedVal').textContent = String(skippedCount);
+  el('sumShownVal').textContent = String(drawnCount);
   el('btnContinuePlay').hidden = deckQueue.length === 0;
 }
 
@@ -514,7 +596,8 @@ function startSession() {
     el('customInput').focus();
     return;
   }
-  startCrowd = Math.max(1, clampCrowd(Number(el('inputStartCrowd').value) || startCrowd || 30));
+  const inputVal = Number(el('inputStartCrowd').value);
+  startCrowd = Math.max(2, clampCrowd(Number.isFinite(inputVal) && inputVal >= 2 ? inputVal : (startCrowd || 30)));
   persistPrefs();
   buildQueues();
   currentCard = null;
@@ -523,6 +606,11 @@ function startSession() {
   aliveCount = startCrowd;
   aliveHistory = [];
   shownHistory = [];
+  cardTimeline = [];
+  timelineIndex = -1;
+  resetFinishConfirm();
+  resetClearHistoryConfirm();
+  closeInlineAliveEdit(false);
   setScreen('play');
   renderCueCard(false);
   renderPlayHud();
@@ -532,21 +620,72 @@ function startSession() {
 
 function revealCard(next, isQuietSkipReplacement = false) {
   currentCard = next;
-  if (!isQuietSkipReplacement) {
+  if (isQuietSkipReplacement && timelineIndex >= 0 && cardTimeline[timelineIndex]) {
+    const seq = cardTimeline[timelineIndex].seq;
+    cardTimeline[timelineIndex] = { seq, card: next };
+    shownHistory.push({
+      seq,
+      action: next.action || 'stand',
+      text: next.text
+    });
+  } else {
     drawnCount++;
+    cardTimeline.push({ seq: drawnCount, card: next });
+    timelineIndex = cardTimeline.length - 1;
+    shownHistory.push({
+      seq: drawnCount,
+      action: next.action || 'stand',
+      text: next.text
+    });
   }
-  shownHistory.push({
-    seq: drawnCount,
-    action: next.action || 'stand',
-    text: next.text
-  });
   renderCueCard(true);
   renderPlayHud();
   if (historyDrawerOpen) renderHistoryDrawer();
 }
 
+function prevCard() {
+  if (isRolling || timelineIndex <= 0) return;
+  resetFinishConfirm();
+  timelineIndex--;
+  currentCard = cardTimeline[timelineIndex].card;
+  playTick();
+  renderCueCard(true);
+  renderPlayHud();
+}
+
 function flipNextCard(forceFinale = false, isSkip = false) {
   if (isRolling) return;
+  resetFinishConfirm();
+
+  if (isSkip) {
+    if (!currentCard) return;
+    const isFinaleCard = currentCard.action === 'finale';
+    let card;
+    if (isFinaleCard) {
+      if (!finaleQueue.length) finaleQueue = shuffle(getFinalePrompts(currentLang()));
+      card = finaleQueue.pop();
+    } else {
+      if (!deckQueue.length) {
+        showToast(tr('deckExhausted'));
+        return;
+      }
+      card = deckQueue.pop();
+    }
+    // Quiet skip: remove current card from shown history WITHOUT recording skipped item.
+    const idx = shownHistory.findLastIndex
+      ? shownHistory.findLastIndex(item => item.text === currentCard.text)
+      : (() => {
+          for (let i = shownHistory.length - 1; i >= 0; i--) {
+            if (shownHistory[i].text === currentCard.text) return i;
+          }
+          return -1;
+        })();
+    if (idx !== -1) shownHistory.splice(idx, 1);
+    skippedCount++;
+    playTick();
+    revealCard(card, true);
+    return;
+  }
 
   if (forceFinale) {
     if (!finaleQueue.length) {
@@ -563,25 +702,23 @@ function flipNextCard(forceFinale = false, isSkip = false) {
     return;
   }
 
+  // If reviewing an earlier card via Back/Prev, advance forward through timeline first.
+  if (timelineIndex >= 0 && timelineIndex < cardTimeline.length - 1) {
+    timelineIndex++;
+    currentCard = cardTimeline[timelineIndex].card;
+    playTick();
+    renderCueCard(true);
+    renderPlayHud();
+    return;
+  }
+
   if (!deckQueue.length) {
     showToast(tr('deckExhausted'));
+    renderCueCard(false);
     return;
   }
 
   const card = deckQueue.pop();
-  if (isSkip) {
-    // Quiet skip: remove current card from shown history WITHOUT recording skipped item.
-    if (currentCard && shownHistory.length && shownHistory[shownHistory.length - 1].text === currentCard.text) {
-      shownHistory.pop();
-    }
-    skippedCount++;
-    playTick();
-    // Keep same sequence slot when replacing an awkward prompt.
-    const replaceSlot = currentCard !== null && drawnCount > 0;
-    revealCard(card, replaceSlot);
-    return;
-  }
-
   isRolling = true;
   playFlipRoll(card.action === 'finale');
   clearTimeout(rollTimer);
@@ -625,9 +762,36 @@ function undoAlive() {
 function finishShow() {
   clearTimeout(rollTimer);
   isRolling = false;
+  resetFinishConfirm();
+  closeInlineAliveEdit(false);
   setScreen('summary');
   renderSummary();
   playCheer();
+}
+
+function openInlineAliveEdit() {
+  if (selectedMode !== 'elimination') return;
+  const btn = el('btnAliveEdit');
+  const input = el('aliveInlineInput');
+  input.value = String(aliveCount);
+  btn.hidden = true;
+  input.hidden = false;
+  input.focus();
+  input.select();
+}
+
+function closeInlineAliveEdit(commit) {
+  const btn = el('btnAliveEdit');
+  const input = el('aliveInlineInput');
+  if (!input || input.hidden) return;
+  if (commit) {
+    const parsed = Number(input.value.trim());
+    if (input.value.trim() !== '' && Number.isFinite(parsed)) {
+      setAliveExact(parsed);
+    }
+  }
+  input.hidden = true;
+  btn.hidden = false;
 }
 
 // ==================== TRANSLATION & SHARE ====================
@@ -645,7 +809,6 @@ function translate() {
     el(id).setAttribute('aria-label', t[id]);
   }
   el('btnCloseHistory').setAttribute('aria-label', t.close);
-  el('btnShareTop').setAttribute('aria-label', t.share);
   for (const node of document.querySelectorAll('[data-text]')) {
     const key = node.dataset.text;
     if (t[key]) node.textContent = t[key];
@@ -682,16 +845,16 @@ async function sharePayload(isRecap) {
     const modeName = tr(selectedMode === 'elimination' ? 'modeElim' : 'modeBingo');
     // Privacy: never include custom prompt contents in shared text.
     const stats = selectedMode === 'elimination'
-      ? `${startCrowd} → ${aliveCount} · ${shownHistory.length} ${tr('cardsUnit')}`
-      : `${shownHistory.length} ${tr('cardsUnit')}`;
+      ? `${startCrowd} → ${aliveCount} · ${drawnCount} ${tr('cardsUnit')}`
+      : `${drawnCount} ${tr('cardsUnit')}`;
     text = `${tr('appTitle')} (${modeName} · ${deckName}: ${stats})`;
   }
   if (navigator.share) {
     try {
       await navigator.share({ title: tr('appTitle'), text, url });
       return;
-    } catch {
-      // User canceled or unsupported share target; fall through safely to copy only if AbortError not thrown.
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
     }
   }
   const combined = `${text}\n${url}`;
@@ -745,7 +908,7 @@ el('btnSound').onclick = () => {
   if (soundEnabled) playTick();
 };
 
-el('btnShareTop').onclick = () => { sharePayload(false); };
+el('btnShareHelp').onclick = () => { sharePayload(false); };
 el('btnShareSummary').onclick = () => { sharePayload(true); };
 
 el('btnOpenCustom').onclick = () => {
@@ -800,10 +963,19 @@ el('inputStartCrowd').addEventListener('input', e => {
   }
 });
 
+el('inputStartCrowd').addEventListener('change', e => {
+  const raw = Number(e.target.value);
+  startCrowd = Math.max(2, clampCrowd(Number.isFinite(raw) && raw >= 2 ? raw : startCrowd));
+  persistPrefs();
+  syncSetupControls();
+});
+
 el('btnStart').onclick = startSession;
 el('btnBackSetup').onclick = () => {
   clearTimeout(rollTimer);
   isRolling = false;
+  resetFinishConfirm();
+  closeInlineAliveEdit(false);
   setScreen('setup');
   syncSetupControls();
 };
@@ -811,11 +983,23 @@ el('btnBackSetup').onclick = () => {
 el('btnFlip').onclick = () => flipNextCard(false, false);
 el('btnSkip').onclick = () => flipNextCard(false, true);
 el('btnFinale').onclick = () => flipNextCard(true, false);
+el('finaleBanner').onclick = () => flipNextCard(true, false);
 el('btnHistory').onclick = () => toggleHistoryDrawer(!historyDrawerOpen);
 el('btnCloseHistory').onclick = () => toggleHistoryDrawer(false);
 el('historyBackdrop').onclick = () => toggleHistoryDrawer(false);
 
 el('btnClearHistory').onclick = () => {
+  if (!shownHistory.length) return;
+  if (!clearHistoryConfirming) {
+    clearHistoryConfirming = true;
+    const btn = el('btnClearHistory');
+    btn.classList.add('btn-confirming');
+    btn.textContent = tr('confirmClear');
+    clearTimeout(clearHistoryConfirmTimer);
+    clearHistoryConfirmTimer = setTimeout(resetClearHistoryConfirm, 3500);
+    return;
+  }
+  resetClearHistoryConfirm();
   shownHistory = [];
   renderHistoryDrawer();
   renderPlayHud();
@@ -826,15 +1010,30 @@ el('btnMinus1').onclick = () => adjustAlive(-1);
 el('btnPlus1').onclick = () => adjustAlive(1);
 el('btnUndoCount').onclick = undoAlive;
 
-el('btnAliveEdit').onclick = () => {
-  if (selectedMode !== 'elimination') return;
-  const raw = window.prompt(tr('enterCountPrompt'), String(aliveCount));
-  if (raw === null) return;
-  const parsed = Number(raw.trim());
-  if (Number.isFinite(parsed)) setAliveExact(parsed);
-};
+el('btnAliveEdit').onclick = openInlineAliveEdit;
+el('aliveInlineInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    closeInlineAliveEdit(true);
+  } else if (e.key === 'Escape') {
+    e.preventDefault();
+    closeInlineAliveEdit(false);
+  }
+});
+el('aliveInlineInput').addEventListener('blur', () => closeInlineAliveEdit(true));
 
-el('btnFinish').onclick = finishShow;
+el('btnFinish').onclick = () => {
+  if (!finishConfirming) {
+    finishConfirming = true;
+    el('btnFinish').classList.add('btn-confirming');
+    el('btnFinishLabel').textContent = tr('confirmFinish');
+    playTick();
+    clearTimeout(finishConfirmTimer);
+    finishConfirmTimer = setTimeout(resetFinishConfirm, 3500);
+    return;
+  }
+  finishShow();
+};
 el('btnReplayCheer').onclick = () => playCheer();
 
 el('btnContinuePlay').onclick = () => {
@@ -854,6 +1053,7 @@ el('btnSummarySetup').onclick = () => {
 
 // Custom prompts controls inside help dialog
 el('btnSaveCustom').onclick = () => {
+  resetClearCustomConfirm();
   customRawText = el('customInput').value;
   customItems = parseCustomPromptLines(customRawText);
   writeStorage(KEYS.custom, customRawText);
@@ -868,11 +1068,23 @@ el('btnSaveCustom').onclick = () => {
 };
 
 el('btnLoadSample').onclick = () => {
+  resetClearCustomConfirm();
   el('customInput').value = tr('customPlaceholder');
+  el('customStatus').textContent = tr('customSampleLoaded');
   playTick();
 };
 
 el('btnClearCustom').onclick = () => {
+  if (!clearCustomConfirming && (el('customInput').value.trim() || customItems.length)) {
+    clearCustomConfirming = true;
+    const btn = el('btnClearCustom');
+    btn.classList.add('btn-confirming');
+    btn.textContent = tr('confirmClear');
+    clearTimeout(clearCustomConfirmTimer);
+    clearCustomConfirmTimer = setTimeout(resetClearCustomConfirm, 3500);
+    return;
+  }
+  resetClearCustomConfirm();
   customRawText = '';
   customItems = [];
   el('customInput').value = '';
@@ -892,6 +1104,9 @@ document.addEventListener('keydown', event => {
     if (historyDrawerOpen) {
       toggleHistoryDrawer(false);
       event.preventDefault();
+    } else if (finishConfirming) {
+      resetFinishConfirm();
+      event.preventDefault();
     }
     return;
   }
@@ -902,12 +1117,22 @@ document.addEventListener('keydown', event => {
     el('btnSound').click();
     return;
   }
+  if (stageMode === 'setup') {
+    if (k === 'Enter' && (!target || target.tagName !== 'BUTTON')) {
+      event.preventDefault();
+      startSession();
+    }
+    return;
+  }
   if (stageMode !== 'play') return;
 
   if (k === ' ' || k === 'Enter' || k === 'ArrowRight' || k === 'PageDown') {
     event.preventDefault();
     flipNextCard(false, false);
-  } else if (k === 's' || k === 'S' || k === 'ArrowLeft' || k === 'PageUp') {
+  } else if (k === 'ArrowLeft' || k === 'PageUp') {
+    event.preventDefault();
+    prevCard();
+  } else if (k === 's' || k === 'S') {
     event.preventDefault();
     flipNextCard(false, true);
   } else if (k === 'f' || k === 'F') {

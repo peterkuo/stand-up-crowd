@@ -285,9 +285,10 @@ a:focus-visible {
 }
 
 .deck-card.active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-ink);
+  background: var(--stand-bg);
+  border-color: var(--stand-border);
+  color: var(--stand-ink);
+  box-shadow: inset 0 0 0 1px var(--stand-border);
 }
 
 .deck-card-top {
@@ -374,9 +375,10 @@ a:focus-visible {
 }
 
 .seg-btn.active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-ink);
+  background: var(--stand-bg);
+  border-color: var(--stand-border);
+  color: var(--stand-ink);
+  box-shadow: inset 0 0 0 1px var(--stand-border);
 }
 
 .helper-line {
@@ -406,9 +408,10 @@ a:focus-visible {
 }
 
 .preset-btn.active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-ink);
+  background: var(--stand-bg);
+  border-color: var(--stand-border);
+  color: var(--stand-ink);
+  box-shadow: inset 0 0 0 1px var(--stand-border);
 }
 
 .crowd-stepper {
@@ -773,13 +776,20 @@ a:focus-visible {
   position: relative;
   z-index: 1;
   align-self: center;
-  padding: 6px 14px;
+  min-height: 38px;
+  padding: 6px 16px;
   border-radius: 999px;
-  font-size: 0.84rem;
+  font-size: 0.85rem;
   font-weight: 700;
   background: var(--finale-badge-bg);
   color: #8f5c0c;
-  border: 1px solid var(--finale-border);
+  border: 1.5px solid var(--finale-border);
+  transition: transform 0.1s ease, background-color 0.14s ease;
+}
+
+.finale-banner:hover {
+  transform: translateY(-1px);
+  background: rgba(198, 138, 44, 0.32);
 }
 
 :root[data-theme="dark"] .finale-banner {
@@ -796,6 +806,12 @@ a:focus-visible {
   grid-template-columns: minmax(220px, 270px) minmax(0, 1fr);
   gap: 12px;
   align-items: stretch;
+}
+
+.play-dock.is-bingo {
+  grid-template-columns: minmax(0, 1fr);
+  width: min(100%, 720px);
+  margin-inline: auto;
 }
 
 .counter-box {
@@ -873,6 +889,21 @@ a:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 
+.counter-inline-input {
+  width: 88px;
+  min-height: 44px;
+  padding: 2px 8px;
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+  background: var(--bg-elev);
+  color: var(--ink);
+  font-size: clamp(1.5rem, 3.2vw, 2rem);
+  font-weight: 800;
+  line-height: 1;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
 .counter-adjusters {
   display: flex;
   align-items: center;
@@ -928,6 +959,17 @@ a:focus-visible {
   padding: 0 10px;
   font-size: 0.86rem;
   white-space: nowrap;
+}
+
+.ctrl-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-confirming {
+  border-color: var(--sit-border) !important;
+  background: var(--sit-bg) !important;
+  color: var(--sit-ink) !important;
 }
 
 .btn-finale.is-ready {
@@ -1002,7 +1044,7 @@ a:focus-visible {
 .summary-stats {
   width: 100%;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
   gap: 10px;
   margin-block: 6px;
 }
@@ -1159,8 +1201,9 @@ a:focus-visible {
 /* ==================== TOAST ==================== */
 .toast {
   position: fixed;
-  bottom: max(20px, env(safe-area-inset-bottom, 0px) + 14px);
-  left: 50%;
+  inset: auto auto max(20px, env(safe-area-inset-bottom, 0px) + 14px) 50%;
+  margin: 0;
+  border: none;
   transform: translateX(-50%);
   padding: 9px 18px;
   border-radius: 999px;
@@ -1172,6 +1215,16 @@ a:focus-visible {
   z-index: 80;
   pointer-events: none;
   white-space: nowrap;
+}
+
+.help-share-row {
+  margin-bottom: 14px;
+}
+
+.help-share-btn {
+  width: 100%;
+  min-height: 44px;
+  font-size: 0.9rem;
 }
 
 /* ==================== HELP DIALOG ==================== */
@@ -1391,15 +1444,15 @@ dialog pre {
   }
 
   .icon-btn {
-    min-width: 36px;
-    min-height: 36px;
+    min-width: 44px;
+    min-height: 44px;
   }
 
   #language {
-    min-height: 36px;
-    max-width: 88px;
-    font-size: 0.78rem;
-    padding: 0 4px;
+    min-height: 44px;
+    max-width: 96px;
+    font-size: 0.8rem;
+    padding: 0 6px;
   }
 
   .cue-card {

@@ -54,9 +54,18 @@ test('crowd prompt decks have 100+ zero-awkwardness prompts and 12 showdown card
     }
     assert.ok(total >= 100, `${lang} total ${total} < 100`);
     assert.equal(getCrowdPrompts('mix', lang, []).length, total);
+    assert.equal(getCrowdPrompts('mix', lang, [{ action: 'sit', text: 'custom only' }]).length, total, 'mix deck must not mix in custom prompts');
     const finales = getFinalePrompts(lang);
     assert.ok(finales.length >= 10, `${lang} finale too small`);
     for (const item of finales) assert.equal(item.action, 'finale');
+  }
+  for (const id of CROWD_DECK_IDS) {
+    for (const [, text] of CROWD_PROMPTS['zh-TW'][id]) {
+      assert.doesNotMatch(text, /請坐下|請繼續站著|請站起來/, `hardcoded verb in zh-TW.${id}: ${text}`);
+    }
+    for (const [, text] of CROWD_PROMPTS.en[id]) {
+      assert.doesNotMatch(text, /^(?:Sit down|Stay standing|Stand up) if\b/i, `hardcoded verb in en.${id}: ${text}`);
+    }
   }
   const parsed = parseCustomPromptLines('sit: Sit down if wearing red\n站: 喝冰咖啡的請站起來\n留: 吃過早餐的繼續站著\n加碼: 最晚睡的勝出');
   assert.deepEqual(parsed.map(x => x.action), ['sit', 'stand', 'stay', 'finale']);

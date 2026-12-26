@@ -1,13 +1,16 @@
 # stand-up-crowd 專案交接
 
 ## 目標與使用情境
-- **專案定位**：全場站起來｜Stand Up Crowd（`v001 · Beta`）— 迎新、社團、百人尾牙與跨世代聚餐的零網路 5 分鐘破冰工具，接投影機或平板控場、賓客免掏手機。
+- **專案定位**：全場站起來｜Stand Up Crowd（`v002 · Beta`）— 迎新、社團、百人尾牙與跨世代聚餐的零網路 5 分鐘破冰工具，接投影機或平板控場、賓客免掏手機。
 - **目標裝置**：全裝置支援（桌機投影幕 `1280x800` 與平板為主控台，手機 `390x844` / 橫向 `844x390` 直握同樣完整可用）。
 
-## 已完成狀態（v001 · Beta 已正式上線）
-- 建立完整獨立專案結構（含 `prompts.js` 112+12 雙語零尷尬題庫、`locales.js` 18 語系系統殼、`index.html`、`style.css` 明暗雙舞台主題、`app.js` 狀態機與純 WebAudio 合成音效、`site.js`、`sw.js`、`download.js`、`versions.js`、`offline.html`）。
-- 完成 `tools/directory-names.json` 18 語系當地名稱、`tools/icons.mjs` 專屬幾何圖示、`tools/verify.mjs` 單元驗證（19/19 通過）與 `tools/history.mjs` 精確 feedback 白名單。
-- 完成 `stability-lint`（0 error / 0 warn）、`stability-smoke`（5/5 gates）與完整無頭瀏覽器 E2E 驗收（`zh-TW`/`en`/`de`/`ar` RTL、無痕跳過、存活人數加減＋撤銷、終極加碼、賓果制、自訂條件持久化、深色舞台、`file://offline.html` 皆 0 錯誤、0 溢位）。
+## 已完成狀態（v002 · Beta 現場控場修繕完成）
+- **v002 依 `docs/REVIEW.md` 完成關鍵 Bug 與 Top 3 修繕**：
+  - **雙模式題幹去動詞化**：`prompts.js` 112 題繁中／英文條件句全面抽離寫死動詞，`app.js` `resolveCardPresentation()` 依「淘汰制／賓果制」動態顯示無歧義徽章與副標；「綜合全選」不再默默混入自訂題目。
+  - **簡報筆熱鍵與控場防呆**：`← / PageUp` 改為安全「回看上一張牌（`prevCard()`）」，無痕跳過專屬 `S` 鍵；設定頁支援 `Enter` 直接開局；修正封面頁誤按跳過、終極加碼跳過跳回普通牌、清空歷史影響結算數等邊界 Bug；結算頁移除 `#sumSkippedVal` 守住無痕跳過承諾；`#btnFinish` / `#btnClearHistory` / `#btnClearCustom` 加入二段防誤觸確認（R099）；`#btnAliveEdit` 改為原地 inline 數字輸入（移除 `window.prompt()`）；`#finaleBanner` 改為可點擊按鈕直接出加碼牌。
+  - **視覺降噪、手機 44px 熱區與分享修 Bug**：設定頁選中態改為淺底深框、只留 `#btnStart` 為實心焦點；結算頁 `#btnShareSummary` 升格為主按鈕；賓果模式隱藏重複 `#counterBox` 讓大翻牌鍵置中滿版；頂列 `#btnShareTop` 移入 `?` 彈窗並讓 `< 600px` 頂列按鈕維持 `44×44px`（R100）；修復 `sharePayload()` `AbortError` 誤複製；`#toast` 升級 `popover="manual"`（R098）；自訂範例載入補齊四種前綴與提醒儲存狀態。
+  - **測試驗收**：`node --test tools/verify.mjs`（19/19 通過，含去動詞化與 mix 隔離回歸驗證）、`stability-lint`（0 error / 0 warn）、`stability-smoke`（5/5 gates），並已重建 `offline.html`（`v002`）。
+- **v001 · Beta 基準**：建立完整獨立專案結構（含 `prompts.js` 112+12 雙語零尷尬題庫、`locales.js` 18 語系系統殼、`index.html`、`style.css` 明暗雙舞台主題、`app.js` 狀態機與純 WebAudio 合成音效、`site.js`、`sw.js`、`download.js`、`versions.js`、`offline.html`）。
 
 ## 檔案分工、資料保存與離線機制
 - `localStorage` 鍵：`stand-up-crowd.language`、`stand-up-crowd.prefs`、`stand-up-crowd.custom`（皆包在 `try/catch` 並只使用 `getItem`/`setItem`/`removeItem`）。

@@ -301,9 +301,10 @@ a:focus-visible {
 }
 
 .deck-card.active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-ink);
+  background: var(--stand-bg);
+  border-color: var(--stand-border);
+  color: var(--stand-ink);
+  box-shadow: inset 0 0 0 1px var(--stand-border);
 }
 
 .deck-card-top {
@@ -390,9 +391,10 @@ a:focus-visible {
 }
 
 .seg-btn.active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-ink);
+  background: var(--stand-bg);
+  border-color: var(--stand-border);
+  color: var(--stand-ink);
+  box-shadow: inset 0 0 0 1px var(--stand-border);
 }
 
 .helper-line {
@@ -422,9 +424,10 @@ a:focus-visible {
 }
 
 .preset-btn.active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-ink);
+  background: var(--stand-bg);
+  border-color: var(--stand-border);
+  color: var(--stand-ink);
+  box-shadow: inset 0 0 0 1px var(--stand-border);
 }
 
 .crowd-stepper {
@@ -789,13 +792,20 @@ a:focus-visible {
   position: relative;
   z-index: 1;
   align-self: center;
-  padding: 6px 14px;
+  min-height: 38px;
+  padding: 6px 16px;
   border-radius: 999px;
-  font-size: 0.84rem;
+  font-size: 0.85rem;
   font-weight: 700;
   background: var(--finale-badge-bg);
   color: #8f5c0c;
-  border: 1px solid var(--finale-border);
+  border: 1.5px solid var(--finale-border);
+  transition: transform 0.1s ease, background-color 0.14s ease;
+}
+
+.finale-banner:hover {
+  transform: translateY(-1px);
+  background: rgba(198, 138, 44, 0.32);
 }
 
 :root[data-theme="dark"] .finale-banner {
@@ -812,6 +822,12 @@ a:focus-visible {
   grid-template-columns: minmax(220px, 270px) minmax(0, 1fr);
   gap: 12px;
   align-items: stretch;
+}
+
+.play-dock.is-bingo {
+  grid-template-columns: minmax(0, 1fr);
+  width: min(100%, 720px);
+  margin-inline: auto;
 }
 
 .counter-box {
@@ -889,6 +905,21 @@ a:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 
+.counter-inline-input {
+  width: 88px;
+  min-height: 44px;
+  padding: 2px 8px;
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+  background: var(--bg-elev);
+  color: var(--ink);
+  font-size: clamp(1.5rem, 3.2vw, 2rem);
+  font-weight: 800;
+  line-height: 1;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
 .counter-adjusters {
   display: flex;
   align-items: center;
@@ -944,6 +975,17 @@ a:focus-visible {
   padding: 0 10px;
   font-size: 0.86rem;
   white-space: nowrap;
+}
+
+.ctrl-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-confirming {
+  border-color: var(--sit-border) !important;
+  background: var(--sit-bg) !important;
+  color: var(--sit-ink) !important;
 }
 
 .btn-finale.is-ready {
@@ -1018,7 +1060,7 @@ a:focus-visible {
 .summary-stats {
   width: 100%;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
   gap: 10px;
   margin-block: 6px;
 }
@@ -1175,8 +1217,9 @@ a:focus-visible {
 /* ==================== TOAST ==================== */
 .toast {
   position: fixed;
-  bottom: max(20px, env(safe-area-inset-bottom, 0px) + 14px);
-  left: 50%;
+  inset: auto auto max(20px, env(safe-area-inset-bottom, 0px) + 14px) 50%;
+  margin: 0;
+  border: none;
   transform: translateX(-50%);
   padding: 9px 18px;
   border-radius: 999px;
@@ -1188,6 +1231,16 @@ a:focus-visible {
   z-index: 80;
   pointer-events: none;
   white-space: nowrap;
+}
+
+.help-share-row {
+  margin-bottom: 14px;
+}
+
+.help-share-btn {
+  width: 100%;
+  min-height: 44px;
+  font-size: 0.9rem;
 }
 
 /* ==================== HELP DIALOG ==================== */
@@ -1407,15 +1460,15 @@ dialog pre {
   }
 
   .icon-btn {
-    min-width: 36px;
-    min-height: 36px;
+    min-width: 44px;
+    min-height: 44px;
   }
 
   #language {
-    min-height: 36px;
-    max-width: 88px;
-    font-size: 0.78rem;
-    padding: 0 4px;
+    min-height: 44px;
+    max-width: 96px;
+    font-size: 0.8rem;
+    padding: 0 6px;
   }
 
   .cue-card {
@@ -1476,13 +1529,6 @@ dialog pre {
             <path d="M11 5 6 9H2v6h4l5 4V5Z"/>
             <path d="m22 9-6 6"/>
             <path d="m16 9 6 6"/>
-          </svg>
-        </button>
-        <button id="btnShareTop" class="icon-btn" type="button" aria-label="Share">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3v12"/>
-            <path d="m7 8 5-5 5 5"/>
-            <path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>
           </svg>
         </button>
         <select id="language" aria-label="Language"></select>
@@ -1593,12 +1639,12 @@ dialog pre {
             <p id="promptSub" class="prompt-sub"></p>
           </div>
 
-          <div id="finaleBanner" class="finale-banner" hidden>
-            <span data-text="finaleReadyHint">1–5 left! Trigger the showdown card</span>
-          </div>
+          <button id="finaleBanner" type="button" class="finale-banner" hidden>
+            <span data-text="finaleReadyHint">1–5 left! Tap for a showdown card</span>
+          </button>
         </article>
 
-        <div class="play-dock">
+        <div id="playDock" class="play-dock">
           <!-- Left: Survivor Counter / Drawn Round Counter -->
           <div class="counter-box" id="counterBox">
             <div class="counter-head">
@@ -1609,6 +1655,7 @@ dialog pre {
               <button id="btnAliveEdit" class="counter-num-btn" type="button" aria-label="Edit standing count">
                 <output id="aliveValue" class="counter-value">30</output>
               </button>
+              <input id="aliveInlineInput" class="counter-inline-input" type="number" min="0" max="9999" inputmode="numeric" hidden aria-label="Edit standing count">
               <div id="elimAdjusters" class="counter-adjusters">
                 <button id="btnMinus5" class="adj-btn" type="button" aria-label="−5">−5</button>
                 <button id="btnMinus1" class="adj-btn" type="button" aria-label="−1">−1</button>
@@ -1669,20 +1716,16 @@ dialog pre {
               <strong id="sumShownVal">0</strong>
               <span data-text="sumShown">Shown</span>
             </div>
-            <div class="stat-box">
-              <strong id="sumSkippedVal">0</strong>
-              <span data-text="sumSkipped">Skipped</span>
-            </div>
           </div>
 
           <div class="summary-actions">
-            <button id="btnReplayCheer" class="btn-primary" type="button">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-              <span data-text="replayCheer">Play Cheer</span>
-            </button>
-            <button id="btnShareSummary" class="btn-secondary" type="button">
+            <button id="btnShareSummary" class="btn-primary" type="button">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>
               <span data-text="shareRecap">Share Recap</span>
+            </button>
+            <button id="btnReplayCheer" class="btn-secondary" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              <span data-text="replayCheer">Play Cheer</span>
             </button>
             <button id="btnContinuePlay" class="btn-secondary" type="button" data-text="playContinue">Play Remaining Cards</button>
             <button id="btnReshuffle" class="btn-secondary" type="button" data-text="reshuffle">Reshuffle Deck</button>
@@ -1710,7 +1753,7 @@ dialog pre {
     </div>
   </aside>
 
-  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <div id="toast" class="toast" popover="manual" role="status" aria-live="polite" hidden></div>
 
   <!-- ==================== HELP & CUSTOM DECK DIALOG ==================== -->
   <dialog id="helpDialog" aria-labelledby="guide">
@@ -1718,6 +1761,17 @@ dialog pre {
       <h2 id="guide" data-text="help">Help</h2>
       <button id="close" aria-label="Close">×</button>
     </form>
+
+    <div class="help-share-row">
+      <button id="btnShareHelp" class="btn-secondary help-share-btn" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v12"/>
+          <path d="m7 8 5-5 5 5"/>
+          <path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>
+        </svg>
+        <span data-text="shareTool">Share Stand Up Crowd</span>
+      </button>
+    </div>
 
     <section class="dialog-block">
       <h3 data-text="howTitle">How to Host</h3>
@@ -1774,7 +1828,7 @@ SOFTWARE.</pre></details>
     </footer>
   </dialog>
 <script>
-const RELEASE = 'v001';
+const RELEASE = 'v002';
 </script>
 <script>
 'use strict';
@@ -1837,15 +1891,18 @@ const messages = {
     "startShow": "Start Game",
     "editCustom": "Edit custom prompts",
     "emptyCustom": "Add custom lines in ? first",
-    "keyHint": "Space Flip · S Skip · ↑/↓ Count · F Showdown · H History",
+    "keyHint": "Space Flip · ← Prev · S Skip · ↑/↓ Count · F Showdown · H History",
     "promptLangNote": "Prompt cards currently show English (or Traditional Chinese).",
     "actionStand": "STAND UP",
     "actionSit": "SIT DOWN",
     "actionStay": "STAY UP",
+    "actionElimSit": "MATCH → SIT DOWN",
+    "actionElimStay": "MATCH → STAY UP",
+    "actionBingo": "MATCH → STAND UP (+1)",
     "actionFinale": "SHOWDOWN",
-    "subElimStand": "Keep standing if this matches you",
-    "subElimSit": "Sit down if this matches you",
-    "subElimStay": "Stay standing if this matches you",
+    "subElimStand": "Stay standing if this matches you — others sit down",
+    "subElimSit": "Sit down if this matches you — others stay standing",
+    "subElimStay": "Stay standing if this matches you — others sit down",
     "subBingo": "Match = stand up (+1 pt)",
     "subBingoFinale": "Match = stand up (+2 pts!)",
     "subFinale": "Finalists decide the winner!",
@@ -1855,13 +1912,16 @@ const messages = {
     "skipQuiet": "Skip",
     "historyBtn": "History",
     "finaleBtn": "Showdown",
-    "finaleReadyHint": "1–5 left! Trigger the showdown card",
+    "finaleReadyHint": "1–5 left! Tap for a showdown card",
     "aliveLabel": "Still Standing",
     "roundLabel": "Cards Drawn",
     "undoCount": "Undo",
     "editCountHint": "Tap number to enter",
     "crownWinner": "Crown Winner",
     "endShow": "Finish",
+    "confirmFinish": "Tap again to finish",
+    "confirmClear": "Tap again to clear",
+    "shareTool": "Share Stand Up Crowd",
     "backSetup": "Setup",
     "deckExhausted": "All cards played! Draw a showdown card or reshuffle.",
     "historyTitle": "Shown History",
@@ -1881,12 +1941,13 @@ const messages = {
     "howTitle": "How to Host (5-Min Zero-Phone Icebreaker)",
     "howText": "Put this screen on a projector or tablet. Choose an event deck and press Space to flip oversized, high-contrast prompt cards with synthesized snare rolls. Skip awkward prompts quietly without leaving them in history, and trigger a Showdown card when 1–5 guests remain.",
     "shortcutsTitle": "Keyboard & Presenter Clicker",
-    "shortcutsText": "Space / Enter / → / PgDn: Flip next · S / ← / PgUp: Quiet skip · ↑ / ↓ or + / −: Adjust standing count · F: Showdown card · H: History drawer · M: Mute · Esc: Close",
+    "shortcutsText": "Space / Enter / → / PgDn: Flip next (Enter starts on Setup) · ← / PgUp: Previous card · S: Quiet skip · ↑ / ↓ or + / −: Adjust standing count · F: Showdown card · H: History drawer · M: Mute · Esc: Close",
     "customTitle": "Custom Prompts",
     "customDesc": "Paste one prompt per line. Optional prefix: stand: / sit: / stay: / finale:. Stored locally only — never uploaded or included in shared links.",
-    "customPlaceholder": "sit: Sit down if you forgot your charger today\nstand: Stand up if you drank iced coffee\nfinale: Showdown: Lowest phone battery wins!",
+    "customPlaceholder": "sit: You forgot your charger today\nstay: You had coffee or tea this morning\nstand: Your phone battery is under 50%\nfinale: Showdown: Lowest phone battery wins!",
     "customSave": "Save Prompts",
     "customLoadSample": "Load Sample",
+    "customSampleLoaded": "Sample loaded — tap Save Prompts to apply.",
     "customSaved": "Custom prompts saved",
     "customCleared": "Custom prompts cleared",
     "enterCountPrompt": "Enter current standing count (0–9999):",
@@ -1950,15 +2011,18 @@ const messages = {
     "startShow": "開始破冰",
     "editCustom": "貼上自訂條件",
     "emptyCustom": "請先在「？」貼上自訂條件",
-    "keyHint": "空白鍵翻牌 · S 跳過 · ↑/↓ 人數 · F 終極加碼 · H 歷史",
+    "keyHint": "空白鍵翻牌 · ← 上一張 · S 跳過 · ↑/↓ 人數 · F 加碼 · H 歷史",
     "promptLangNote": "條件牌內容支援繁體中文與英文。",
     "actionStand": "請站起來",
     "actionSit": "請坐下",
     "actionStay": "繼續留著",
+    "actionElimSit": "符合者請坐下",
+    "actionElimStay": "符合者繼續站著",
+    "actionBingo": "符合者起立（+1 分）",
     "actionFinale": "終極加碼",
-    "subElimStand": "符合者站著／留場，不符合者請坐下",
-    "subElimSit": "符合條件的人請先坐下",
-    "subElimStay": "符合條件的人繼續站著",
+    "subElimStand": "未符合條件者請坐下，符合者繼續站著",
+    "subElimSit": "符合條件的人請坐下，其餘繼續站著",
+    "subElimStay": "未符合條件者請坐下，符合者繼續站著",
     "subBingo": "符合就站起來得 1 分",
     "subBingoFinale": "終極加倍牌：符合站起來得 2 分！",
     "subFinale": "決戰時刻！立刻分出全場贏家",
@@ -1968,13 +2032,16 @@ const messages = {
     "skipQuiet": "跳過此題",
     "historyBtn": "已出歷史",
     "finaleBtn": "終極加碼",
-    "finaleReadyHint": "剩餘 1～5 人！建議翻終極加碼",
+    "finaleReadyHint": "剩餘 1～5 人！點此直接翻終極加碼",
     "aliveLabel": "剩餘存活",
     "roundLabel": "已出牌數",
     "undoCount": "撤銷",
     "editCountHint": "點數字可直接輸入",
     "crownWinner": "宣布贏家",
     "endShow": "結束本場",
+    "confirmFinish": "再按一次結束",
+    "confirmClear": "再按一次清空",
+    "shareTool": "分享這個破冰工具",
     "backSetup": "換場合",
     "deckExhausted": "題庫已全數翻完！可翻終極加碼或重新洗牌。",
     "historyTitle": "已出條件歷史",
@@ -1994,12 +2061,13 @@ const messages = {
     "howTitle": "主持玩法（零網路 5 分鐘破冰）",
     "howText": "將畫面接上投影機或拿平板控場，選好場合題庫後按空白鍵即可翻出超大高對比條件牌（內建滾鼓與叮咚合成音效）。遇到不合時宜的題目可按「跳過此題」無痕略過，不留歷史紀錄。存活人數剩 1～5 人時可按下「終極加碼」一舉決出贏家！",
     "shortcutsTitle": "鍵盤與簡報筆快捷鍵",
-    "shortcutsText": "空白鍵 / Enter / → / PgDn：翻下一張 · S / ← / PgUp：無痕跳過 · ↑ / ↓ 或 + / −：增減存活人數 · F：終極加碼 · H：已出歷史抽屜 · M：靜音 · Esc：關閉視窗",
+    "shortcutsText": "空白鍵 / Enter / → / PgDn：翻下一張（設定頁按 Enter 直接開局）· ← / PgUp：回看上一張 · S：無痕跳過 · ↑ / ↓ 或 + / −：增減存活人數 · F：終極加碼 · H：已出歷史抽屜 · M：靜音 · Esc：關閉視窗",
     "customTitle": "自訂條件牌庫",
     "customDesc": "一行一條貼上自訂條件。可加前綴 站: / 坐: / 留: / 加碼: 指定動作。只存本機瀏覽器，絕不上傳、也不會夾帶進分享連結。",
-    "customPlaceholder": "坐: 今天忘記帶充電器的人，請坐下\n站: 今天早上喝過冰咖啡的人，請站起來\n加碼: 終極加碼：手機電量最低的人獲勝！",
+    "customPlaceholder": "坐: 今天忘記帶充電器出門\n留: 今天早上喝過咖啡或茶\n站: 手機現在電量低於 50%\n加碼: 終極加碼：手機電量最低的人獲勝！",
     "customSave": "儲存自訂題庫",
     "customLoadSample": "載入範例",
+    "customSampleLoaded": "已載入範例，請按「儲存自訂題庫」套用。",
     "customSaved": "已儲存自訂條件",
     "customCleared": "已清空自訂條件",
     "enterCountPrompt": "輸入目前剩餘存活人數（0～9999）：",
@@ -2063,15 +2131,18 @@ const messages = {
     "startShow": "开始破冰",
     "editCustom": "粘贴自定义条件",
     "emptyCustom": "请先在“？”中添加自定义条件",
-    "keyHint": "空格翻牌 · S 跳过 · ↑/↓ 人数 · F 终极加码 · H 历史",
+    "keyHint": "空格翻牌 · ← 上一张 · S 跳过 · ↑/↓ 人数 · F 加码 · H 历史",
     "promptLangNote": "条件牌目前提供繁体中文与英文。",
     "actionStand": "请站起来",
     "actionSit": "请坐下",
     "actionStay": "继续留着",
+    "actionElimSit": "符合者请坐下",
+    "actionElimStay": "符合者继续站着",
+    "actionBingo": "符合者起立（+1 分）",
     "actionFinale": "终极加码",
-    "subElimStand": "符合者留场，不符合者坐下",
-    "subElimSit": "符合条件者请坐下",
-    "subElimStay": "符合条件者继续站着",
+    "subElimStand": "未符合条件者请坐下，符合者继续站着",
+    "subElimSit": "符合条件者请坐下，其余继续站着",
+    "subElimStay": "未符合条件者请坐下，符合者继续站着",
     "subBingo": "符合就站起来得 1 分",
     "subBingoFinale": "加倍牌：符合站起来得 2 分！",
     "subFinale": "决战时刻！分出全场赢家",
@@ -2081,13 +2152,16 @@ const messages = {
     "skipQuiet": "跳过此题",
     "historyBtn": "已出历史",
     "finaleBtn": "终极加码",
-    "finaleReadyHint": "剩余 1～5 人！建议翻终极加码",
+    "finaleReadyHint": "剩余 1～5 人！点击直接翻终极加码",
     "aliveLabel": "剩余存活",
     "roundLabel": "已出牌数",
     "undoCount": "撤销",
     "editCountHint": "点击数字直接输入",
     "crownWinner": "宣布赢家",
     "endShow": "结束本场",
+    "confirmFinish": "再按一次结束",
+    "confirmClear": "再按一次清空",
+    "shareTool": "分享这个破冰工具",
     "backSetup": "换场合",
     "deckExhausted": "题库已翻完！可翻终极加码或重新洗牌。",
     "historyTitle": "已出条件历史",
@@ -2107,12 +2181,13 @@ const messages = {
     "howTitle": "主持玩法",
     "howText": "投影到大屏或用平板控场，按空格翻出高对比条件牌，自带滚鼓与叮咚音效。",
     "shortcutsTitle": "快捷键",
-    "shortcutsText": "Space / →：翻下一张 · S / ←：无痕跳过 · ↑/↓：调整人数 · F：终极加码 · H：历史 · M：静音",
+    "shortcutsText": "Space / Enter / → / PgDn：翻下一张 · ← / PgUp：回看上一张 · S：无痕跳过 · ↑/↓：调整人数 · F：终极加码 · H：历史 · M：静音",
     "customTitle": "自定义条件牌库",
     "customDesc": "每行一条，仅保存于本机。",
-    "customPlaceholder": "sit: 今天忘带充电器的请坐下\nstand: 喝过冰咖啡的请站起来",
+    "customPlaceholder": "sit: 今天忘带充电器出门\nstay: 今天早上喝过咖啡或茶\nstand: 手机电量低于 50%\nfinale: 终极加码：手机电量最低的人获胜！",
     "customSave": "保存题库",
     "customLoadSample": "载入示例",
+    "customSampleLoaded": "已载入示例，请点击“保存题库”生效。",
     "customSaved": "已保存自定义条件",
     "customCleared": "已清空自定义条件",
     "enterCountPrompt": "输入当前存活人数（0～9999）：",
@@ -2498,130 +2573,132 @@ if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, d
 
 // Curated zero-awkwardness crowd prompt decks for Stand Up Crowd.
 // Each deck has 28 regular cards (112 total per language) + 12 finale showdown cards.
+// Prompts are action-neutral condition statements so both Elimination and Bingo modes
+// can render unambiguous action badges & instructions dynamically.
 // Entry format: [action, text] where action is 'stand' | 'sit' | 'stay' | 'finale'.
 const CROWD_DECK_IDS = ['icebreaker', 'banquet', 'friends', 'family'];
 
 const CROWD_PROMPTS = {
   'zh-TW': {
     icebreaker: [
-      ['sit', '今天出門有穿襪子，而且顏色不是純黑也不是純白的人，請坐下'],
-      ['stay', '今天有吃早餐，而且裡面有蛋的人，請繼續站著'],
-      ['stand', '手機現在電量低於 60% 的人，請站起來'],
-      ['sit', '今年曾經忘記帶鑰匙或門禁卡出門的人，請坐下'],
-      ['stay', '平常喝飲料固定點「無糖」或「微糖」的人，請繼續站著'],
-      ['stand', '此刻身上有帶衛生紙或濕紙巾的人，請站起來'],
-      ['sit', '今天早上鬧鐘響了超過三次才起床的人，請坐下'],
-      ['stay', '這輩子曾經在捷運、公車或火車上坐過站的人，請繼續站著'],
-      ['stand', '名字裡有「三點水」或「草字頭」部首的人，請站起來'],
-      ['sit', '平常睡覺前最後一件事是滑手機的人，請坐下'],
-      ['stay', '今天來到現場的交通時間超過 30 分鐘的人，請繼續站著'],
-      ['stand', '現在包包或口袋裡有一支筆的人，請站起來'],
-      ['sit', '這一年內曾經去過電影院看電影的人，請坐下'],
-      ['stay', '曾經自己一個人去餐廳吃飯覺得很自在的人，請繼續站著'],
-      ['stand', '手機桌面上的未讀通知超過 99 則的人，請站起來'],
-      ['sit', '喜歡香菜的人，請先坐下（反對派留著！）'],
-      ['stay', '吃咖哩飯「一定要把醬拌勻」派的人，請繼續站著'],
-      ['stand', '今年有學到一項新技能或新興趣的人，請站起來'],
-      ['sit', '此刻穿著白色上衣或白色鞋子的人，請坐下'],
-      ['stay', '曾經連續三天喝同一間店的飲料的人，請繼續站著'],
-      ['stand', '出生月份是單數月（1、3、5、7、9、11 月）的人，請站起來'],
-      ['sit', '手機相簿裡目前有超過 1,000 張照片的人，請坐下'],
-      ['stay', '出門旅行習慣提早整理好行李、不是前一晚才收的人，請繼續站著'],
-      ['stand', '有戴眼鏡、隱形眼鏡或手錶的人，請站起來'],
-      ['sit', '曾經在網路上買東西，結果拆開完全忘記自己買過什麼的人，請坐下'],
-      ['stay', '平常遇到樓梯跟手扶梯時，會優先選樓梯的人，請繼續站著'],
-      ['stand', '喜歡喝冰飲勝過熱飲（連冬天也是）的人，請站起來'],
-      ['sit', '今天現場是你第一次來到這個場地的人，請坐下']
+      ['sit', '今天出門有穿襪子，而且顏色不是純黑也不是純白'],
+      ['stay', '今天有吃早餐，而且裡面有蛋'],
+      ['stand', '手機現在電量低於 60%'],
+      ['sit', '今年曾經忘記帶鑰匙或門禁卡出門'],
+      ['stay', '平常喝飲料固定點「無糖」或「微糖」'],
+      ['stand', '此刻身上有帶衛生紙或濕紙巾'],
+      ['sit', '今天早上鬧鐘響了超過三次才起床'],
+      ['stay', '這輩子曾經在捷運、公車或火車上坐過站'],
+      ['stand', '名字裡有「三點水」或「草字頭」部首'],
+      ['sit', '平常睡覺前最後一件事是滑手機'],
+      ['stay', '今天來到現場的交通時間超過 30 分鐘'],
+      ['stand', '現在包包或口袋裡有一支筆'],
+      ['sit', '這一年內曾經去過電影院看電影'],
+      ['stay', '曾經自己一個人去餐廳吃飯而且覺得很自在'],
+      ['stand', '手機桌面上的未讀通知超過 99 則'],
+      ['sit', '吃麵或吃湯料理喜歡加香菜'],
+      ['stay', '吃咖哩飯「一定要把醬拌勻」派'],
+      ['stand', '今年有學到一項新技能或新興趣'],
+      ['sit', '此刻穿著白色上衣或白色鞋子'],
+      ['stay', '曾經連續三天喝同一間店的飲料'],
+      ['stand', '出生月份是單數月（1、3、5、7、9、11 月）'],
+      ['sit', '手機相簿裡目前有超過 1,000 張照片'],
+      ['stay', '出門旅行習慣提早整理好行李、不是前一晚才收'],
+      ['stand', '此刻有戴眼鏡、隱形眼鏡或手錶'],
+      ['sit', '曾經網購拆開包裹時，完全忘記自己買過什麼'],
+      ['stay', '平常遇到樓梯跟手扶梯時，會優先選樓梯'],
+      ['stand', '喜歡喝冰飲勝過熱飲（連冬天也是）'],
+      ['sit', '今天是你第一次來到這個場地']
     ],
     banquet: [
-      ['sit', '今年工作時曾經把檔案命名成「最終版_v2_真的最後」類似風格的人，請坐下'],
-      ['stay', '今天來到這裡前，有先喝掉一杯咖啡或茶的人，請繼續站著'],
-      ['stand', '電腦或手機瀏覽器此刻開了超過 10 個分頁的人，請站起來'],
-      ['sit', '今年開會時曾經忘記開麥克風就講了超過 5 秒的人，請坐下'],
-      ['stay', '午休時間曾經真的趴在桌上睡超過 15 分鐘的人，請繼續站著'],
-      ['stand', '桌面整理得非常乾淨、螢幕保護貼沒有裂痕的人，請站起來'],
-      ['sit', '今年曾經傳訊息到群組，結果發現傳錯地方立刻收回的人，請坐下'],
-      ['stay', '辦公桌或包包裡常備護手霜、薄荷糖或維他命的人，請繼續站著'],
-      ['stand', '今年有搭過高鐵出差或旅行的人，請站起來'],
-      ['sit', '今年下班後曾經對自己說「今天早點睡」，結果還是撐過半夜的人，請坐下'],
-      ['stay', '公司制服或識別證此刻還帶在身上的人，請繼續站著'],
-      ['stand', '對 Excel 或試算表快捷鍵至少會用三個以上的人，請站起來'],
-      ['sit', '今年曾經把郵件寄出去才發現忘記附檔的人，請坐下'],
-      ['stay', '平常午餐會先想好「今天要吃什麼」，不用糾結超過 5 分鐘的人，請繼續站著'],
-      ['stand', '今年曾經幫同事代訂過下午茶或飲料的人，請站起來'],
-      ['sit', '手機或電腦桌布超過一年沒有換過的人，請坐下'],
-      ['stay', '平常信箱裡「沒有任何未讀信件」的人，請繼續站著'],
-      ['stand', '此刻身上有黑色單品（衣服、褲子、包或鞋皆算）的人，請站起來'],
-      ['sit', '今年曾經在電梯裡跟人對到眼，卻突然想不起對方名字的人，請坐下'],
-      ['stay', '參加活動時習慣提早 5 分鐘以上到場的人，請繼續站著'],
-      ['stand', '今年曾經吃過超商或超市的即期友善折扣食物的人，請站起來'],
-      ['sit', '今年曾經在下雨天出門卻忘記帶傘，最後淋雨回家的人，請坐下'],
-      ['stay', '這週有運動或散步超過 30 分鐘兩次以上的人，請繼續站著'],
-      ['stand', '手機此刻開啟「靜音或震動模式」的人，請站起來'],
-      ['sit', '曾經開線上會議時，畫面背景有意外路過的家人或寵物的人，請坐下'],
-      ['stay', '今天坐在目前位置之前，已經跟同桌三位以上的人聊過天的人，請繼續站著'],
-      ['stand', '今年曾經在午休時間偷偷網購下單的人，請站起來'],
-      ['sit', '此刻皮夾或卡夾裡有一張發票或收據還沒整理的人，請坐下']
+      ['sit', '今年工作時曾把檔案命名成「最終版_v2_真的最後」類似風格'],
+      ['stay', '今天來到這裡前，有先喝掉一杯咖啡或茶'],
+      ['stand', '電腦或手機瀏覽器此刻開了超過 10 個分頁'],
+      ['sit', '今年開會時曾經忘記開麥克風就講了超過 5 秒'],
+      ['stay', '午休時間曾經真的趴在桌上睡超過 15 分鐘'],
+      ['stand', '桌面整理得很乾淨，而且螢幕保護貼沒有裂痕'],
+      ['sit', '今年曾傳訊息到群組，發現傳錯地方立刻收回'],
+      ['stay', '辦公桌或包包裡常備護手霜、薄荷糖或維他命'],
+      ['stand', '今年有搭過高鐵出差或旅行'],
+      ['sit', '今年下班後曾對自己說「今天早點睡」，結果還是撐過半夜'],
+      ['stay', '公司制服或識別證此刻還帶在身上'],
+      ['stand', '對 Excel 或試算表快捷鍵至少會用三個以上'],
+      ['sit', '今年曾經把郵件寄出去才發現忘記附檔'],
+      ['stay', '平常午餐會先想好要吃什麼，不用糾結超過 5 分鐘'],
+      ['stand', '今年曾經幫同事代訂過下午茶或飲料'],
+      ['sit', '手機或電腦桌布超過一年沒有換過'],
+      ['stay', '平常信箱裡「沒有任何未讀信件」'],
+      ['stand', '此刻身上有黑色單品（衣服、褲子、包或鞋皆算）'],
+      ['sit', '今年曾在電梯裡跟人對到眼，卻突然想不起對方名字'],
+      ['stay', '參加活動時習慣提早 5 分鐘以上到場'],
+      ['stand', '今年曾經吃過超商或超市的即期友善折扣食物'],
+      ['sit', '今年曾經在下雨天出門忘記帶傘，最後淋雨回家'],
+      ['stay', '這週有運動或散步超過 30 分鐘兩次以上'],
+      ['stand', '手機此刻開啟「靜音或震動模式」'],
+      ['sit', '開線上會議時，畫面背景曾有意外路過的家人或寵物'],
+      ['stay', '今天坐定之前，已經跟同桌三位以上的人聊過天'],
+      ['stand', '今年曾經在午休時間偷偷網購下單'],
+      ['sit', '此刻皮夾或卡夾裡有一張發票或收據還沒整理']
     ],
     friends: [
-      ['sit', '今年曾經半夜兩點後才睡，而且隔天還是要早起的人，請坐下'],
-      ['stay', '今年曾經自己親手煮過宵夜（泡泡麵加蛋也算！）的人，請繼續站著'],
-      ['stand', '吃鹹酥雞一定會點甜不辣或四季豆的人，請站起來'],
-      ['sit', '手機裡裝了超過 3 個外送或訂餐 App 的人，請坐下'],
-      ['stay', '曾經為了排一間美食名店，甘願等超過 40 分鐘的人，請繼續站著'],
-      ['stand', '去 KTV 每次都會搶先點一首「熱場必唱曲」的人，請站起來'],
-      ['sit', '曾經追一部劇看到忘記時間，直接看到天亮的人，請坐下'],
-      ['stay', '這輩子曾經拍過「整張閉眼或糊掉」但自己超喜歡的照片的人，請繼續站著'],
-      ['stand', '吃火鍋一定先喝一口清湯再放肉的人，請站起來'],
-      ['sit', '喝珍奶一定會咬珍珠咬到嘴巴酸的人，請坐下'],
-      ['stay', '今年曾經把同一首歌單曲循環聽超過 20 次的人，請繼續站著'],
-      ['stand', '曾經在朋友聚餐時負責「分帳、算錢或記帳」的人，請站起來'],
-      ['sit', '曾經跟朋友說「我快到了」，但其實人剛出門的人，請坐下'],
-      ['stay', '手機相簿裡有一個專屬資料夾（寵物、美食、旅遊皆算）的人，請繼續站著'],
-      ['stand', '吃披薩喜歡有加鳳梨（夏威夷派）的人，請站起來'],
-      ['sit', '曾經因為「怕麻煩」而寧可走到樓下買，也不想叫外送的人，請坐下'],
-      ['stay', '今年有跟朋友一起去過外縣市過夜旅行的人，請繼續站著'],
-      ['stand', '現在手機裡有至少一款玩了超過半年的遊戲的人，請站起來'],
-      ['sit', '曾經買了一件衣服回家，結果發現家裡早就有一模一樣的人，請坐下'],
-      ['stay', '吃布丁或優格時，會把封膜上的那層也舔乾淨的人，請繼續站著'],
-      ['stand', '曾經在路邊被貓咪或狗狗主動走過來撒嬌的人，請站起來'],
-      ['sit', '現在口袋或包包裡有零錢（硬幣）超過 5 枚的人，請坐下'],
-      ['stay', '平常點餐很乾脆、三秒內就能決定要吃什麼的人，請繼續站著'],
-      ['stand', '曾經邊吃飯邊看影片，結果影片找了 15 分鐘飯都涼了的人，請站起來'],
-      ['sit', '曾經在百貨公司或大賣場試吃後，覺得不好意思於是直接買了的人，請坐下'],
-      ['stay', '這一年內有試過自己下廚做一道「以前沒做過的新菜」的人，請繼續站著'],
-      ['stand', '睡前有聽 Podcast、白噪音或音樂習慣的人，請站起來'],
-      ['sit', '覺得吃薯條「沾番茄醬」是絕對標準的人，請坐下']
+      ['sit', '今年曾經半夜兩點後才睡，而且隔天還是要早起'],
+      ['stay', '今年曾經自己親手煮過宵夜（泡泡麵加蛋也算！）'],
+      ['stand', '吃鹹酥雞一定會點甜不辣或四季豆'],
+      ['sit', '手機裡裝了超過 3 個外送或訂餐 App'],
+      ['stay', '曾經為了排一間美食名店，甘願等超過 40 分鐘'],
+      ['stand', '去 KTV 每次都會搶先點一首「熱場必唱曲」'],
+      ['sit', '曾經追一部劇看到忘記時間，直接看到天亮'],
+      ['stay', '這輩子曾拍過「整張閉眼或糊掉」但自己超喜歡的照片'],
+      ['stand', '吃火鍋一定先喝一口清湯再放肉'],
+      ['sit', '喝珍奶一定會把珍珠咬到最後一顆'],
+      ['stay', '今年曾經把同一首歌單曲循環聽超過 20 次'],
+      ['stand', '曾經在朋友聚餐時負責「分帳、算錢或記帳」'],
+      ['sit', '曾經跟朋友說「我快到了」，但其實人剛出門'],
+      ['stay', '手機相簿裡有一個專屬資料夾（寵物、美食或旅遊皆算）'],
+      ['stand', '吃披薩喜歡有加鳳梨（夏威夷派）'],
+      ['sit', '曾經因為「怕麻煩」而寧可走到樓下買，也不想叫外送'],
+      ['stay', '今年有跟朋友一起去過外縣市過夜旅行'],
+      ['stand', '現在手機裡有至少一款玩了超過半年的遊戲'],
+      ['sit', '曾經買了一件衣服回家，發現家裡早就有一模一樣的'],
+      ['stay', '吃布丁或優格時，會把封膜上的那層也舔乾淨'],
+      ['stand', '曾經在路邊被貓咪或狗狗主動走過來撒嬌'],
+      ['sit', '現在口袋或包包裡有零錢（硬幣）超過 5 枚'],
+      ['stay', '平常點餐很乾脆，三秒內就能決定要吃什麼'],
+      ['stand', '曾經邊吃飯邊找影片，結果找了 15 分鐘飯都涼了'],
+      ['sit', '曾經在百貨或大賣場試吃後，覺得不好意思於是直接買了'],
+      ['stay', '這一年內有試過自己下廚做一道「以前沒做過的新菜」'],
+      ['stand', '睡前有聽 Podcast、白噪音或音樂的習慣'],
+      ['sit', '覺得吃薯條「沾番茄醬」是絕對標準']
     ],
     family: [
-      ['sit', '今天出門穿了兩隻顏色完全一致的襪子的人，請坐下'],
-      ['stay', '小時候曾經把零用錢藏在撲滿裡捨不得花的人，請繼續站著'],
-      ['stand', '家裡冰箱門上現在還有貼磁鐵、便條或照片的人，請站起來'],
-      ['sit', '曾經在家裡翻箱倒櫃找眼鏡，結果發現就架在頭上的人，請坐下'],
-      ['stay', '喜歡吃甜湯圓（芝麻、花生）勝過鹹湯圓的人，請繼續站著'],
-      ['stand', '這週有打過電話或傳訊息給家裡長輩或小孩的人，請站起來'],
-      ['sit', '曾經去菜市場買菜，因為老闆多送一把蔥或蒜就超開心的人，請坐下'],
-      ['stay', '過年或假日回家，一定會被問「有沒有吃飽」的人，請繼續站著'],
-      ['stand', '曾經在 KTV 或客廳跟著電視唱過老歌的人，請站起來'],
-      ['sit', '家裡有一個「袋子裡面裝滿一堆塑膠袋」的大袋子的人，請坐下'],
-      ['stay', '曾經親手種過花花草草或陽台盆栽而且活超過一個月的人，請繼續站著'],
-      ['stand', '喜歡喝熱茶或溫開水勝過汽水的人，請站起來'],
-      ['sit', '曾經因為買了大包裝餅乾，結果家人兩天內就全部吃完的人，請坐下'],
-      ['stay', '還記得自己小學時期最好朋友的全名的人，請繼續站著'],
-      ['stand', '曾經在餐廳把沒吃完的美食打包回家當明天餐點的人，請站起來'],
-      ['sit', '出門習慣把手機螢幕亮度調得蠻亮的人，請坐下'],
-      ['stay', '喜歡晴朗涼爽的秋天勝過夏天或冬天的人，請繼續站著'],
-      ['stand', '這輩子曾經拍過全家福大合照並洗成實體照片的人，請站起來'],
-      ['sit', '吃西瓜時會習慣「挑掉所有籽」再慢慢吃的人，請坐下'],
-      ['stay', '會自己縫釦子、補線或換電池的人，請繼續站著'],
-      ['stand', '家裡現在有留著超過十年前的舊玩具、舊書或舊照片的人，請站起來'],
-      ['sit', '看電視或追節目時，習慣把音量調成雙數或整數的人，請坐下'],
-      ['stay', '今年曾經在公園或夜市裡買過傳統點心（豆花、紅豆餅等）的人，請繼續站著'],
-      ['stand', '會主動把用過的餐具或空杯子順手收去廚房的人，請站起來'],
-      ['sit', '曾經為了找遙控器把整張沙發墊都掀起來的人，請坐下'],
-      ['stay', '喜歡清晨出門散步或逛早晨市場氣氛的人，請繼續站著'],
-      ['stand', '家裡有人跟你同一天生日或同一個星座的人，請站起來'],
-      ['sit', '吃飯前一定會先說一句「開動了」或招呼大家先吃的人，請坐下']
+      ['sit', '今天出門穿了兩隻顏色完全一致的襪子'],
+      ['stay', '小時候曾經把零用錢藏在撲滿裡捨不得花'],
+      ['stand', '家裡冰箱門上現在還有貼磁鐵、便條或照片'],
+      ['sit', '曾經在家裡翻箱倒櫃找眼鏡，結果發現就架在頭上'],
+      ['stay', '喜歡吃甜湯圓（芝麻、花生）勝過鹹湯圓'],
+      ['stand', '這週有打過電話或傳訊息給家裡長輩或小孩'],
+      ['sit', '去菜市場買菜時，老闆多送一把蔥或蒜就會超開心'],
+      ['stay', '過年或假日回家，一定會被問「有沒有吃飽」'],
+      ['stand', '曾經在 KTV 或客廳跟著電視唱過老歌'],
+      ['sit', '家裡有一個「袋子裡面裝滿一堆塑膠袋」的大袋子'],
+      ['stay', '曾經親手種過花草或陽台盆栽，而且活超過一個月'],
+      ['stand', '喜歡喝熱茶或溫開水勝過汽水'],
+      ['sit', '曾經買了大包裝餅乾，結果家人兩天內就全部吃完'],
+      ['stay', '還記得自己小學時期最好朋友的全名'],
+      ['stand', '曾經在餐廳把沒吃完的美食打包回家當明天餐點'],
+      ['sit', '出門習慣把手機螢幕亮度調得蠻亮'],
+      ['stay', '喜歡晴朗涼爽的秋天勝過夏天或冬天'],
+      ['stand', '這輩子曾經拍過全家福大合照並洗成實體照片'],
+      ['sit', '吃西瓜時會習慣「挑掉所有籽」再慢慢吃'],
+      ['stay', '會自己縫釦子、補線或換電池'],
+      ['stand', '家裡現在留著超過十年前的舊玩具、舊書或舊照片'],
+      ['sit', '看電視或追節目時，習慣把音量調成雙數或整數'],
+      ['stay', '今年曾在公園或夜市買過傳統點心（豆花、紅豆餅等）'],
+      ['stand', '會主動把用過的餐具或空杯子順手收去廚房'],
+      ['sit', '曾經為了找遙控器把整張沙發墊都掀起來'],
+      ['stay', '喜歡清晨出門散步或逛早晨市場的氣氛'],
+      ['stand', '家裡有人跟你同一天生日或同一個星座'],
+      ['sit', '吃飯前一定會先說一句「開動了」或招呼大家先吃']
     ],
     finale: [
       ['finale', '終極加碼：此刻在場存活者中，手機電量百分比「最低但仍有電」的人獲勝！'],
@@ -2640,124 +2717,124 @@ const CROWD_PROMPTS = {
   },
   'en': {
     icebreaker: [
-      ['sit', 'Sit down if you are wearing socks today that are NOT plain black or plain white'],
-      ['stay', 'Stay standing if you had breakfast today and it included eggs'],
-      ['stand', 'Stand up if your phone battery is currently below 60%'],
-      ['sit', 'Sit down if you forgot your keys or access card at least once this year'],
-      ['stay', 'Stay standing if you usually order drinks unsweetened or lightly sweetened'],
-      ['stand', 'Stand up if you have tissues or wipes in your bag or pocket right now'],
-      ['sit', 'Sit down if your alarm went off more than three times before you got up today'],
-      ['stay', 'Stay standing if you have ever missed your stop on a train, subway, or bus'],
-      ['stand', 'Stand up if your first name or last name starts with A, M, S, or T'],
-      ['sit', 'Sit down if scrolling your phone is the very last thing you do before sleep'],
-      ['stay', 'Stay standing if it took you more than 30 minutes to get here today'],
-      ['stand', 'Stand up if you currently have a pen somewhere on you or in your bag'],
-      ['sit', 'Sit down if you watched a movie inside a theater within the past year'],
-      ['stay', 'Stay standing if you genuinely enjoy dining alone at a restaurant'],
-      ['stand', 'Stand up if your phone has more than 99 unread notification badges'],
-      ['sit', 'Sit down if you love cilantro (coriander skeptics stay up!)'],
-      ['stay', 'Stay standing if you mix curry completely together before taking the first bite'],
-      ['stand', 'Stand up if you picked up a new skill or hobby this year'],
-      ['sit', 'Sit down if you are wearing a white top or white shoes right now'],
-      ['stay', 'Stay standing if you have bought from the same drink shop three days in a row'],
-      ['stand', 'Stand up if your birth month is an odd number (Jan, Mar, May, Jul, Sep, Nov)'],
-      ['sit', 'Sit down if your photo library currently has more than 1,000 photos'],
-      ['stay', 'Stay standing if you pack early for trips instead of the night before'],
-      ['stand', 'Stand up if you are wearing glasses, contacts, or a wristwatch right now'],
-      ['sit', 'Sit down if you ever opened a package and forgot what you ordered'],
-      ['stay', 'Stay standing if you normally pick stairs over escalators when both are nearby'],
-      ['stand', 'Stand up if you prefer iced drinks over hot drinks even in cold weather'],
-      ['sit', 'Sit down if today is your very first time visiting this venue']
+      ['sit', 'You are wearing socks today that are NOT plain black or plain white'],
+      ['stay', 'You had breakfast today and it included eggs'],
+      ['stand', 'Your phone battery is currently below 60%'],
+      ['sit', 'You forgot your keys or access card at least once this year'],
+      ['stay', 'You usually order drinks unsweetened or lightly sweetened'],
+      ['stand', 'You have tissues or wipes in your bag or pocket right now'],
+      ['sit', 'Your alarm went off more than three times before you got up today'],
+      ['stay', 'You have ever missed your stop on a train, subway, or bus'],
+      ['stand', 'Your first name or last name starts with A, M, S, or T'],
+      ['sit', 'Scrolling your phone is the very last thing you do before sleep'],
+      ['stay', 'It took you more than 30 minutes to get here today'],
+      ['stand', 'You currently have a pen somewhere on you or in your bag'],
+      ['sit', 'You watched a movie inside a theater within the past year'],
+      ['stay', 'You genuinely enjoy dining alone at a restaurant'],
+      ['stand', 'Your phone has more than 99 unread notification badges'],
+      ['sit', 'You genuinely love cilantro on your food'],
+      ['stay', 'You mix curry completely together before taking the first bite'],
+      ['stand', 'You picked up a new skill or hobby this year'],
+      ['sit', 'You are wearing a white top or white shoes right now'],
+      ['stay', 'You have bought from the same drink shop three days in a row'],
+      ['stand', 'Your birth month is an odd number (Jan, Mar, May, Jul, Sep, Nov)'],
+      ['sit', 'Your photo library currently has more than 1,000 photos'],
+      ['stay', 'You pack early for trips instead of the night before'],
+      ['stand', 'You are wearing glasses, contacts, or a wristwatch right now'],
+      ['sit', 'You ever opened a package and forgot what you ordered'],
+      ['stay', 'You normally pick stairs over escalators when both are nearby'],
+      ['stand', 'You prefer iced drinks over hot drinks even in cold weather'],
+      ['sit', 'Today is your very first time visiting this venue']
     ],
     banquet: [
-      ['sit', 'Sit down if you named a file something like "Final_v2_REALLY_FINAL" this year'],
-      ['stay', 'Stay standing if you already had coffee or tea before arriving today'],
-      ['stand', 'Stand up if you have more than 10 browser tabs open right now'],
-      ['sit', 'Sit down if you talked for over 5 seconds on mute during a meeting this year'],
-      ['stay', 'Stay standing if you actually napped for 15+ minutes during a lunch break'],
-      ['stand', 'Stand up if your screen protector has zero cracks right now'],
-      ['sit', 'Sit down if you sent a message to the wrong group chat and quickly unsent it'],
-      ['stay', 'Stay standing if you keep hand cream, mints, or vitamins handy at work'],
-      ['stand', 'Stand up if you traveled by high-speed rail or flight this year'],
-      ['sit', 'Sit down if you promised to sleep early after work and still stayed up past midnight'],
-      ['stay', 'Stay standing if your work badge or company lanyard is with you today'],
-      ['stand', 'Stand up if you know at least three spreadsheet keyboard shortcuts by heart'],
-      ['sit', 'Sit down if you ever hit Send on an email and forgot the attachment'],
-      ['stay', 'Stay standing if you decide what to eat for lunch in under 5 minutes'],
-      ['stand', 'Stand up if you organized a group coffee or snack order for teammates this year'],
-      ['sit', 'Sit down if you have kept the same phone wallpaper for more than a year'],
-      ['stay', 'Stay standing if your email inbox currently has zero unread messages'],
-      ['stand', 'Stand up if you are wearing at least one black item right now'],
-      ['sit', 'Sit down if you smiled at someone in an elevator while blanking on their name'],
-      ['stay', 'Stay standing if you usually arrive at least 5 minutes early to events'],
-      ['stand', 'Stand up if you bought discounted near-expiry food to save money or waste'],
-      ['sit', 'Sit down if you got caught in the rain without an umbrella this year'],
-      ['stay', 'Stay standing if you exercised or walked 30+ minutes at least twice this week'],
-      ['stand', 'Stand up if your phone is currently on silent or vibrate mode'],
-      ['sit', 'Sit down if a family member or pet unexpectedly walked into a video call'],
-      ['stay', 'Stay standing if you already chatted with three or more people at your table'],
-      ['stand', 'Stand up if you placed an online shopping order during a lunch break this year'],
-      ['sit', 'Sit down if there is an unorganized receipt in your wallet right now']
+      ['sit', 'You named a file something like "Final_v2_REALLY_FINAL" this year'],
+      ['stay', 'You already had coffee or tea before arriving today'],
+      ['stand', 'You have more than 10 browser tabs open right now'],
+      ['sit', 'You talked for over 5 seconds on mute during a meeting this year'],
+      ['stay', 'You actually napped for 15+ minutes during a lunch break'],
+      ['stand', 'Your screen protector has zero cracks right now'],
+      ['sit', 'You sent a message to the wrong group chat and quickly unsent it'],
+      ['stay', 'You keep hand cream, mints, or vitamins handy at work'],
+      ['stand', 'You traveled by high-speed rail or flight this year'],
+      ['sit', 'You promised to sleep early after work and still stayed up past midnight'],
+      ['stay', 'Your work badge or company lanyard is with you today'],
+      ['stand', 'You know at least three spreadsheet keyboard shortcuts by heart'],
+      ['sit', 'You ever hit Send on an email and forgot the attachment'],
+      ['stay', 'You decide what to eat for lunch in under 5 minutes'],
+      ['stand', 'You organized a group coffee or snack order for teammates this year'],
+      ['sit', 'You have kept the same phone wallpaper for more than a year'],
+      ['stay', 'Your email inbox currently has zero unread messages'],
+      ['stand', 'You are wearing at least one black item right now'],
+      ['sit', 'You smiled at someone in an elevator while blanking on their name'],
+      ['stay', 'You usually arrive at least 5 minutes early to events'],
+      ['stand', 'You bought discounted near-expiry food to save money or waste'],
+      ['sit', 'You got caught in the rain without an umbrella this year'],
+      ['stay', 'You exercised or walked 30+ minutes at least twice this week'],
+      ['stand', 'Your phone is currently on silent or vibrate mode'],
+      ['sit', 'A family member or pet unexpectedly walked into your video call'],
+      ['stay', 'You already chatted with three or more people at your table'],
+      ['stand', 'You placed an online shopping order during a lunch break this year'],
+      ['sit', 'There is an unorganized receipt in your wallet right now']
     ],
     friends: [
-      ['sit', 'Sit down if you stayed up past 2 a.m. this year and still had to wake up early'],
-      ['stay', 'Stay standing if you cooked a late-night snack yourself this year'],
-      ['stand', 'Stand up if you always order fries or onion rings to share with friends'],
-      ['sit', 'Sit down if you have three or more food delivery apps installed on your phone'],
-      ['stay', 'Stay standing if you waited over 40 minutes in line for a popular restaurant'],
-      ['stand', 'Stand up if you have a go-to karaoke song you always queue first'],
-      ['sit', 'Sit down if you binge-watched a show straight until sunrise'],
-      ['stay', 'Stay standing if your favorite photo of yourself is slightly blurry or eyes-closed'],
-      ['stand', 'Stand up if you taste the broth first before adding anything to hot pot or ramen'],
-      ['sit', 'Sit down if you always finish every last bit of topping in your drink'],
-      ['stay', 'Stay standing if you played one single song on repeat over 20 times this year'],
-      ['stand', 'Stand up if you are usually the one splitting the bill after group dinners'],
-      ['sit', 'Sit down if you ever texted "Almost there!" while just walking out the door'],
-      ['stay', 'Stay standing if your phone has a dedicated album for food, pets, or travel'],
-      ['stand', 'Stand up if you genuinely enjoy pineapple on pizza'],
-      ['sit', 'Sit down if you walked to buy takeout just to avoid paying delivery fees'],
-      ['stay', 'Stay standing if you took an overnight trip with friends within the past year'],
-      ['stand', 'Stand up if you have played the same mobile game for over six months'],
-      ['sit', 'Sit down if you bought clothes and realized you already owned the exact same style'],
-      ['stay', 'Stay standing if you scrape the lid clean when opening yogurt or pudding'],
-      ['stand', 'Stand up if a stray cat or friendly dog walked right up to you this year'],
-      ['sit', 'Sit down if you currently have more than five loose coins in your pocket or bag'],
-      ['stay', 'Stay standing if you can order from a menu in three seconds flat'],
-      ['sit', 'Sit down if your food went cold while spending 15 minutes picking a video to watch'],
-      ['stand', 'Stand up if you ever bought something just because you tried a free sample'],
-      ['stay', 'Stay standing if you tried cooking a brand-new recipe you had never made before'],
-      ['stand', 'Stand up if you listen to podcasts, rain sounds, or music to fall asleep'],
-      ['sit', 'Sit down if ketchup is your non-negotiable dip for french fries']
+      ['sit', 'You stayed up past 2 a.m. this year and still had to wake up early'],
+      ['stay', 'You cooked a late-night snack yourself this year'],
+      ['stand', 'You always order fries or onion rings to share with friends'],
+      ['sit', 'You have three or more food delivery apps installed on your phone'],
+      ['stay', 'You waited over 40 minutes in line for a popular restaurant'],
+      ['stand', 'You have a go-to karaoke song you always queue first'],
+      ['sit', 'You binge-watched a show straight until sunrise'],
+      ['stay', 'Your favorite photo of yourself is slightly blurry or eyes-closed'],
+      ['stand', 'You taste the broth first before adding anything to hot pot or ramen'],
+      ['sit', 'You always finish every last bit of topping in your drink'],
+      ['stay', 'You played one single song on repeat over 20 times this year'],
+      ['stand', 'You are usually the one splitting the bill after group dinners'],
+      ['sit', 'You ever texted "Almost there!" while just walking out the door'],
+      ['stay', 'Your phone has a dedicated album for food, pets, or travel'],
+      ['stand', 'You genuinely enjoy pineapple on pizza'],
+      ['sit', 'You walked to buy takeout just to avoid paying delivery fees'],
+      ['stay', 'You took an overnight trip with friends within the past year'],
+      ['stand', 'You have played the same mobile game for over six months'],
+      ['sit', 'You bought clothes and realized you already owned the exact same style'],
+      ['stay', 'You scrape the lid clean when opening yogurt or pudding'],
+      ['stand', 'A stray cat or friendly dog walked right up to you this year'],
+      ['sit', 'You currently have more than five loose coins in your pocket or bag'],
+      ['stay', 'You can order from a menu in three seconds flat'],
+      ['sit', 'Your food went cold while spending 15 minutes picking a video to watch'],
+      ['stand', 'You ever bought something just because you tried a free sample'],
+      ['stay', 'You tried cooking a brand-new recipe you had never made before'],
+      ['stand', 'You listen to podcasts, rain sounds, or music to fall asleep'],
+      ['sit', 'Ketchup is your non-negotiable dip for french fries']
     ],
     family: [
-      ['sit', 'Sit down if both of your socks match completely today'],
-      ['stay', 'Stay standing if you used to save pocket money in a piggy bank as a kid'],
-      ['stand', 'Stand up if your fridge door still has magnets, notes, or photos on it'],
-      ['sit', 'Sit down if you ever searched for glasses that were sitting on your head'],
-      ['stay', 'Stay standing if you prefer sweet desserts over savory snacks'],
-      ['stand', 'Stand up if you called or messaged a relative earlier this week'],
-      ['sit', 'Sit down if you feel weirdly happy when a market vendor throws in extra herbs'],
-      ['stay', 'Stay standing if family always asks "Have you eaten yet?" when you visit'],
-      ['stand', 'Stand up if you have ever sung along to classic songs at home with family'],
-      ['sit', 'Sit down if your home has a big bag full of smaller plastic bags'],
-      ['stay', 'Stay standing if you kept a houseplant alive for more than a month'],
-      ['stand', 'Stand up if you prefer warm tea or water over fizzy soda'],
-      ['sit', 'Sit down if your household wiped out a giant snack bag in under two days'],
-      ['stay', 'Stay standing if you still remember your elementary school best friend’s full name'],
-      ['stand', 'Stand up if you pack restaurant leftovers home for tomorrow’s meal'],
-      ['sit', 'Sit down if you keep your phone screen brightness cranked up high'],
-      ['stay', 'Stay standing if crisp autumn weather is your favorite season'],
-      ['stand', 'Stand up if you have a printed family group photo framed at home'],
-      ['sit', 'Sit down if you carefully remove every seed before biting into watermelon'],
-      ['stay', 'Stay standing if you can sew on a button or replace tricky batteries yourself'],
-      ['stand', 'Stand up if you still own a toy, book, or photo from over ten years ago'],
-      ['sit', 'Sit down if you prefer setting TV volume to an even number or multiple of five'],
-      ['stay', 'Stay standing if you grabbed a classic street snack at a market or park this year'],
-      ['stand', 'Stand up if you automatically gather empty cups and dishes to take to the kitchen'],
-      ['sit', 'Sit down if you flipped every sofa cushion just to find the missing remote'],
-      ['stay', 'Stay standing if you enjoy quiet morning walks or early market runs'],
-      ['stand', 'Stand up if someone in your family shares your birth month or zodiac sign'],
-      ['sit', 'Sit down if you always invite everyone else to dig in before eating']
+      ['sit', 'Both of your socks match completely today'],
+      ['stay', 'You used to save pocket money in a piggy bank as a kid'],
+      ['stand', 'Your fridge door still has magnets, notes, or photos on it'],
+      ['sit', 'You ever searched for glasses that were sitting on your head'],
+      ['stay', 'You prefer sweet desserts over savory snacks'],
+      ['stand', 'You called or messaged a relative earlier this week'],
+      ['sit', 'You feel weirdly happy when a market vendor throws in extra herbs'],
+      ['stay', 'Family always asks "Have you eaten yet?" when you visit'],
+      ['stand', 'You have ever sung along to classic songs at home with family'],
+      ['sit', 'Your home has a big bag full of smaller plastic bags'],
+      ['stay', 'You kept a houseplant alive for more than a month'],
+      ['stand', 'You prefer warm tea or water over fizzy soda'],
+      ['sit', 'Your household wiped out a giant snack bag in under two days'],
+      ['stay', 'You still remember your elementary school best friend’s full name'],
+      ['stand', 'You pack restaurant leftovers home for tomorrow’s meal'],
+      ['sit', 'You keep your phone screen brightness cranked up high'],
+      ['stay', 'Crisp autumn weather is your favorite season'],
+      ['stand', 'You have a printed family group photo framed at home'],
+      ['sit', 'You carefully remove every seed before biting into watermelon'],
+      ['stay', 'You can sew on a button or replace tricky batteries yourself'],
+      ['stand', 'You still own a toy, book, or photo from over ten years ago'],
+      ['sit', 'You prefer setting TV volume to an even number or multiple of five'],
+      ['stay', 'You grabbed a classic street snack at a market or park this year'],
+      ['stand', 'You automatically gather empty cups and dishes to take to the kitchen'],
+      ['sit', 'You flipped every sofa cushion just to find the missing remote'],
+      ['stay', 'You enjoy quiet morning walks or early market runs'],
+      ['stand', 'Someone in your family shares your birth month or zodiac sign'],
+      ['sit', 'You always invite everyone else to dig in before eating']
     ],
     finale: [
       ['finale', 'Showdown: Among those still standing, the LOWEST phone battery percentage wins!'],
@@ -2799,11 +2876,6 @@ function getCrowdPrompts(packId, lang, customItems) {
     for (const id of CROWD_DECK_IDS) {
       bank[id].forEach((row, idx) => {
         all.push({ id: `${id}-${idx}`, pack: id, action: row[0], text: row[1] });
-      });
-    }
-    if (Array.isArray(customItems) && customItems.length) {
-      customItems.forEach((row, idx) => {
-        all.push({ id: `custom-${idx}`, pack: 'custom', action: row.action || 'stand', text: row.text });
       });
     }
     return all;
@@ -2929,10 +3001,18 @@ let skippedCount = 0;
 let aliveCount = startCrowd;
 let aliveHistory = []; // undo stack for survivor count
 let shownHistory = []; // ONLY shown prompts (quietly skipped prompts never appear here)
+let cardTimeline = []; // ordered cards shown this session for safe Back/Prev navigation
+let timelineIndex = -1;
 let historyDrawerOpen = false;
 let toastTimer = null;
 let isRolling = false;
 let rollTimer = null;
+let finishConfirming = false;
+let finishConfirmTimer = null;
+let clearHistoryConfirming = false;
+let clearHistoryConfirmTimer = null;
+let clearCustomConfirming = false;
+let clearCustomConfirmTimer = null;
 
 function clampCrowd(n) {
   if (!Number.isFinite(n)) return 30;
@@ -3107,8 +3187,80 @@ function showToast(text) {
   const node = el('toast');
   node.textContent = text;
   node.hidden = false;
+  try {
+    if (typeof node.showPopover === 'function') {
+      if (node.matches(':popover-open')) node.hidePopover();
+      node.showPopover();
+    }
+  } catch {}
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { node.hidden = true; }, 1900);
+  toastTimer = setTimeout(() => {
+    try {
+      if (typeof node.hidePopover === 'function' && node.matches(':popover-open')) {
+        node.hidePopover();
+      }
+    } catch {}
+    node.hidden = true;
+  }, 1900);
+}
+
+function resetFinishConfirm() {
+  finishConfirming = false;
+  clearTimeout(finishConfirmTimer);
+  const btn = el('btnFinish');
+  if (btn) btn.classList.remove('btn-confirming');
+  const label = el('btnFinishLabel');
+  if (label) label.textContent = tr(selectedMode === 'elimination' ? 'crownWinner' : 'endShow');
+}
+
+function resetClearHistoryConfirm() {
+  clearHistoryConfirming = false;
+  clearTimeout(clearHistoryConfirmTimer);
+  const btn = el('btnClearHistory');
+  if (btn) {
+    btn.classList.remove('btn-confirming');
+    btn.textContent = tr('historyClear');
+  }
+}
+
+function resetClearCustomConfirm() {
+  clearCustomConfirming = false;
+  clearTimeout(clearCustomConfirmTimer);
+  const btn = el('btnClearCustom');
+  if (btn) {
+    btn.classList.remove('btn-confirming');
+    btn.textContent = tr('clear');
+  }
+}
+
+function resolveCardPresentation(card) {
+  const act = (card && card.action) || 'stand';
+  if (act === 'finale') {
+    return {
+      visualAction: 'finale',
+      badgeKey: 'actionFinale',
+      subKey: selectedMode === 'bingo' ? 'subBingoFinale' : 'subFinale'
+    };
+  }
+  if (selectedMode === 'bingo') {
+    return {
+      visualAction: 'stand',
+      badgeKey: 'actionBingo',
+      subKey: 'subBingo'
+    };
+  }
+  if (act === 'sit') {
+    return {
+      visualAction: 'sit',
+      badgeKey: 'actionElimSit',
+      subKey: 'subElimSit'
+    };
+  }
+  return {
+    visualAction: 'stay',
+    badgeKey: 'actionElimStay',
+    subKey: 'subElimStay'
+  };
 }
 
 function shuffle(arr) {
@@ -3256,25 +3408,23 @@ function renderCueCard(animate = false) {
     subEl.textContent = tr('readySub');
     serialEl.textContent = '0 / ' + totalDeckSize;
   } else {
-    const act = currentCard.action || 'stand';
-    card.dataset.action = act;
-    setBadgeIcon(act);
-    badgeText.textContent = tr(actionLabelKey(act));
+    const pres = resolveCardPresentation(currentCard);
+    const activeEntry = timelineIndex >= 0 ? cardTimeline[timelineIndex] : null;
+    const seqNum = activeEntry ? activeEntry.seq : drawnCount;
+    card.dataset.action = pres.visualAction;
+    setBadgeIcon(pres.visualAction);
+    badgeText.textContent = tr(pres.badgeKey);
     textEl.textContent = currentCard.text;
     textEl.classList.toggle('is-long', currentCard.text.length > 42);
-    if (act === 'finale') {
-      subEl.textContent = tr(selectedMode === 'bingo' ? 'subBingoFinale' : 'subFinale');
-    } else if (selectedMode === 'bingo') {
-      subEl.textContent = tr('subBingo');
-    } else {
-      subEl.textContent = tr(act === 'sit' ? 'subElimSit' : act === 'stay' ? 'subElimStay' : 'subElimStand');
-    }
-    serialEl.textContent = act === 'finale' ? '★' : '#' + String(drawnCount).padStart(2, '0');
+    subEl.textContent = tr(pres.subKey);
+    serialEl.textContent = pres.visualAction === 'finale' ? '★' : '#' + String(seqNum).padStart(2, '0');
   }
 
-  const finaleHintReady = selectedMode === 'elimination' && aliveCount >= 1 && aliveCount <= 5 &&
-    (!currentCard || currentCard.action !== 'finale');
-  el('finaleBanner').hidden = !finaleHintReady;
+  const deckDone = deckQueue.length === 0 && totalDeckSize > 0 && timelineIndex >= cardTimeline.length - 1;
+  const finaleHintReady = (selectedMode === 'elimination' && aliveCount >= 1 && aliveCount <= 5 &&
+    (!currentCard || currentCard.action !== 'finale')) || deckDone;
+  el('finaleBanner').hidden = !(selectedMode === 'elimination' && aliveCount >= 1 && aliveCount <= 5 &&
+    (!currentCard || currentCard.action !== 'finale'));
   card.classList.toggle('finale-alert', finaleHintReady);
   el('btnFinale').classList.toggle('is-ready', finaleHintReady);
 
@@ -3286,21 +3436,24 @@ function renderPlayHud() {
   el('playDeckChip').textContent = tr(deckLabelKey(selectedDeck));
   el('playModeChip').textContent = tr(selectedMode === 'elimination' ? 'modeElim' : 'modeBingo');
   el('historyCount').textContent = String(shownHistory.length);
+  el('btnSkip').disabled = !currentCard;
 
-  if (selectedMode === 'elimination') {
+  const isElim = selectedMode === 'elimination';
+  el('counterBox').hidden = !isElim;
+  el('playDock').classList.toggle('is-bingo', !isElim);
+
+  if (isElim) {
     el('counterLabel').textContent = tr('aliveLabel');
     el('aliveValue').textContent = String(aliveCount);
     el('elimAdjusters').hidden = false;
     el('btnAliveEdit').disabled = false;
     el('btnUndoCount').hidden = aliveHistory.length === 0;
-    el('btnFinishLabel').textContent = tr('crownWinner');
+    if (!finishConfirming) el('btnFinishLabel').textContent = tr('crownWinner');
   } else {
-    el('counterLabel').textContent = tr('roundLabel');
-    el('aliveValue').textContent = String(drawnCount);
     el('elimAdjusters').hidden = true;
     el('btnAliveEdit').disabled = true;
     el('btnUndoCount').hidden = true;
-    el('btnFinishLabel').textContent = tr('endShow');
+    if (!finishConfirming) el('btnFinishLabel').textContent = tr('endShow');
   }
 }
 
@@ -3311,6 +3464,7 @@ function renderHistoryDrawer() {
   el('btnClearHistory').disabled = shownHistory.length === 0;
   for (let i = shownHistory.length - 1; i >= 0; i--) {
     const entry = shownHistory[i];
+    const pres = resolveCardPresentation(entry);
     const li = document.createElement('li');
     li.className = 'history-item';
 
@@ -3318,10 +3472,10 @@ function renderHistoryDrawer() {
     meta.className = 'history-item-meta';
     const num = document.createElement('span');
     num.dir = 'ltr';
-    num.textContent = '#' + String(entry.seq).padStart(2, '0');
+    num.textContent = pres.visualAction === 'finale' ? '★' : '#' + String(entry.seq).padStart(2, '0');
     const tag = document.createElement('span');
-    tag.className = 'history-tag action-' + entry.action;
-    tag.textContent = tr(actionLabelKey(entry.action));
+    tag.className = 'history-tag action-' + pres.visualAction;
+    tag.textContent = tr(pres.badgeKey);
     meta.append(num, tag);
 
     const body = document.createElement('div');
@@ -3338,6 +3492,7 @@ function toggleHistoryDrawer(open) {
   el('historyDrawer').hidden = !historyDrawerOpen;
   el('historyBackdrop').hidden = !historyDrawerOpen;
   el('btnHistory').setAttribute('aria-expanded', String(historyDrawerOpen));
+  if (!historyDrawerOpen) resetClearHistoryConfirm();
   if (historyDrawerOpen) renderHistoryDrawer();
 }
 
@@ -3349,8 +3504,7 @@ function renderSummary() {
   el('sumSurvivorBox').hidden = selectedMode !== 'elimination';
   el('sumStartVal').textContent = String(startCrowd);
   el('sumSurvivorVal').textContent = String(aliveCount);
-  el('sumShownVal').textContent = String(shownHistory.length);
-  el('sumSkippedVal').textContent = String(skippedCount);
+  el('sumShownVal').textContent = String(drawnCount);
   el('btnContinuePlay').hidden = deckQueue.length === 0;
 }
 
@@ -3372,7 +3526,8 @@ function startSession() {
     el('customInput').focus();
     return;
   }
-  startCrowd = Math.max(1, clampCrowd(Number(el('inputStartCrowd').value) || startCrowd || 30));
+  const inputVal = Number(el('inputStartCrowd').value);
+  startCrowd = Math.max(2, clampCrowd(Number.isFinite(inputVal) && inputVal >= 2 ? inputVal : (startCrowd || 30)));
   persistPrefs();
   buildQueues();
   currentCard = null;
@@ -3381,6 +3536,11 @@ function startSession() {
   aliveCount = startCrowd;
   aliveHistory = [];
   shownHistory = [];
+  cardTimeline = [];
+  timelineIndex = -1;
+  resetFinishConfirm();
+  resetClearHistoryConfirm();
+  closeInlineAliveEdit(false);
   setScreen('play');
   renderCueCard(false);
   renderPlayHud();
@@ -3390,21 +3550,72 @@ function startSession() {
 
 function revealCard(next, isQuietSkipReplacement = false) {
   currentCard = next;
-  if (!isQuietSkipReplacement) {
+  if (isQuietSkipReplacement && timelineIndex >= 0 && cardTimeline[timelineIndex]) {
+    const seq = cardTimeline[timelineIndex].seq;
+    cardTimeline[timelineIndex] = { seq, card: next };
+    shownHistory.push({
+      seq,
+      action: next.action || 'stand',
+      text: next.text
+    });
+  } else {
     drawnCount++;
+    cardTimeline.push({ seq: drawnCount, card: next });
+    timelineIndex = cardTimeline.length - 1;
+    shownHistory.push({
+      seq: drawnCount,
+      action: next.action || 'stand',
+      text: next.text
+    });
   }
-  shownHistory.push({
-    seq: drawnCount,
-    action: next.action || 'stand',
-    text: next.text
-  });
   renderCueCard(true);
   renderPlayHud();
   if (historyDrawerOpen) renderHistoryDrawer();
 }
 
+function prevCard() {
+  if (isRolling || timelineIndex <= 0) return;
+  resetFinishConfirm();
+  timelineIndex--;
+  currentCard = cardTimeline[timelineIndex].card;
+  playTick();
+  renderCueCard(true);
+  renderPlayHud();
+}
+
 function flipNextCard(forceFinale = false, isSkip = false) {
   if (isRolling) return;
+  resetFinishConfirm();
+
+  if (isSkip) {
+    if (!currentCard) return;
+    const isFinaleCard = currentCard.action === 'finale';
+    let card;
+    if (isFinaleCard) {
+      if (!finaleQueue.length) finaleQueue = shuffle(getFinalePrompts(currentLang()));
+      card = finaleQueue.pop();
+    } else {
+      if (!deckQueue.length) {
+        showToast(tr('deckExhausted'));
+        return;
+      }
+      card = deckQueue.pop();
+    }
+    // Quiet skip: remove current card from shown history WITHOUT recording skipped item.
+    const idx = shownHistory.findLastIndex
+      ? shownHistory.findLastIndex(item => item.text === currentCard.text)
+      : (() => {
+          for (let i = shownHistory.length - 1; i >= 0; i--) {
+            if (shownHistory[i].text === currentCard.text) return i;
+          }
+          return -1;
+        })();
+    if (idx !== -1) shownHistory.splice(idx, 1);
+    skippedCount++;
+    playTick();
+    revealCard(card, true);
+    return;
+  }
 
   if (forceFinale) {
     if (!finaleQueue.length) {
@@ -3421,25 +3632,23 @@ function flipNextCard(forceFinale = false, isSkip = false) {
     return;
   }
 
+  // If reviewing an earlier card via Back/Prev, advance forward through timeline first.
+  if (timelineIndex >= 0 && timelineIndex < cardTimeline.length - 1) {
+    timelineIndex++;
+    currentCard = cardTimeline[timelineIndex].card;
+    playTick();
+    renderCueCard(true);
+    renderPlayHud();
+    return;
+  }
+
   if (!deckQueue.length) {
     showToast(tr('deckExhausted'));
+    renderCueCard(false);
     return;
   }
 
   const card = deckQueue.pop();
-  if (isSkip) {
-    // Quiet skip: remove current card from shown history WITHOUT recording skipped item.
-    if (currentCard && shownHistory.length && shownHistory[shownHistory.length - 1].text === currentCard.text) {
-      shownHistory.pop();
-    }
-    skippedCount++;
-    playTick();
-    // Keep same sequence slot when replacing an awkward prompt.
-    const replaceSlot = currentCard !== null && drawnCount > 0;
-    revealCard(card, replaceSlot);
-    return;
-  }
-
   isRolling = true;
   playFlipRoll(card.action === 'finale');
   clearTimeout(rollTimer);
@@ -3483,9 +3692,36 @@ function undoAlive() {
 function finishShow() {
   clearTimeout(rollTimer);
   isRolling = false;
+  resetFinishConfirm();
+  closeInlineAliveEdit(false);
   setScreen('summary');
   renderSummary();
   playCheer();
+}
+
+function openInlineAliveEdit() {
+  if (selectedMode !== 'elimination') return;
+  const btn = el('btnAliveEdit');
+  const input = el('aliveInlineInput');
+  input.value = String(aliveCount);
+  btn.hidden = true;
+  input.hidden = false;
+  input.focus();
+  input.select();
+}
+
+function closeInlineAliveEdit(commit) {
+  const btn = el('btnAliveEdit');
+  const input = el('aliveInlineInput');
+  if (!input || input.hidden) return;
+  if (commit) {
+    const parsed = Number(input.value.trim());
+    if (input.value.trim() !== '' && Number.isFinite(parsed)) {
+      setAliveExact(parsed);
+    }
+  }
+  input.hidden = true;
+  btn.hidden = false;
 }
 
 // ==================== TRANSLATION & SHARE ====================
@@ -3503,7 +3739,6 @@ function translate() {
     el(id).setAttribute('aria-label', t[id]);
   }
   el('btnCloseHistory').setAttribute('aria-label', t.close);
-  el('btnShareTop').setAttribute('aria-label', t.share);
   for (const node of document.querySelectorAll('[data-text]')) {
     const key = node.dataset.text;
     if (t[key]) node.textContent = t[key];
@@ -3540,16 +3775,16 @@ async function sharePayload(isRecap) {
     const modeName = tr(selectedMode === 'elimination' ? 'modeElim' : 'modeBingo');
     // Privacy: never include custom prompt contents in shared text.
     const stats = selectedMode === 'elimination'
-      ? `${startCrowd} → ${aliveCount} · ${shownHistory.length} ${tr('cardsUnit')}`
-      : `${shownHistory.length} ${tr('cardsUnit')}`;
+      ? `${startCrowd} → ${aliveCount} · ${drawnCount} ${tr('cardsUnit')}`
+      : `${drawnCount} ${tr('cardsUnit')}`;
     text = `${tr('appTitle')} (${modeName} · ${deckName}: ${stats})`;
   }
   if (navigator.share) {
     try {
       await navigator.share({ title: tr('appTitle'), text, url });
       return;
-    } catch {
-      // User canceled or unsupported share target; fall through safely to copy only if AbortError not thrown.
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
     }
   }
   const combined = `${text}\n${url}`;
@@ -3603,7 +3838,7 @@ el('btnSound').onclick = () => {
   if (soundEnabled) playTick();
 };
 
-el('btnShareTop').onclick = () => { sharePayload(false); };
+el('btnShareHelp').onclick = () => { sharePayload(false); };
 el('btnShareSummary').onclick = () => { sharePayload(true); };
 
 el('btnOpenCustom').onclick = () => {
@@ -3658,10 +3893,19 @@ el('inputStartCrowd').addEventListener('input', e => {
   }
 });
 
+el('inputStartCrowd').addEventListener('change', e => {
+  const raw = Number(e.target.value);
+  startCrowd = Math.max(2, clampCrowd(Number.isFinite(raw) && raw >= 2 ? raw : startCrowd));
+  persistPrefs();
+  syncSetupControls();
+});
+
 el('btnStart').onclick = startSession;
 el('btnBackSetup').onclick = () => {
   clearTimeout(rollTimer);
   isRolling = false;
+  resetFinishConfirm();
+  closeInlineAliveEdit(false);
   setScreen('setup');
   syncSetupControls();
 };
@@ -3669,11 +3913,23 @@ el('btnBackSetup').onclick = () => {
 el('btnFlip').onclick = () => flipNextCard(false, false);
 el('btnSkip').onclick = () => flipNextCard(false, true);
 el('btnFinale').onclick = () => flipNextCard(true, false);
+el('finaleBanner').onclick = () => flipNextCard(true, false);
 el('btnHistory').onclick = () => toggleHistoryDrawer(!historyDrawerOpen);
 el('btnCloseHistory').onclick = () => toggleHistoryDrawer(false);
 el('historyBackdrop').onclick = () => toggleHistoryDrawer(false);
 
 el('btnClearHistory').onclick = () => {
+  if (!shownHistory.length) return;
+  if (!clearHistoryConfirming) {
+    clearHistoryConfirming = true;
+    const btn = el('btnClearHistory');
+    btn.classList.add('btn-confirming');
+    btn.textContent = tr('confirmClear');
+    clearTimeout(clearHistoryConfirmTimer);
+    clearHistoryConfirmTimer = setTimeout(resetClearHistoryConfirm, 3500);
+    return;
+  }
+  resetClearHistoryConfirm();
   shownHistory = [];
   renderHistoryDrawer();
   renderPlayHud();
@@ -3684,15 +3940,30 @@ el('btnMinus1').onclick = () => adjustAlive(-1);
 el('btnPlus1').onclick = () => adjustAlive(1);
 el('btnUndoCount').onclick = undoAlive;
 
-el('btnAliveEdit').onclick = () => {
-  if (selectedMode !== 'elimination') return;
-  const raw = window.prompt(tr('enterCountPrompt'), String(aliveCount));
-  if (raw === null) return;
-  const parsed = Number(raw.trim());
-  if (Number.isFinite(parsed)) setAliveExact(parsed);
-};
+el('btnAliveEdit').onclick = openInlineAliveEdit;
+el('aliveInlineInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    closeInlineAliveEdit(true);
+  } else if (e.key === 'Escape') {
+    e.preventDefault();
+    closeInlineAliveEdit(false);
+  }
+});
+el('aliveInlineInput').addEventListener('blur', () => closeInlineAliveEdit(true));
 
-el('btnFinish').onclick = finishShow;
+el('btnFinish').onclick = () => {
+  if (!finishConfirming) {
+    finishConfirming = true;
+    el('btnFinish').classList.add('btn-confirming');
+    el('btnFinishLabel').textContent = tr('confirmFinish');
+    playTick();
+    clearTimeout(finishConfirmTimer);
+    finishConfirmTimer = setTimeout(resetFinishConfirm, 3500);
+    return;
+  }
+  finishShow();
+};
 el('btnReplayCheer').onclick = () => playCheer();
 
 el('btnContinuePlay').onclick = () => {
@@ -3712,6 +3983,7 @@ el('btnSummarySetup').onclick = () => {
 
 // Custom prompts controls inside help dialog
 el('btnSaveCustom').onclick = () => {
+  resetClearCustomConfirm();
   customRawText = el('customInput').value;
   customItems = parseCustomPromptLines(customRawText);
   writeStorage(KEYS.custom, customRawText);
@@ -3726,11 +3998,23 @@ el('btnSaveCustom').onclick = () => {
 };
 
 el('btnLoadSample').onclick = () => {
+  resetClearCustomConfirm();
   el('customInput').value = tr('customPlaceholder');
+  el('customStatus').textContent = tr('customSampleLoaded');
   playTick();
 };
 
 el('btnClearCustom').onclick = () => {
+  if (!clearCustomConfirming && (el('customInput').value.trim() || customItems.length)) {
+    clearCustomConfirming = true;
+    const btn = el('btnClearCustom');
+    btn.classList.add('btn-confirming');
+    btn.textContent = tr('confirmClear');
+    clearTimeout(clearCustomConfirmTimer);
+    clearCustomConfirmTimer = setTimeout(resetClearCustomConfirm, 3500);
+    return;
+  }
+  resetClearCustomConfirm();
   customRawText = '';
   customItems = [];
   el('customInput').value = '';
@@ -3750,6 +4034,9 @@ document.addEventListener('keydown', event => {
     if (historyDrawerOpen) {
       toggleHistoryDrawer(false);
       event.preventDefault();
+    } else if (finishConfirming) {
+      resetFinishConfirm();
+      event.preventDefault();
     }
     return;
   }
@@ -3760,12 +4047,22 @@ document.addEventListener('keydown', event => {
     el('btnSound').click();
     return;
   }
+  if (stageMode === 'setup') {
+    if (k === 'Enter' && (!target || target.tagName !== 'BUTTON')) {
+      event.preventDefault();
+      startSession();
+    }
+    return;
+  }
   if (stageMode !== 'play') return;
 
   if (k === ' ' || k === 'Enter' || k === 'ArrowRight' || k === 'PageDown') {
     event.preventDefault();
     flipNextCard(false, false);
-  } else if (k === 's' || k === 'S' || k === 'ArrowLeft' || k === 'PageUp') {
+  } else if (k === 'ArrowLeft' || k === 'PageUp') {
+    event.preventDefault();
+    prevCard();
+  } else if (k === 's' || k === 'S') {
     event.preventDefault();
     flipNextCard(false, true);
   } else if (k === 'f' || k === 'F') {
